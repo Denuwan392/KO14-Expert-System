@@ -177,3 +177,45 @@
       (evidence "confirmed=missing")
       (state "insufficient evidence")
       (priority 40))))
+
+; Purpose: Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.
+; Conditions: (field (key "same_differentiator") (value "present"))
+; Consequence: validation-finding / same_differentiator
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Deterministic text comparison or marker only; human interpretation required.
+(defrule ACQ-SAME-DIFFERENTIATOR
+  (declare (salience 20))
+  (field (key "same_differentiator") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "same_differentiator") (rule "ACQ-SAME-DIFFERENTIATOR")
+    (text "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.")
+    (evidence "same_differentiator") (state "possible") (priority 20))))
+
+; Purpose: Supply independent evidence for the causal attribution or qualify the statement.
+; Conditions: (field (key "causal_wording") (value "present"))
+; Consequence: validation-finding / causal_wording
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Deterministic text comparison or marker only; human interpretation required.
+(defrule ACQ-CAUSAL-WORDING
+  (declare (salience 20))
+  (field (key "causal_wording") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "causal_wording") (rule "ACQ-CAUSAL-WORDING")
+    (text "Supply independent evidence for the causal attribution or qualify the statement.")
+    (evidence "causal_wording") (state "possible") (priority 20))))
+
+; Purpose: Translate the stated exception into an observable unless predicate or narrow the proposed rule.
+; Conditions: (field (key "narrative_exception") (value "present"))
+; Consequence: validation-finding / narrative_exception
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Deterministic text comparison or marker only; human interpretation required.
+(defrule ACQ-NARRATIVE-EXCEPTION
+  (declare (salience 20))
+  (field (key "narrative_exception") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "narrative_exception") (rule "ACQ-NARRATIVE-EXCEPTION")
+    (text "Translate the stated exception into an observable unless predicate or narrow the proposed rule.")
+    (evidence "narrative_exception") (state "possible") (priority 20))))

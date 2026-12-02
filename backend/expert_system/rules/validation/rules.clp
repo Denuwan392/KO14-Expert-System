@@ -52,42 +52,6 @@
       (state "insufficient evidence")
       (priority 65))))
 
-; Purpose: This condition and action already occur in the active knowledge.
-; Conditions: (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a)) (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?a))
-; Consequence: record validation-finding duplicate.
-; Source/method: SYS-001
-; Scope: Structured elicitation; human review required.
-(defrule VAL-DUPLICATE
-  (declare (salience 80))
-  (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  =>
-  (assert (validation-finding
-      (code "duplicate")
-      (text "This condition and action already occur in the active knowledge.")
-      (rule "VAL-DUPLICATE")
-      (evidence ?p)
-      (state "insufficient evidence")
-      (priority 80))))
-
-; Purpose: These conditions already lead to another action. Review potential overlap.
-; Conditions: (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a)) (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?b&~?a))
-; Consequence: record validation-finding contradiction.
-; Source/method: SYS-001
-; Scope: Structured elicitation; human review required.
-(defrule VAL-CONTRADICTION
-  (declare (salience 80))
-  (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?b&~?a))
-  =>
-  (assert (validation-finding
-      (code "contradiction")
-      (text "These conditions already lead to another action. Review potential overlap.")
-      (rule "VAL-CONTRADICTION")
-      (evidence ?p)
-      (state "insufficient evidence")
-      (priority 80))))
-
 ; Purpose: challenge absolute wording.
 ; Conditions: an explicit absolute marker occurs in a supplied statement.
 ; Consequence: request clarification before review.
@@ -104,3 +68,87 @@
       (rule "VAL-ABSOLUTE-CLAIM")
       (evidence "statement")
       (priority 65))))
+
+; Purpose: The explicit conditions, exceptions and action duplicate an active production.
+; Conditions: (relationship (kind "duplicate") (other ?id))
+; Consequence: validation-finding / duplicate
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-DUPLICATE
+  (declare (salience 20))
+  (relationship (kind "duplicate") (other ?id))
+  =>
+  (assert (validation-finding
+    (code "duplicate") (rule "VAL-DUPLICATE")
+    (text "The explicit conditions, exceptions and action duplicate an active production.")
+    (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: Different predicate encodings express the same requirement and action.
+; Conditions: (relationship (kind "equivalent") (other ?id))
+; Consequence: validation-finding / equivalent
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-EQUIVALENT
+  (declare (salience 20))
+  (relationship (kind "equivalent") (other ?id))
+  =>
+  (assert (validation-finding
+    (code "equivalent") (rule "VAL-EQUIVALENT")
+    (text "Different predicate encodings express the same requirement and action.")
+    (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: The same evidence can support these complementary requests. Review their combined usefulness.
+; Conditions: (relationship (kind "compatible") (other ?id))
+; Consequence: explanation-event / compatible
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-COMPATIBLE
+  (declare (salience 20))
+  (relationship (kind "compatible") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "compatible") (rule "VAL-COMPATIBLE")
+    (text "The same evidence can support these complementary requests. Review their combined usefulness.")
+    (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: Both productions can match some cases. Inspect the shared conditions.
+; Conditions: (relationship (kind "overlap") (other ?id))
+; Consequence: explanation-event / overlap
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-OVERLAP
+  (declare (salience 20))
+  (relationship (kind "overlap") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "overlap") (rule "VAL-OVERLAP")
+    (text "Both productions can match some cases. Inspect the shared conditions.")
+    (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: One predicate set contains the other. Check whether the narrower rule adds information.
+; Conditions: (relationship (kind "subsumption") (other ?id))
+; Consequence: explanation-event / subsumption
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-SUBSUMPTION
+  (declare (salience 20))
+  (relationship (kind "subsumption") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "subsumption") (rule "VAL-SUBSUMPTION")
+    (text "One predicate set contains the other. Check whether the narrower rule adds information.")
+    (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.
+; Conditions: (relationship (kind "contradiction") (other ?id))
+; Consequence: validation-finding / contradiction
+; Source: SYS-001, KO14 elicitation and assessment policy
+; Scope: Finite equality predicates within the same tool and scope.
+(defrule VAL-CONTRADICTION
+  (declare (salience 20))
+  (relationship (kind "contradiction") (other ?id))
+  =>
+  (assert (validation-finding
+    (code "contradiction") (rule "VAL-CONTRADICTION")
+    (text "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.")
+    (evidence ?id) (state "possible") (priority 20))))

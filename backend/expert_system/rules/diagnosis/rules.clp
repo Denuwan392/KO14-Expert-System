@@ -339,3 +339,17 @@
       (evidence "tool=trowel")
       (state "supported")
       (priority 20))))
+
+; Purpose: The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.
+; Conditions: (supporting-evidence (code "permanent_set") (rule ?basis))
+; Consequence: hypothesis / plastic_behaviour
+; Source: SCI-003, 12.4 Elasticity and Plasticity
+; Scope: Requires existing observations after unloading. No loading test or alloy inference.
+(defrule DIA-PLASTIC-BEHAVIOUR
+  (declare (salience 20))
+  (supporting-evidence (code "permanent_set") (rule ?basis))
+  =>
+  (assert (hypothesis
+    (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR")
+    (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.")
+    (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))
