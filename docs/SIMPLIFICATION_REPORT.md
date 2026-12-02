@@ -18,7 +18,7 @@ Recovery tag: ko14-pre-simplification. The baseline working tree was clean. Git 
 
 Twenty repeated rule-description records were removed from the contextual-fact catalog; two repeated collection-material records were merged into HISTORICAL-007, which has the precise p.41 locator. Their full original records remain in the research retirement audit. Rules and contextual facts are separate endpoints and counts. The combined inspection inventory is 118 entries, compared with 205 before; only 31 are contextual knowledge records. Sources remain 28.
 
-Python/JavaScript counts include physical source lines, comments and blanks in the stated directories, excluding tests, vendor assets, dependencies and CLP. Documentation count covers current docs/*.md; research evidence is deliberately separate.
+Line counts include comments and blanks. Python covers app and scripts, excluding backend tests. JavaScript covers all src/*.js files recursively, including frontend unit tests (production-only JavaScript is 7317 → 4635 lines). Dependencies, CSS, JSON and CLP are excluded. Documentation count covers current docs/*.md; research evidence is deliberately separate.
 
 ## Removed implementations
 
