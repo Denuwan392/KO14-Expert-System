@@ -13,9 +13,9 @@ test.describe("KO14 Migrated Frontend E2E", () => {
   test("consultation runs against live CLIPS backend and opens Inference Lab", async ({ page }) => {
     await page.goto("/#/app/consultation");
     await page.getByRole("button", { name: /start consultation/i }).click();
-    await expect(page.getByText(/Next Backend-Selected Question/i)).toBeVisible();
+    await expect(page.getByText(/Next evidence question/i)).toBeVisible();
     await page.getByRole("button", { name: /^Yes$/i }).click();
-    await page.getByRole("link", { name: /Inspect in Inference Lab/i }).click();
+    await page.getByRole("link", { name: /Open Inference Laboratory/i }).click();
     await expect(page.getByText(/Strategy: BREADTH \+ Salience/i)).toBeVisible();
   });
 

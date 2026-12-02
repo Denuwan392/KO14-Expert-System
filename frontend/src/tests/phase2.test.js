@@ -46,7 +46,12 @@ describe("Phase 2 synchronization", () => {
       id: "phase2session1234567890abcdef12",
       version: 1,
       deferred: ["crack"],
-      case: { tool: "mammoty", intended_use: "unknown", scope: "normal", observations: { crack: "unknown" } },
+      case: {
+        tool: "mammoty",
+        intended_use: "unknown",
+        scope: "normal",
+        observations: { crack: "unknown" },
+      },
       result: {
         version: 1,
         question_status: "deferred",
@@ -87,8 +92,8 @@ describe("Phase 2 synchronization", () => {
 
     await renderConsultationPage(mount, { id: "phase2session1234567890abcdef12" });
     expect(mount.textContent).toContain("mammoty_context");
-    expect(mount.textContent).toContain("Backend-Deferred (1)");
-    expect(mount.textContent).toContain("deferred");
+    expect(mount.textContent).toContain("Deferred questions");
+    expect(mount.textContent).toContain("Unresolved evidence");
   });
 
   it("builds fact-to-rule-to-fact SVG graph from Step.basis and Step.produced", () => {
