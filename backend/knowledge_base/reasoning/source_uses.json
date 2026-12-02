@@ -1,0 +1,34 @@
+{
+  "SL-001": [
+    "historical_description",
+    "indigenous_terminology"
+  ],
+  "SL-002": [
+    "historical_description"
+  ],
+  "SL-003": [
+    "historical_description"
+  ],
+  "SL-004": [
+    "historical_description"
+  ],
+  "SL-005": [
+    "historical_description",
+    "indigenous_terminology"
+  ],
+  "SL-006": [
+    "indigenous_terminology"
+  ],
+  "SCI-002": [
+    "scientific_principle"
+  ],
+  "SCI-003": [
+    "scientific_principle"
+  ],
+  "SYS-001": [
+    "methodological_knowledge"
+  ],
+  "DEMO-001": [
+    "synthetic_demonstration"
+  ]
+}

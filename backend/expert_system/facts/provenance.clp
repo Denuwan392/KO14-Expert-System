@@ -65,4 +65,6 @@
   (rule-provenance (rule "VAL-COMPATIBLE") (source "SYS-001"))
   (rule-provenance (rule "VAL-OVERLAP") (source "SYS-001"))
   (rule-provenance (rule "VAL-SUBSUMPTION") (source "SYS-001"))
-  (rule-provenance (rule "VAL-CONTRADICTION") (source "SYS-001")))
+  (rule-provenance (rule "VAL-CONTRADICTION") (source "SYS-001"))
+  (rule-provenance (rule "VAL-IDENTITY-BASIS") (source "SYS-001"))
+  (rule-provenance (rule "VAL-PASSAGE-MISMATCH") (source "SYS-001")))

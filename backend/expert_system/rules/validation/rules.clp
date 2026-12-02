@@ -70,13 +70,13 @@
       (priority 65))))
 
 ; Purpose: The explicit conditions, exceptions and action duplicate an active production.
-; Conditions: (relationship (kind "duplicate") (other ?id))
+; Conditions: (relationship (extent "equal") (spelling "same") (proposed ?a) (existing ?a) (other ?id))
 ; Consequence: validation-finding / duplicate
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-DUPLICATE
   (declare (salience 20))
-  (relationship (kind "duplicate") (other ?id))
+  (relationship (extent "equal") (spelling "same") (proposed ?a) (existing ?a) (other ?id))
   =>
   (assert (validation-finding
     (code "duplicate") (rule "VAL-DUPLICATE")
@@ -84,13 +84,13 @@
     (evidence ?id) (state "possible") (priority 20))))
 
 ; Purpose: Different predicate encodings express the same requirement and action.
-; Conditions: (relationship (kind "equivalent") (other ?id))
+; Conditions: (relationship (extent "equal") (spelling "different") (proposed ?a) (existing ?a) (other ?id))
 ; Consequence: validation-finding / equivalent
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-EQUIVALENT
   (declare (salience 20))
-  (relationship (kind "equivalent") (other ?id))
+  (relationship (extent "equal") (spelling "different") (proposed ?a) (existing ?a) (other ?id))
   =>
   (assert (validation-finding
     (code "equivalent") (rule "VAL-EQUIVALENT")
@@ -98,13 +98,14 @@
     (evidence ?id) (state "possible") (priority 20))))
 
 ; Purpose: The same evidence can support these complementary requests. Review their combined usefulness.
-; Conditions: (relationship (kind "compatible") (other ?id))
+; Conditions: (relationship (extent "equal") (proposed ?a) (existing ?b&~?a) (other ?id)) (test (not (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented")))))
 ; Consequence: explanation-event / compatible
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-COMPATIBLE
   (declare (salience 20))
-  (relationship (kind "compatible") (other ?id))
+  (relationship (extent "equal") (proposed ?a) (existing ?b&~?a) (other ?id))
+  (test (not (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented")))))
   =>
   (assert (explanation-event
     (code "compatible") (rule "VAL-COMPATIBLE")
@@ -112,13 +113,13 @@
     (evidence ?id) (state "possible") (priority 20))))
 
 ; Purpose: Both productions can match some cases. Inspect the shared conditions.
-; Conditions: (relationship (kind "overlap") (other ?id))
+; Conditions: (relationship (extent "intersection") (other ?id))
 ; Consequence: explanation-event / overlap
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-OVERLAP
   (declare (salience 20))
-  (relationship (kind "overlap") (other ?id))
+  (relationship (extent "intersection") (other ?id))
   =>
   (assert (explanation-event
     (code "overlap") (rule "VAL-OVERLAP")
@@ -126,13 +127,13 @@
     (evidence ?id) (state "possible") (priority 20))))
 
 ; Purpose: One predicate set contains the other. Check whether the narrower rule adds information.
-; Conditions: (relationship (kind "subsumption") (other ?id))
+; Conditions: (relationship (extent ?e&"narrower"|"broader") (other ?id))
 ; Consequence: explanation-event / subsumption
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-SUBSUMPTION
   (declare (salience 20))
-  (relationship (kind "subsumption") (other ?id))
+  (relationship (extent ?e&"narrower"|"broader") (other ?id))
   =>
   (assert (explanation-event
     (code "subsumption") (rule "VAL-SUBSUMPTION")
@@ -140,15 +141,40 @@
     (evidence ?id) (state "possible") (priority 20))))
 
 ; Purpose: Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.
-; Conditions: (relationship (kind "contradiction") (other ?id))
+; Conditions: (relationship (proposed ?a) (existing ?b) (other ?id)) (test (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented"))))
 ; Consequence: validation-finding / contradiction
 ; Source: SYS-001, KO14 elicitation and assessment policy
 ; Scope: Finite equality predicates within the same tool and scope.
 (defrule VAL-CONTRADICTION
   (declare (salience 20))
-  (relationship (kind "contradiction") (other ?id))
+  (relationship (proposed ?a) (existing ?b) (other ?id))
+  (test (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented"))))
   =>
   (assert (validation-finding
     (code "contradiction") (rule "VAL-CONTRADICTION")
     (text "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.")
     (evidence ?id) (state "possible") (priority 20))))
+
+; Purpose: check proposed evidence scope.
+; Conditions: identity_basis mismatch.
+; Consequence: hold submission for clarification.
+; Source: SYS-001.
+; Scope: structured fields only.
+(defrule VAL-IDENTITY-BASIS
+  (declare (salience 70))
+  (field (key "identity_basis") (value "present"))
+  =>
+  (assert (validation-finding (code "identity_basis") (text "Which report establishes the claimed availability of a material record?")
+    (rule "VAL-IDENTITY-BASIS") (evidence "identity_basis") (priority 70))))
+
+; Purpose: check proposed evidence scope.
+; Conditions: passage_mismatch mismatch.
+; Consequence: hold submission for clarification.
+; Source: SYS-001.
+; Scope: structured fields only.
+(defrule VAL-PASSAGE-MISMATCH
+  (declare (salience 70))
+  (field (key "passage_mismatch") (value "present"))
+  =>
+  (assert (validation-finding (code "passage_mismatch") (text "Cite the approved passage or register the other passage for separate review.")
+    (rule "VAL-PASSAGE-MISMATCH") (evidence "passage_mismatch") (priority 70))))

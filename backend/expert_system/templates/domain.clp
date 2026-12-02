@@ -91,7 +91,9 @@
 
 (deftemplate profile-query (slot term (type STRING)) (slot crop (type STRING)) (slot size (type STRING)))
 (deftemplate passage (slot id (type STRING)) (slot statement (type STRING)))
-(deftemplate relationship (slot kind (type STRING)) (slot other (type STRING)))
+(deftemplate relationship
+  (slot extent (type STRING)) (slot spelling (type STRING)) (slot proposed (type STRING))
+  (slot existing (type STRING)) (slot other (type STRING)))
 (deftemplate deferred (slot key (type STRING)))
 
 (deftemplate classification-result
