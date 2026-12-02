@@ -1,0 +1,133 @@
+{
+  "tasks": {
+    "materials": {
+      "title": "Material Identification and Selection",
+      "sinhala": "යකඩ හා වානේ හඳුනාගැනීම",
+      "fields": [
+        "documentation",
+        "composition",
+        "provenance",
+        "conflicting_records",
+        "surface_hardness_required",
+        "core_toughness_required",
+        "cast_iron_documented",
+        "graphite_flakes_reported",
+        "graphite_spheroids_reported"
+      ],
+      "rule_file": "kb1_materials.clp"
+    },
+    "indigenous": {
+      "title": "Indigenous Blacksmithing Technology",
+      "sinhala": "දේශීය කම්මල් තාක්ෂණය",
+      "fields": [
+        "published_source",
+        "historical_context",
+        "locality",
+        "oil_claim"
+      ],
+      "rule_file": "kb2_indigenous.clp"
+    },
+    "thermal": {
+      "title": "Heat-Treatment Science",
+      "sinhala": "තාප පිරියම් සාක්ෂි",
+      "fields": [
+        "composition",
+        "thermal_history",
+        "microstructure",
+        "hardness",
+        "toughness",
+        "martensite_reported",
+        "tempering_recorded",
+        "alloy_identity_known"
+      ],
+      "rule_file": "kb3_heat_treatment.clp"
+    },
+    "testing": {
+      "title": "Metallurgical Testing and Quality Assessment",
+      "sinhala": "ලෝහ පරීක්ෂණ වාර්තා",
+      "fields": [
+        "method",
+        "scale",
+        "same_scale",
+        "provenance",
+        "hardness",
+        "toughness"
+      ],
+      "rule_file": "kb4_testing.clp"
+    },
+    "quality": {
+      "title": "Quality against a requirement",
+      "sinhala": "ලේඛනගත අවශ්‍යතාව අනුව ගුණාත්මකභාවය",
+      "fields": [
+        "method",
+        "specification",
+        "same_scale",
+        "provenance"
+      ],
+      "rule_file": "kb4_testing.clp"
+    },
+    "surface": {
+      "title": "Surface Engineering and Maintenance",
+      "sinhala": "මතුපිට සාක්ෂි",
+      "fields": [
+        "corrosion",
+        "abrasion",
+        "roughness_parameter",
+        "specification",
+        "same_scale",
+        "moisture",
+        "ferrous"
+      ],
+      "rule_file": "kb5_surface.clp"
+    },
+    "failure": {
+      "title": "Manufacturing Failure Analysis",
+      "sinhala": "නිෂ්පාදන දෝෂ විමර්ශනය",
+      "fields": [
+        "crack",
+        "deformation",
+        "process_records",
+        "prior_inspection",
+        "microstructure",
+        "persistent"
+      ],
+      "rule_file": "kb6_failure.clp"
+    }
+  },
+  "fields": {
+    "documentation": "Material identity documented",
+    "composition": "Composition report available",
+    "provenance": "Report linked to this specimen",
+    "conflicting_records": "Conflicting records",
+    "published_source": "Supporting published source available",
+    "historical_context": "Historical period documented",
+    "locality": "Locality documented",
+    "oil_claim": "Coconut-oil treatment claim reported",
+    "thermal_history": "Thermal history documented",
+    "microstructure": "Microstructure",
+    "hardness": "Hardness result available",
+    "toughness": "Separate toughness evidence available",
+    "method": "Test method documented",
+    "scale": "Hardness scale documented",
+    "same_scale": "Same method, scale and measurement conditions",
+    "specification": "Applicable acceptance requirement documented",
+    "corrosion": "Corrosion",
+    "abrasion": "Abrasion",
+    "roughness_parameter": "Roughness parameter and units documented",
+    "crack": "Crack",
+    "deformation": "Deformation",
+    "process_records": "Manufacturing process records available",
+    "prior_inspection": "Previous inspection record available",
+    "surface_hardness_required": "Surface hardness required by component use",
+    "core_toughness_required": "Core toughness required by component use",
+    "martensite_reported": "Martensite identified in laboratory report",
+    "tempering_recorded": "Tempering recorded",
+    "alloy_identity_known": "Alloy identity documented",
+    "cast_iron_documented": "Cast-iron family identified by report",
+    "graphite_flakes_reported": "Graphite flakes reported in metallography",
+    "graphite_spheroids_reported": "Graphite spheroids reported in metallography",
+    "persistent": "Shape change remains after unloading",
+    "moisture": "Damp exposure recorded",
+    "ferrous": "Iron or steel documented"
+  }
+}

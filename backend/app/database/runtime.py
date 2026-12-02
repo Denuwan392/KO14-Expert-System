@@ -1,10 +1,12 @@
 import json
+import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import lru_cache
+from pathlib import Path
 
 from alembic.config import Config
-from sqlalchemy import Engine, create_engine, select, text
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session
 
 from alembic import command
@@ -28,6 +30,40 @@ def transaction(write: bool = True) -> Iterator[Store]:
         yield Store(db)
 
 
+def backup_before_migration() -> None:
+    """Back up existing SQLite data before the one-time schema retirement."""
+    from sqlalchemy.engine import make_url
+
+    url = make_url(database_url())
+    path = Path(url.database or "")
+    if url.drivername != "sqlite" or not path.is_file():
+        return
+    with sqlite3.connect(path) as db:
+        if not db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='documents'"
+        ).fetchone():
+            return
+        revision = db.execute("SELECT version_num FROM alembic_version").fetchone()
+        if revision and revision[0] != "0001":
+            return
+        destination = path.with_name(path.name + ".pre-simplification.bak")
+        if destination.exists():
+            raise RuntimeError(
+                f"Recovery backup already exists: {destination}. Inspect it before migrating this database."
+            )
+        with sqlite3.connect(destination) as backup:
+            db.backup(backup)
+        rows = [
+            {"kind": r[0], "key": r[1], "payload": json.loads(r[2])}
+            for r in db.execute(
+                "SELECT kind,key,payload FROM documents ORDER BY kind,key"
+            )
+        ]
+        destination.with_suffix(destination.suffix + ".json").write_text(
+            json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
+        )
+
+
 def initialize() -> None:
     command.upgrade(Config(str(ROOT / "alembic.ini")), "head")
     with transaction() as store:
@@ -40,27 +76,9 @@ def initialize() -> None:
                 "version",
                 "00000001",
                 Version(
-                    id=1, parent=None, entries={}, reason="Baseline production rules"
+                    id=1,
+                    parent=None,
+                    entries={},
+                    reason="Reviewed simplified knowledge base",
                 ),
             )
-        else:
-            old_versions = list(
-                store.db.scalars(
-                    select(Document)
-                    .where(Document.kind == "version")
-                    .order_by(Document.key)
-                )
-            )
-            if "release" not in old_versions[-1].payload:
-                head = Version.model_validate(old_versions[-1].payload)
-                new = Version(
-                    id=head.id + 1,
-                    parent=head.id,
-                    entries=head.entries,
-                    reason="Phase 2 domain release",
-                )
-                store.put("version", f"{new.id:08}", new)
-        for row in json.loads(
-            (ROOT / "tests/fixtures/scenarios.json").read_text(encoding="utf-8")
-        ):
-            store.db.merge(Document(kind="scenario", key=row["id"], payload=row))

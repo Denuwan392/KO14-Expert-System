@@ -9,7 +9,7 @@ def test_approval_cycle(client, candidate):
         return r.json()
 
     case = {
-        "tool": candidate.tool,
+        "task": candidate.task,
         "scope": candidate.scope,
         "observations": candidate.conditions,
     }
@@ -35,11 +35,21 @@ def test_approval_cycle(client, candidate):
             "trace"
         ]
     }
-    assert "(defrule " + rule in client.get(BASE + "/rules/" + rule).json()["code"]
+    from pathlib import Path
+
+    inspection = client.get(BASE + "/rules/" + rule).json()
+    file = Path(inspection["path"])
+    assert file.exists()
     assert (
-        client.get(BASE + "/knowledge/" + rule).json()["evidence_status"]
-        == "synthetic-demo"
+        "\n".join(
+            file.read_text().splitlines()[
+                inspection["start_line"] - 1 : inspection["end_line"]
+            ]
+        )
+        == inspection["code"]
     )
+    assert "(defrule " + rule in client.get(BASE + "/rules/" + rule).json()["code"]
+    assert client.get(BASE + "/rules/" + rule).json()["source_id"] == "DEMO-001"
     assert (
         client.post(BASE + review, headers=ADMIN, json={"reason": "twice"}).status_code
         == 409
@@ -50,9 +60,9 @@ def test_approval_cycle(client, candidate):
     }
     assert rule in {
         s["fired"]
-        for s in post(
-            f"/consultations/{active['id']}/answers", json={"observations": {}}
-        )["result"]["trace"]
+        for s in post(f"/consultations/{active['id']}/answers", json=case)["result"][
+            "trace"
+        ]
     }
     assert old["version"] == 1
 
@@ -84,16 +94,20 @@ def test_routes(client):
         "knowledge/versions",
     ]:
         assert client.get(BASE + "/" + path).status_code == 200
-    case = client.post(BASE + "/consultations", json={"tool": "hoe"}).json()
+    case = client.post(BASE + "/consultations", json={"task": "surface"}).json()
+    saved = client.get(BASE + f"/consultations/{case['id']}").json()
+    assert {"questions", "hypotheses", "trace", "working_memory"} <= saved[
+        "result"
+    ].keys()
     for path in ["questions", "result", "trace"]:
         assert (
-            client.get(BASE + f"/consultations/{case['id']}/{path}").status_code == 200
+            client.get(BASE + f"/consultations/{case['id']}/{path}").status_code == 404
         )
 
 
 def test_review_exceptions_and_archived_code(client, candidate):
     payload = candidate.model_dump()
-    payload["unless"] = {"crack": "yes"}
+    payload["unless"] = {"same_scale": "yes"}
     aid = client.post(BASE + "/acquisitions", json=payload).json()["id"]
     client.post(BASE + f"/acquisitions/{aid}/submit").raise_for_status()
     client.post(
@@ -101,14 +115,14 @@ def test_review_exceptions_and_archived_code(client, candidate):
         headers=ADMIN,
         json={"reason": "Synthetic exception checked"},
     ).raise_for_status()
-    url = client.get(BASE + "/rules/EXT-" + aid).json()["path"]
-    code = client.get(url).text
-    assert '(key "crack") (value "no")' in code
+    url = BASE + "/rules/EXT-" + aid + "?version=2"
+    code = client.get(url).json()["code"]
+    assert '(key "same_scale") (value "no")' in code
     for value, expected in [("no", True), ("unknown", False), ("yes", False)]:
         data = {
-            "tool": "mammoty",
+            "task": "testing",
             "scope": "synthetic-demo",
-            "observations": {**candidate.conditions, "crack": value},
+            "observations": {**candidate.conditions, "same_scale": value},
         }
         found = client.post(BASE + "/consultations", json=data).json()["result"][
             "recommendations"
@@ -119,7 +133,7 @@ def test_review_exceptions_and_archived_code(client, candidate):
         headers=ADMIN,
         json={"reason": "restore"},
     ).raise_for_status()
-    assert client.get(url).text == code
+    assert client.get(url).json()["code"] == code
 
 
 def test_stale_review_is_atomic(client, candidate):

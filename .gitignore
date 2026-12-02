@@ -15,3 +15,10 @@ dist/
 coverage/
 playwright-report/
 test-results/
+
+backend/expert_system/approved/
+*.bak
+*.bak.json
+
+/exports/
+backend/exports/

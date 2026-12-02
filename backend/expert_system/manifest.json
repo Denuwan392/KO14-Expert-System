@@ -1,14 +1,16 @@
 {
   "load_order": [
     "templates/domain.clp",
-    "facts/provenance.clp",
-    "facts/eligibility.clp",
-    "rules/diagnosis/rules.clp",
-    "rules/questioning/rules.clp",
-    "rules/acquisition/rules.clp",
-    "rules/validation/rules.clp",
-    "rules/explanation/rules.clp",
-    "rules/classification/rules.clp"
-  ],
-  "dependencies": "All facts and rules require templates/domain.clp; explanations join provenance."
+    "facts/domain.clp",
+    "rules/acquisition.clp",
+    "rules/explanation.clp",
+    "rules/kb1_materials.clp",
+    "rules/kb2_indigenous.clp",
+    "rules/kb3_heat_treatment.clp",
+    "rules/kb4_testing.clp",
+    "rules/kb5_surface.clp",
+    "rules/kb6_failure.clp",
+    "rules/questioning.clp",
+    "rules/validation.clp"
+  ]
 }

@@ -7,11 +7,9 @@ from app.models.entities import Document
 from app.repositories.store import Conflict, Store
 from app.schemas.contracts import (
     Acquisition,
-    Answers,
     Candidate,
-    Case,
     Consultation,
-    Contract,
+    ConsultationInput,
     SourceProposal,
     SourceReview,
     Version,
@@ -35,34 +33,28 @@ class Workflows:
     def version(self, number: int) -> Version:
         return self.store.get("version", f"{number:08}", Version)
 
-    def consult(self, case: Case) -> Consultation:
+    def consult(self, case: ConsultationInput) -> Consultation:
         version = self.current()
         row = Consultation(
             id=uuid4().hex,
             version=version.id,
-            case=case,
+            request=case,
             result=self.inference.consult(case, version),
         )
         self.store.put("consultation", row.id, row)
         return row
 
-    def answer(self, identifier: str, answers: Answers) -> Consultation:
+    def answer(self, identifier: str, payload: ConsultationInput) -> Consultation:
         row = self.store.get("consultation", identifier, Consultation)
-        row.case.observations.update(answers.observations)
-        deferred = set(row.deferred)
-        for key, value in answers.observations.items():
-            if value == "unknown":
-                deferred.add(key)
-            else:
-                deferred.discard(key)
-        row.deferred = sorted(deferred)
-        row.result = self.inference.consult(
-            row.case, self.version(row.version), tuple(row.deferred)
-        )
-        self.store.put("consultation", row.id, row)
-        self.store.put(
-            "answer", uuid4().hex, AnswerEvent(consultation_id=row.id, answers=answers)
-        )
+        if (row.request.task, row.request.component, row.request.scope) != (
+            payload.task,
+            payload.component,
+            payload.scope,
+        ):
+            raise Conflict("Task, component and scope are fixed for a consultation")
+        row.request = payload
+        row.result = self.inference.consult(payload, self.version(row.version))
+        self.store.put("consultation", identifier, row)
         return row
 
     def acquire(self, c: Candidate, identifier: str | None = None) -> Acquisition:
@@ -123,70 +115,44 @@ class Workflows:
     def regression(
         self, identifier: str, c: Candidate, old: Version, new: Version
     ) -> None:
-        if c.technical_conditions:
-            from app.services.technical import InvestigationInput, TechnicalEngine
-
-            engine = TechnicalEngine()
-            technical_case = InvestigationInput.model_validate(
-                {
-                    "task": c.technical_task,
-                    "scope": c.scope,
-                    "observations": dict(c.technical_conditions),
-                }
-            )
-            rule = "EXT-" + identifier
-            if not any(
-                f.rule == rule
-                for f in engine.consult(technical_case, new).recommendations
-            ):
-                raise Conflict("Technical activation regression failed")
-            for key in c.technical_conditions:
-                missing = technical_case.model_copy(deep=True)
-                missing.observations.pop(key)
-                if any(
-                    f.rule == rule for f in engine.consult(missing, new).recommendations
-                ):
-                    raise Conflict("Technical missing-evidence regression failed")
-            technical_case.scope = (
-                "normal" if c.scope == "synthetic-demo" else "synthetic-demo"
-            )
-            if any(
-                f.rule == rule
-                for f in engine.consult(technical_case, new).recommendations
-            ):
-                raise Conflict("Technical scope regression failed")
-            return
-        if c.tool is None:
-            raise Conflict("Missing implement scope")
-        case = Case(tool=c.tool, scope=c.scope, observations=dict(c.conditions))
-        for key, value in c.unless.items():
-            case.observations[key] = "no" if value == "yes" else "yes"
+        case = ConsultationInput.model_validate(
+            {
+                "task": c.task,
+                "scope": c.scope,
+                "observations": {
+                    **c.conditions,
+                    **{k: "no" if v == "yes" else "yes" for k, v in c.unless.items()},
+                },
+            }
+        )
         rule = "EXT-" + identifier
         before = self.inference.consult(case, old)
         after = self.inference.consult(case, new)
-        if not any(
-            f.rule == rule and f.code == c.conclusion
-            for f in after.recommendations + after.classifications
-        ) or [(h.code, h.state, h.rule, h.evidence) for h in before.hypotheses] != [
-            (h.code, h.state, h.rule, h.evidence) for h in after.hypotheses
-        ]:
+        if not any(f.rule == rule for f in after.recommendations) or [
+            (h.code, h.state) for h in before.hypotheses
+        ] != [(h.code, h.state) for h in after.hypotheses]:
             raise Conflict("Activation regression failed")
+        for key in c.conditions:
+            missing = case.model_copy(deep=True)
+            missing.observations.pop(key)
+            if any(
+                f.rule == rule
+                for f in self.inference.consult(missing, new).recommendations
+            ):
+                raise Conflict("Missing-evidence regression failed")
         for key, value in c.unless.items():
             excepted = case.model_copy(deep=True)
             excepted.observations[key] = value
-            if any(f.rule == rule for f in self.outputs(excepted, new)):
+            if any(
+                f.rule == rule
+                for f in self.inference.consult(excepted, new).recommendations
+            ):
                 raise Conflict("Exception regression failed")
-        case.observations.pop(next(iter(c.conditions)))
-        if any(f.rule == rule for f in self.outputs(case, new)):
-            raise Conflict("Missing-condition regression failed")
         case.scope = "normal" if c.scope == "synthetic-demo" else "synthetic-demo"
-        case.observations.update(c.conditions)
-        if any(f.rule == rule for f in self.outputs(case, new)):
-            raise Conflict("Scope isolation regression failed")
-
-    def outputs(self, case: Case, version: Version):
-        result = self.inference.consult(case, version)
-        return result.recommendations + result.classifications
+        if any(
+            f.rule == rule for f in self.inference.consult(case, new).recommendations
+        ):
+            raise Conflict("Scope regression failed")
 
     def register_source(self, proposal: SourceProposal) -> SourceReview:
         key = proposal.source.id
@@ -223,14 +189,9 @@ class Workflows:
             id=current.id + 1,
             parent=current.id,
             grants=target.grants,
-            release=target.release,
+            base_digest=target.base_digest,
             entries=target.entries,
             reason=f"Restored {number}. {reason}",
         )
         self.store.put("version", f"{new.id:08}", new)
         return new
-
-
-class AnswerEvent(Contract):
-    consultation_id: str
-    answers: Answers

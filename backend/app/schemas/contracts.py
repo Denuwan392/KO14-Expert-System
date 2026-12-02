@@ -7,82 +7,101 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 Text = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)
 ]
-Tool = Literal["mammoty", "hoe", "trowel"]
-Key = Literal[
-    "crack",
-    "deformation",
-    "persistent",
-    "prior_damage",
-    "corrosion",
-    "moisture",
-    "wear",
-    "material_known",
-    "ferrous",
-    "use_known",
-    "history_known",
-    "handle_curve",
-    "prior_profile_same",
-    "blade_affected",
-    "same_tool_reference",
-]
-Value = Literal["yes", "no", "unknown", "conflicting"]
 Scope = Literal["normal", "synthetic-demo"]
-Action = Literal[
-    "request_history",
-    "request_inspection",
-    "request_material_record",
-    "identity_documented",
-    "identity_unresolved",
+Task = Literal[
+    "materials", "indigenous", "thermal", "testing", "quality", "surface", "failure"
 ]
+Answer = Literal["yes", "no", "unknown", "conflicting"]
+Action = Literal["request_history", "request_inspection", "request_material_record"]
 
 
 class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class ProfileQuery(Contract):
+class Measurement(Contract):
+    parameter: Literal[
+        "hardness", "tensile_strength", "impact_energy", "Ra", "Rq", "carbon"
+    ]
+    method: Literal[
+        "Rockwell",
+        "Vickers",
+        "Brinell",
+        "tensile",
+        "impact",
+        "profilometry",
+        "chemical",
+    ]
+    unit: Literal["HRC", "HRBW", "HV", "HBW", "MPa", "J", "um", "mass_percent"]
+    value: float = Field(allow_inf_nan=False)
+    uncertainty: float = Field(ge=0, allow_inf_nan=False)
+    report_id: str = Field(min_length=1, max_length=120)
+    conditions: str = Field(min_length=1, max_length=120)
+
+    @model_validator(mode="after")
+    def coherent(self):
+        allowed = {
+            "hardness": {
+                "Rockwell": {"HRC", "HRBW"},
+                "Vickers": {"HV"},
+                "Brinell": {"HBW"},
+            },
+            "tensile_strength": {"tensile": {"MPa"}},
+            "impact_energy": {"impact": {"J"}},
+            "Ra": {"profilometry": {"um"}},
+            "Rq": {"profilometry": {"um"}},
+            "carbon": {"chemical": {"mass_percent"}},
+        }
+        if self.unit not in allowed[self.parameter].get(self.method, set()):
+            raise ValueError("Parameter, test method and unit are incompatible")
+        return self
+
+
+class Requirement(Measurement):
+    lower: float = Field(allow_inf_nan=False)
+    upper: float = Field(allow_inf_nan=False)
+    specification_id: str = Field(min_length=1, max_length=120)
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.lower > self.upper:
+            raise ValueError("Requirement bounds must be ordered")
+        return self
+
+
+class ConsultationInput(Contract):
+    scope: Literal["normal", "synthetic-demo"] = "normal"
     term: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
-    ]
-    crop: Literal["kurakkan", "other", "unknown"] = "unknown"
-    size: Literal["smaller", "other", "unknown"] = "unknown"
-
-
-class Answers(Contract):
-    observations: dict[Key, Value] = Field(
-        default_factory=dict, examples=[{"deformation": "yes"}]
-    )
-
-
-class Case(Answers):
-    tool: Tool
-    intended_use: Literal[
-        "soil_preparation", "weeding", "planting", "household", "unknown"
     ] = "unknown"
-    scope: Scope = "normal"
+    crop: Literal["kurakkan", "other", "unknown"] | None = None
+    size: Literal["smaller", "other", "unknown"] | None = None
+    measurement: Measurement | None = None
+    requirement: Requirement | None = None
+    task: Task
+    observations: dict[str, Answer] = Field(default_factory=dict, max_length=12)
+    component: Literal["agricultural", "industrial", "historical"] = "industrial"
+
+    @model_validator(mode="after")
+    def known_fields(self):
+        from app.domain.catalog import task_catalog
+
+        permitted = set(task_catalog()["tasks"][self.task]["fields"])
+        if self.observations.keys() - permitted:
+            raise ValueError("Observation is outside the selected task vocabulary")
+        return self
 
 
 class Candidate(Contract):
-    technical_task: (
-        Literal[
-            "materials",
-            "indigenous",
-            "thermal",
-            "testing",
-            "quality",
-            "surface",
-            "failure",
-        ]
-        | None
-    ) = None
-    technical_conditions: dict[str, Literal["yes", "no"]] = Field(
+    statement: Text
+    task: Task | None = None
+    conditions: dict[str, Literal["yes", "no"]] = Field(
         default_factory=dict, max_length=12
     )
-
-    domain_module: Literal[
-        "legacy", "materials", "indigenous", "thermal", "testing", "surface", "failure"
-    ] = "legacy"
-    technical_evidence: dict[
+    unless: dict[str, Literal["yes", "no"]] = Field(default_factory=dict, max_length=12)
+    conclusion: Action | None = None
+    scope: Scope = "normal"
+    evidence: dict[
         Literal[
             "material_identity",
             "property",
@@ -95,55 +114,27 @@ class Candidate(Contract):
         ],
         Text,
     ] = Field(default_factory=dict)
-
-    category: Literal["evidence_request", "classification"] = "evidence_request"
-    statement: Text
-    scope: Scope = "normal"
-    tool: Tool | None = None
-    conditions: dict[Key, Literal["yes", "no"]] = Field(default_factory=dict)
-    conclusion: Action | None = None
     source_id: Text | None = None
     section: Text | None = None
     terminology: Text | None = None
     alternatives: Text | None = None
     differentiation: Text | None = None
     exceptions: Text | None = None
-    unless: dict[Key, Literal["yes", "no"]] = Field(default_factory=dict)
     confidence: Literal["qualitative", "unsupported"] = "qualitative"
     confirmed: bool = False
 
     @model_validator(mode="after")
-    def disjoint_conditions(self):
-        if self.technical_conditions:
-            from app.services.technical import task_catalog
+    def permitted_predicates(self):
+        from app.domain.catalog import task_catalog
 
-            if (
-                not self.technical_task
-                or self.domain_module == "legacy"
-                or self.category != "evidence_request"
-                or self.conditions
-                or self.unless
-            ):
-                raise ValueError(
-                    "Technical productions need a selected task, evidence-request category and separate predicates"
-                )
-            expected = (
-                "testing" if self.technical_task == "quality" else self.technical_task
-            )
-            if self.domain_module != expected:
-                raise ValueError("Technical task and module disagree")
-            if self.technical_conditions.keys() - set(
-                task_catalog()["tasks"][self.technical_task]["fields"]
-            ):
-                raise ValueError("Unsupported technical predicate")
-
-        if self.conclusion and (
-            self.conclusion.startswith("identity_")
-            != (self.category == "classification")
-        ):
-            raise ValueError("Choose an action from the selected production template")
         if self.conditions.keys() & self.unless.keys():
             raise ValueError("Use a single predicate for each observation")
+        if (self.conditions or self.unless) and (
+            not self.task
+            or (self.conditions.keys() | self.unless.keys())
+            - set(task_catalog()["tasks"][self.task]["fields"])
+        ):
+            raise ValueError("Select a task and supported observation predicates")
         return self
 
 
@@ -223,10 +214,9 @@ class Result(Contract):
 
 
 class Consultation(Contract):
-    deferred: list[Key] = Field(default_factory=list)
     id: str
     version: int
-    case: Case
+    request: ConsultationInput
     result: Result
 
 
@@ -283,8 +273,14 @@ class SourceReview(SourceProposal):
     reason: str | None = None
 
 
+def current_digest() -> str:
+    from app.domain.catalog import base_digest
+
+    return base_digest()
+
+
 class Version(Contract):
-    release: Literal[1, 2] = 2
+    base_digest: str = Field(default_factory=current_digest)
     grants: dict[str, SourceReview] = Field(default_factory=dict)
     id: int
     parent: int | None
@@ -299,6 +295,16 @@ class Info(Contract):
 
 
 class Rule(Contract):
+    title: str
+    start_line: int
+    end_line: int
+    salience: int
+    consequences: list[str]
+    tests: list[str] = Field(default_factory=list)
+    firings: list[Step] = Field(default_factory=list)
+    native_premises: list[str] = Field(default_factory=list)
+    produced_facts: list[str] = Field(default_factory=list)
+
     locator: str | None = None
     record_id: str | None = None
     applicability: str | None = None

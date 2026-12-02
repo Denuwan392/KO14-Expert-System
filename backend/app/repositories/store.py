@@ -18,10 +18,7 @@ class Conflict(ValueError):
 
 
 def decode[T: BaseModel](row: Document, model: type[T]) -> T:
-    payload = row.payload
-    if row.kind == "version" and "release" not in payload:
-        payload = {**payload, "release": 1}
-    return model.model_validate(payload)
+    return model.model_validate(row.payload)
 
 
 class Store:

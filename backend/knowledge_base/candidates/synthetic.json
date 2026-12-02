@@ -1,17 +1,23 @@
 {
-  "statement": "Synthetic example: request a material record for a worn mammoty with undocumented history.",
+  "statement": "Synthetic exercise: request inspection when a reported hardness test lacks specimen linkage.",
   "scope": "synthetic-demo",
-  "tool": "mammoty",
+  "task": "testing",
   "conditions": {
-    "wear": "yes",
-    "history_known": "no"
+    "hardness": "yes",
+    "provenance": "no"
   },
-  "conclusion": "request_material_record",
+  "conclusion": "request_inspection",
   "source_id": "DEMO-001",
-  "section": "Synthetic professor exercise, step 3",
-  "terminology": "Wear means a visibly changed working profile.",
-  "alternatives": "The original profile may have differed.",
-  "differentiation": "Compare an earlier dated image.",
-  "exceptions": "Applies only to a reported worn profile and an undocumented history.",
+  "section": "Synthetic professor exercise",
+  "terminology": "Hardness report and specimen linkage are separate records.",
+  "alternatives": "The report may refer to a different specimen.",
+  "differentiation": "Compare report and specimen identifiers.",
+  "exceptions": "Applies only to the explicitly reported evidence; unknown does not satisfy a predicate.",
+  "evidence": {
+    "method": "Rockwell",
+    "unit": "HRC",
+    "specification": "Synthetic exercise only",
+    "claim_evidence": "Explicitly synthetic fixture"
+  },
   "confirmed": true
 }

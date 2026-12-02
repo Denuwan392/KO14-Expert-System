@@ -1,20 +1,18 @@
-"""Per-run CLIPS environment. Capture the first activation, then verify one firing."""
+"""One isolated native CLIPS environment per consultation or acquisition."""
 
 import json
 import re
-from typing import Any, Protocol, get_args
+from pathlib import Path
+from typing import Any, Protocol
 
 import clips
 
 from app.core.config import KB, SHELL
-from app.domain.catalog import records, rules
-from app.domain.compiler import compile_rule
+from app.domain.catalog import base_digest, records, rules, task_catalog
 from app.schemas.contracts import (
     Candidate,
-    Case,
+    ConsultationInput,
     Finding,
-    Key,
-    ProfileQuery,
     Result,
     Step,
     Version,
@@ -26,27 +24,21 @@ class InferenceFailure(RuntimeError):
 
 
 class Inference(Protocol):
-    def consult(
-        self, case: Case, version: Version, deferred: tuple[Key, ...] = ()
-    ) -> Result: ...
-    def acquire(self, c: Candidate, version: Version) -> Result: ...
+    def consult(self, case: ConsultationInput, version: Version) -> Result: ...
+    def acquire(self, candidate: Candidate, version: Version) -> Result: ...
 
 
 def predicates(c: Candidate) -> dict[str, str]:
-    required: dict[str, str] = {
-        k: v for k, v in (c.technical_conditions or c.conditions).items()
+    return {
+        **c.conditions,
+        **{k: "no" if v == "yes" else "yes" for k, v in c.unless.items()},
     }
-    required.update(
-        {key: "no" if value == "yes" else "yes" for key, value in c.unless.items()}
-    )
-    return required
 
 
 def predicate_extent(candidate: Candidate, active: Candidate) -> str | None:
     if (
-        (candidate.tool, candidate.scope, candidate.technical_task)
-        != (active.tool, active.scope, active.technical_task)
-        or not (candidate.conditions or candidate.technical_conditions)
+        (candidate.task, candidate.scope) != (active.task, active.scope)
+        or not candidate.conditions
         or not candidate.conclusion
     ):
         return None
@@ -66,85 +58,98 @@ class ClipsEngine:
     def __init__(self, limit: int = 128):
         self.limit = limit
 
-    def environment(
-        self,
-        version: Version,
-        legacy: bool = False,
-        technical_acquisition: bool = False,
-    ) -> Any:
+    def environment(self, version: Version) -> Any:
+        if version.base_digest != base_digest():
+            raise InferenceFailure(
+                "Knowledge code changed. Restore the matching Git revision or explicitly initialize a reviewed base; saved results remain readable."
+            )
         env = clips.Environment()
         env.strategy = clips.Strategy.BREADTH
-        paths = json.loads((SHELL / "manifest.json").read_text(encoding="utf-8"))[
-            "load_order"
-        ]
-        for path in ["releases/phase1.clp"] if legacy else paths:
+        for path in json.loads((SHELL / "manifest.json").read_text())["load_order"]:
             env.load(str(SHELL / path))
-        for identifier, candidate in sorted(version.entries.items()):
-            if not candidate.technical_conditions:
-                env.build(compile_rule(identifier, candidate))
-        if technical_acquisition:
-            env.load(str(SHELL / "technical/acquisition.clp"))
+        catalog = rules(version)
+        for key, rule in catalog.items():
+            if key.startswith("EXT-"):
+                env.load(
+                    str(
+                        Path(rule.path)
+                        if Path(rule.path).is_absolute()
+                        else SHELL.parent / rule.path.removeprefix("backend/")
+                    )
+                )
         env.reset()
-        if not legacy:
-            uses = json.loads(
-                (KB / "reasoning/source_uses.json").read_text(encoding="utf-8")
+        for rule in catalog.values():
+            env.find_template("rule-provenance").assert_fact(
+                rule=rule.id, source=rule.source_id
             )
-            uses.update(
-                {
-                    key: [grant.use]
-                    for key, grant in version.grants.items()
-                    if grant.status == "approved"
-                }
+        referenced = {
+            identifier
+            for rule in catalog.values()
+            for identifier in re.findall(r'\(passage \(id "([^"]+)"', rule.code)
+        }
+        for identifier in sorted(referenced):
+            record = records()[identifier]
+            env.find_template("passage").assert_fact(
+                id=record.id, statement=record.conclusion
             )
-            for key, permissions in uses.items():
-                if set(permissions) & {
-                    "scientific_principle",
-                    "operational_engineering_guidance",
-                }:
+        uses = json.loads((KB / "reasoning/source_uses.json").read_text())
+        uses.update(
+            {k: [v.use] for k, v in version.grants.items() if v.status == "approved"}
+        )
+        for key, permissions in uses.items():
+            for scope, eligible in [
+                (
+                    "normal",
+                    bool(
+                        set(permissions)
+                        & {"scientific_principle", "operational_engineering_guidance"}
+                    ),
+                ),
+                ("synthetic-demo", "synthetic_demonstration" in permissions),
+            ]:
+                if eligible:
                     env.find_template("eligible-source").assert_fact(
-                        id=key, scope="normal"
+                        id=key, scope=scope
                     )
-                if "synthetic_demonstration" in permissions:
-                    env.find_template("eligible-source").assert_fact(
-                        id=key, scope="synthetic-demo"
-                    )
-            self.load_passages(env)
         return env
 
-    def load_passages(self, env: Any) -> None:
-        passage = env.find_template("passage")
-        for record_id in sorted({r.record_id for r in rules().values() if r.record_id}):
-            passage.assert_fact(id=record_id, statement=records()[record_id].conclusion)
-
-    def consult(
-        self, case: Case, version: Version, deferred: tuple[Key, ...] = ()
-    ) -> Result:
-        env = self.environment(version, legacy=version.release == 1)
-        env.find_template("consultation").assert_fact(
-            tool=case.tool, scope=case.scope, activity=case.intended_use
-        )
-        for key in get_args(Key):
-            if version.release == 1 and key in {
-                "handle_curve",
-                "prior_profile_same",
-                "blade_affected",
-                "same_tool_reference",
-            }:
-                continue
-            value = case.observations.get(key, "unknown")
-            if (
-                key == "use_known"
-                and key not in case.observations
-                and case.intended_use != "unknown"
-            ):
-                value = "yes"
-            if value == "unknown":
-                env.find_template("unknown").assert_fact(key=key)
-            else:
-                env.find_template("observation").assert_fact(key=key, value=value)
+    def consult(self, case: ConsultationInput, version: Version) -> Result:
+        env = self.environment(version)
+        env.find_template("investigation").assert_fact(task=case.task, scope=case.scope)
+        if case.task == "indigenous":
+            env.find_template("technical-term").assert_fact(value=case.term.casefold())
+            env.find_template("profile-query").assert_fact(
+                term=case.term.casefold(),
+                crop=case.crop or "unknown",
+                size=case.size or "unknown",
+            )
+        fields = task_catalog()["tasks"][case.task]["fields"]
+        for key in fields:
+            env.find_template("technical-input").assert_fact(
+                key=key, value=case.observations.get(key, "unknown")
+            )
+        if case.measurement:
+            env.find_template("test-report").assert_fact(
+                parameter=case.measurement.parameter
+            )
+        if case.measurement and case.requirement:
+            m, q = case.measurement, case.requirement
+            env.find_template("comparison").assert_fact(
+                comparable="yes"
+                if (m.parameter, m.method, m.unit, m.conditions)
+                == (q.parameter, q.method, q.unit, q.conditions)
+                else "no",
+                low=m.value - m.uncertainty,
+                high=m.value + m.uncertainty,
+                minimum=q.lower,
+                maximum=q.upper,
+            )
         result = self.evaluate(env, version)
         for question in result.questions.copy():
-            if question.code in deferred:
+            if case.observations.get(question.code) == "unknown" or (
+                question.code in {"crop", "size"}
+                and getattr(case, question.code) == "unknown"
+            ):
                 result.questions.remove(question)
                 result.deferred_questions.append(question)
         result.question_status = (
@@ -154,25 +159,39 @@ class ClipsEngine:
             if result.deferred_questions
             else "complete"
         )
-        return result
-
-    def classify(self, query: ProfileQuery, version: Version) -> Result:
-        env = self.environment(version)
-        env.find_template("profile-query").assert_fact(
-            term=query.term.casefold(), crop=query.crop, size=query.size
+        selected = {q.code for q in result.questions + result.deferred_questions}
+        result.evidence_status = {
+            "pending": [q.code for q in result.questions],
+            "deferred": [q.code for q in result.deferred_questions],
+            "unavailable": [k for k, v in case.observations.items() if v == "unknown"],
+            "conflicting": [
+                k for k, v in case.observations.items() if v == "conflicting"
+            ],
+            "resolved_reports": [
+                k for k, v in case.observations.items() if v in {"yes", "no"}
+            ],
+            "not_currently_selected": sorted(
+                set(fields) - set(case.observations) - selected
+            ),
+            "unresolved_interpretations": [
+                h.code for h in result.hypotheses if h.state == "possible"
+            ],
+        }
+        result.stopping_reason = (
+            "Selected evidence is still available to ask."
+            if result.questions
+            else "Further independent evidence is needed; deferred reports remain unresolved."
+            if result.deferred_questions
+            else "The available evidence is insufficient for a substantive interpretation; the technical question remains unresolved."
+            if any(r.rule == "STR-INSUFFICIENT-OUTCOME" for r in result.recommendations)
+            else "The selected evidence queue has ended. Possible causes and applicability still require independent review."
         )
-        result = self.evaluate(env, version)
-        result.limitations = "Historical vocabulary and catalogue comparison only. Specimen identity, present function and material require independent evidence."
+        result.limitations = "Interpretation of reported evidence only. No grade certification, process schedule or fitness-for-use decision. Historical terminology does not establish contemporary practice."
         return result
 
     def acquire(self, c: Candidate, version: Version) -> Result:
-        env = self.environment(
-            version, technical_acquisition=c.domain_module != "legacy"
-        )
-
-        env.find_template("knowledge-candidate").assert_fact(
-            tool=c.tool or "", scope=c.scope, signature="", action=c.conclusion or ""
-        )
+        env = self.environment(version)
+        env.find_template("knowledge-candidate").assert_fact(scope=c.scope)
         for key, active in version.entries.items():
             extent = predicate_extent(c, active)
             if extent:
@@ -185,35 +204,26 @@ class ClipsEngine:
                     existing=active.conclusion,
                     other="EXT-" + key,
                 )
-        additional_sources = {}
-        if c.domain_module != "legacy":
-            catalog = json.loads((SHELL / "technical/acquisition.json").read_text())
-            for field_name in (
-                "material_identity",
-                "property",
-                "method",
-                "unit",
-                "specification",
-                "period",
-                "locality",
-                "claim_evidence",
-            ):
-                if not c.technical_evidence.get(field_name):
-                    env.find_template("field").assert_fact(
-                        key="technical-" + field_name, value="missing"
-                    )
+        for name in (
+            "material_identity",
+            "property",
+            "method",
+            "unit",
+            "specification",
+            "period",
+            "locality",
+            "claim_evidence",
+        ):
             env.find_template("field").assert_fact(
-                key="domain-module", value=c.domain_module
+                key="technical-" + name,
+                value=c.evidence.get(name, "missing").strip().casefold(),
             )
-            for field_name, value in c.technical_evidence.items():
-                env.find_template("field").assert_fact(
-                    key="technical-" + field_name, value=value.strip().casefold()
-                )
-            additional_sources = {r["id"]: r["source_id"] for r in catalog}
+        env.find_template("field").assert_fact(
+            key="domain-module",
+            value="testing" if c.task == "quality" else c.task or "unselected",
+        )
         field = env.find_template("field")
         for key, value in c.model_dump().items():
-            if c.technical_conditions and key in {"tool", "conditions"}:
-                continue
             if not value:
                 field.assert_fact(key=key, value="missing")
         if (
@@ -234,10 +244,6 @@ class ClipsEngine:
             and not c.unless
         ):
             field.assert_fact(key="narrative_exception", value="present")
-        if c.category == "classification" and c.conclusion:
-            expected = "yes" if c.conclusion == "identity_documented" else "no"
-            if c.conditions.get("material_known") != expected:
-                field.assert_fact(key="identity_basis", value="present")
         if c.terminology:
             field.assert_fact(key="descriptor", value=c.terminology.casefold())
         field.assert_fact(key="statement", value=c.statement.casefold())
@@ -251,13 +257,11 @@ class ClipsEngine:
             field.assert_fact(key="passage_mismatch", value="present")
         if c.source_id:
             field.assert_fact(key="citation", value=c.source_id)
-        result = self.evaluate(env, version, additional_sources)
+        result = self.evaluate(env, version)
         result.limitations = "Structured and lexical checks only. A reviewer must inspect the cited evidence and applicability."
         return result
 
-    def evaluate(
-        self, env: Any, version: Version, rule_sources: dict[str, str] | None = None
-    ) -> Result:
+    def evaluate(self, env: Any, version: Version) -> Result:
         trace: list[Step] = []
         fact_text = {f.index: str(f) for f in env.facts()}
         premises: dict[int, list[str]] = {}
@@ -287,15 +291,13 @@ class ClipsEngine:
             {"EXT-" + k: v.source_id or "" for k, v in version.entries.items()}
         )
         hypothesis_layers = {
-            "visible_discontinuity": "observable_symptom",
-            "surface_deterioration": "observable_symptom",
+            "crack_symptom": "observable_symptom",
+            "deformation_symptom": "observable_symptom",
             "plastic_behaviour": "possible_mechanism",
             "elastic_response": "physical_behaviour",
             "permanent_set": "physical_behaviour",
-            "preexisting_damage": "contributing_condition",
             "iron_corrosion": "possible_mechanism",
         }
-        origins.update(rule_sources or {})
         output: dict[str, list[Finding]] = {}
         for fact in env.facts():
             kind = fact.template.name
@@ -318,14 +320,8 @@ class ClipsEngine:
                         data["code"], "alternative_explanation"
                     ),
                 }.get(kind, kind.replace("-", "_"))
-                if data["code"] == "tool_context" or data["rule"].startswith("HIS-"):
-                    layer = (
-                        "documented_classification"
-                        if kind == "hypothesis" or data["code"] == "tool_context"
-                        else layer
-                    )
-                if data["code"] in {"limited_assessment", "comparison_limit"}:
-                    layer = "qualified_assessment"
+                if kind == "hypothesis" and data["rule"].startswith("HIS-"):
+                    layer = "documented_classification"
                 output.setdefault(kind, []).append(
                     Finding(
                         **data,
