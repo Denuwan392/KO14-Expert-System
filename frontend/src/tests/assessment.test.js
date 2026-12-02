@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   assessmentReport,
   missingEvidence,
+  printAssessment,
 } from "@/components/consultation/assessment.js";
 import { activeConsultation } from "@/components/consultation/activeConsultation.js";
 import { label } from "@/utils/assessment.js";
@@ -52,6 +53,23 @@ beforeEach(() => {
   localStorage.setItem("ko14_locale", "en");
 });
 describe("assessment presentation", () => {
+  it("prints every report section independently of screen tabs and preserves unknown evidence", () => {
+    vi.spyOn(window, "print").mockImplementation(() => {});
+    printAssessment(session("permanent_set", "supported"), {}, false);
+    const report = document.getElementById("ko14-print-report");
+    expect(window.print).toHaveBeenCalledOnce();
+    expect(report.textContent).toContain("Is the material documented?");
+    expect(report.querySelectorAll(".hidden")).toHaveLength(0);
+    expect(report.querySelectorAll(".technical-details")).toHaveLength(0);
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.getElementById("ko14-print-report")).toBeNull();
+    printAssessment(session("permanent_set", "supported"), {}, true);
+    expect(document.getElementById("ko14-print-report").textContent).toContain(
+      "DIA-REAL",
+    );
+    expect(document.querySelector("#ko14-print-report details").open).toBe(true);
+    window.dispatchEvent(new Event("afterprint"));
+  });
   it.each([
     ["permanent_set", "supported"],
     ["changed_handle_profile", "contradicted"],

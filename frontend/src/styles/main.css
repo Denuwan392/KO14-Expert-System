@@ -515,3 +515,42 @@ body {
     border: 1px solid #888;
   }
 }
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.domain-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+}
+.domain-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.print-surface {
+  display: none;
+}
+@media print {
+  body.printing-assessment > :not(#ko14-print-report) {
+    display: none !important;
+  }
+  .print-surface {
+    display: block;
+    padding: 12mm;
+  }
+}
+@media (max-width: 1100px) {
+  .domain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .domain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

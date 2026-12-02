@@ -1,4 +1,8 @@
-import { assessmentReport, modeControl } from "@/components/consultation/assessment.js";
+import {
+  assessmentReport,
+  modeControl,
+  printAssessment,
+} from "@/components/consultation/assessment.js";
 import { renderError, renderLoading } from "@/components/feedback/states.js";
 import { apiClient, formatApiError } from "@/services/apiClient.js";
 import { el } from "@/utils/dom.js";
@@ -38,7 +42,10 @@ export async function renderExplanationPage(container, consultationId) {
           el("div", { class: "no-print flex flex-wrap items-center gap-2 text-xs" }, [
             el(
               "a",
-              { class: "btn !py-1.5 text-xs", href: `#/app/consultation?id=${encodeURIComponent(c.id)}` },
+              {
+                class: "btn !py-1.5 text-xs",
+                href: `#/app/consultation?id=${encodeURIComponent(c.id)}`,
+              },
               "← " + label("question"),
             ),
             el("label", { class: "flex items-center gap-1.5 px-2" }, [
@@ -54,7 +61,11 @@ export async function renderExplanationPage(container, consultationId) {
             ]),
             el(
               "button",
-              { type: "button", class: "btn !py-1.5 text-xs", onclick: () => window.print() },
+              {
+                type: "button",
+                class: "btn !py-1.5 text-xs",
+                onclick: () => printAssessment(c, index, appendix),
+              },
               label("print"),
             ),
             el(
@@ -63,7 +74,9 @@ export async function renderExplanationPage(container, consultationId) {
                 type: "button",
                 class: "btn !py-1.5 text-xs",
                 onclick: () => {
-                  const readable = assessmentReport(c, index, false, undefined, { tabbed: false });
+                  const readable = assessmentReport(c, index, false, undefined, {
+                    tabbed: false,
+                  });
                   readable
                     .querySelectorAll(".technical-details")
                     .forEach((n) => n.remove());

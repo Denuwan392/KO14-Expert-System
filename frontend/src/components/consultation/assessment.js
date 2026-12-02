@@ -13,7 +13,8 @@ export function modeControl(expert, change, locale = getLocale()) {
   return el(
     "div",
     {
-      class: "no-print inline-flex rounded border border-[var(--border)] bg-[var(--surface-2)] p-0.5",
+      class:
+        "no-print inline-flex rounded border border-[var(--border)] bg-[var(--surface-2)] p-0.5",
       role: "group",
       "aria-label": label("report", locale),
     },
@@ -37,6 +38,43 @@ export function modeControl(expert, change, locale = getLocale()) {
   );
 }
 
+/** Build a complete print surface independently of the currently selected tab. */
+export function printAssessment(c, sources = {}, appendix = false) {
+  document.getElementById("ko14-print-report")?.remove();
+  const report = assessmentReport(c, sources, appendix, undefined, { tabbed: false });
+  report.id = "ko14-print-report";
+  report.classList.add("print-surface");
+  report.prepend(
+    el("h1", {}, label("report")),
+    el(
+      "p",
+      {},
+      `KO14 · ${c.id} · Knowledge v${c.version}${c.release ? " · " + c.release : ""}`,
+    ),
+  );
+  if ((c.case?.scope || c.request?.scope) === "synthetic-demo")
+    report.prepend(el("p", {}, "Synthetic demonstration · classroom data"));
+  if (appendix) {
+    report.classList.add("print-appendix");
+    report.querySelectorAll("details").forEach((d) => {
+      d.open = true;
+    });
+  } else {
+    report.querySelectorAll(".technical-details").forEach((d) => d.remove());
+  }
+  document.body.append(report);
+  document.body.classList.add("printing-assessment");
+  window.addEventListener(
+    "afterprint",
+    () => {
+      report.remove();
+      document.body.classList.remove("printing-assessment");
+    },
+    { once: true },
+  );
+  window.print();
+}
+
 export function technical(value, expert = false, locale = getLocale()) {
   return el("details", { class: "technical-details", open: expert }, [
     el("summary", {}, label("technical", locale)),
@@ -54,7 +92,11 @@ export function findingCard(f, sources = {}, expert = false, locale = getLocale(
     [
       el("div", { class: "flex flex-wrap gap-2 items-center justify-between" }, [
         el("div", { class: "flex flex-wrap items-center gap-2 min-w-0" }, [
-          el("h3", { class: "font-display text-sm font-medium text-[var(--text)]" }, label(f.code, locale)),
+          el(
+            "h3",
+            { class: "font-display text-sm font-medium text-[var(--text)]" },
+            label(f.code, locale),
+          ),
           expert && f.layer ? el("span", { class: "badge badge-blue" }, f.layer) : null,
         ]),
         el(
@@ -68,13 +110,27 @@ export function findingCard(f, sources = {}, expert = false, locale = getLocale(
         ? el("p", { class: "text-xs text-[var(--text-3)]" }, relation)
         : null,
       expert
-        ? el("div", { class: "flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--text-3)]" }, [
-            f.rule
-              ? el("a", { href: `#/app/rules?id=${encodeURIComponent(f.rule)}`, class: "text-[var(--bronze)] hover:underline" }, f.rule)
-              : null,
-            f.fact_id != null ? el("span", {}, `f-${f.fact_id}`) : null,
-            f.priority != null ? el("span", {}, `P${f.priority}`) : null,
-          ])
+        ? el(
+            "div",
+            {
+              class:
+                "flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--text-3)]",
+            },
+            [
+              f.rule
+                ? el(
+                    "a",
+                    {
+                      href: `#/app/rules?id=${encodeURIComponent(f.rule)}`,
+                      class: "text-[var(--bronze)] hover:underline",
+                    },
+                    f.rule,
+                  )
+                : null,
+              f.fact_id != null ? el("span", {}, `f-${f.fact_id}`) : null,
+              f.priority != null ? el("span", {}, `P${f.priority}`) : null,
+            ],
+          )
         : null,
       f.source
         ? el(
@@ -93,7 +149,11 @@ export function findingCard(f, sources = {}, expert = false, locale = getLocale(
 
 function section(titleKey, children, locale) {
   return el("section", { class: "space-y-3" }, [
-    el("h2", { class: "font-display text-base font-medium text-[var(--text)]" }, label(titleKey, locale)),
+    el(
+      "h2",
+      { class: "font-display text-base font-medium text-[var(--text)]" },
+      label(titleKey, locale),
+    ),
     ...children,
   ]);
 }
@@ -103,16 +163,56 @@ export function missingEvidence(c, locale = getLocale()) {
   return section(
     "missing",
     [
-      el("p", { class: "text-xs text-[var(--text-2)]" }, pending.length ? label("open", locale) : label("queueDone", locale)),
+      el(
+        "p",
+        { class: "text-xs text-[var(--text-2)]" },
+        pending.length ? label("open", locale) : label("queueDone", locale),
+      ),
       el("div", { class: "grid sm:grid-cols-2 gap-3 text-xs" }, [
-        el("div", { class: "p-3 rounded border border-[var(--border)] bg-[var(--surface-2)] space-y-1.5" }, [
-          el("h3", { class: "font-medium text-[var(--text)]" }, `${label("answeredQuestions", locale)} (${answered.length})`),
-          el("p", { class: "text-[var(--text-3)]" }, answered.length ? answered.map((a) => `${label(a.key, locale)}: ${label(a.value, locale)}`).join(" · ") : label("none", locale)),
-        ]),
-        el("div", { class: "p-3 rounded border border-[var(--border)] bg-[var(--surface-2)] space-y-1.5" }, [
-          el("h3", { class: "font-medium text-[var(--text)]" }, `${label("unavailableEvidence", locale)} (${unavailable.length})`),
-          el("p", { class: "text-[var(--text-3)]" }, unavailable.length ? unavailable.map((k) => label(k, locale)).join(" · ") : label("none", locale)),
-        ]),
+        el(
+          "div",
+          {
+            class:
+              "p-3 rounded border border-[var(--border)] bg-[var(--surface-2)] space-y-1.5",
+          },
+          [
+            el(
+              "h3",
+              { class: "font-medium text-[var(--text)]" },
+              `${label("answeredQuestions", locale)} (${answered.length})`,
+            ),
+            el(
+              "p",
+              { class: "text-[var(--text-3)]" },
+              answered.length
+                ? answered
+                    .map((a) => `${label(a.key, locale)}: ${label(a.value, locale)}`)
+                    .join(" · ")
+                : label("none", locale),
+            ),
+          ],
+        ),
+        el(
+          "div",
+          {
+            class:
+              "p-3 rounded border border-[var(--border)] bg-[var(--surface-2)] space-y-1.5",
+          },
+          [
+            el(
+              "h3",
+              { class: "font-medium text-[var(--text)]" },
+              `${label("unavailableEvidence", locale)} (${unavailable.length})`,
+            ),
+            el(
+              "p",
+              { class: "text-[var(--text-3)]" },
+              unavailable.length
+                ? unavailable.map((k) => label(k, locale)).join(" · ")
+                : label("none", locale),
+            ),
+          ],
+        ),
       ]),
       ...[
         ["pending", pending.map((q) => q.text)],
@@ -177,7 +277,13 @@ export function assessmentReport(
   const overviewPanel = el("div", { class: "grid lg:grid-cols-12 gap-5" }, [
     el("div", { class: "lg:col-span-7 space-y-5" }, [
       el("div", { class: "card p-4 space-y-2 border-l-2 border-l-[var(--bronze)]" }, [
-        el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]" }, label("summary", locale)),
+        el(
+          "div",
+          {
+            class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]",
+          },
+          label("summary", locale),
+        ),
         el(
           "p",
           { class: "text-sm font-medium text-[var(--text)]" },
@@ -193,30 +299,76 @@ export function assessmentReport(
     el("div", { class: "lg:col-span-5 space-y-5" }, [
       section("actions", cards(recommendations), locale),
       el("div", { class: "card p-4 space-y-2 text-xs" }, [
-        el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]" }, "Evidence Completeness"),
+        el(
+          "div",
+          {
+            class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]",
+          },
+          "Evidence Completeness",
+        ),
         el("div", { class: "grid grid-cols-2 gap-2" }, [
           el("div", { class: "p-2 rounded bg-[var(--surface-2)]" }, [
-            el("div", { class: "font-mono text-base font-medium" }, String(answered.length)),
-            el("div", { class: "text-[11px] text-[var(--text-3)]" }, label("answeredQuestions", locale)),
+            el(
+              "div",
+              { class: "font-mono text-base font-medium" },
+              String(answered.length),
+            ),
+            el(
+              "div",
+              { class: "text-[11px] text-[var(--text-3)]" },
+              label("answeredQuestions", locale),
+            ),
           ]),
           el("div", { class: "p-2 rounded bg-[var(--surface-2)]" }, [
-            el("div", { class: "font-mono text-base font-medium text-[var(--amber)]" }, String(deferred.length)),
-            el("div", { class: "text-[11px] text-[var(--text-3)]" }, label("deferredQuestions", locale)),
+            el(
+              "div",
+              { class: "font-mono text-base font-medium text-[var(--amber)]" },
+              String(deferred.length),
+            ),
+            el(
+              "div",
+              { class: "text-[11px] text-[var(--text-3)]" },
+              label("deferredQuestions", locale),
+            ),
           ]),
           el("div", { class: "p-2 rounded bg-[var(--surface-2)]" }, [
-            el("div", { class: "font-mono text-base font-medium" }, String(unavailable.length)),
-            el("div", { class: "text-[11px] text-[var(--text-3)]" }, label("unavailableEvidence", locale)),
+            el(
+              "div",
+              { class: "font-mono text-base font-medium" },
+              String(unavailable.length),
+            ),
+            el(
+              "div",
+              { class: "text-[11px] text-[var(--text-3)]" },
+              label("unavailableEvidence", locale),
+            ),
           ]),
           el("div", { class: "p-2 rounded bg-[var(--surface-2)]" }, [
-            el("div", { class: "font-mono text-base font-medium text-[var(--red)]" }, String(unresolved.length)),
-            el("div", { class: "text-[11px] text-[var(--text-3)]" }, label("unresolved", locale)),
+            el(
+              "div",
+              { class: "font-mono text-base font-medium text-[var(--red)]" },
+              String(unresolved.length),
+            ),
+            el(
+              "div",
+              { class: "text-[11px] text-[var(--text-3)]" },
+              label("unresolved", locale),
+            ),
           ]),
         ]),
       ]),
-      el("div", { class: "card p-4 space-y-1.5 text-xs border-l-2 border-l-[var(--amber)]" }, [
-        el("div", { class: "font-semibold text-[var(--amber)]" }, label("limitations", locale)),
-        el("p", { class: "text-[var(--text-2)] leading-relaxed" }, r.limitations),
-      ]),
+      el(
+        "div",
+        { class: "card p-4 space-y-1.5 text-xs border-l-2 border-l-[var(--amber)]" },
+        [
+          el(
+            "div",
+            { class: "font-semibold text-[var(--amber)]" },
+            label("limitations", locale),
+          ),
+          el("p", { class: "text-[var(--text-2)] leading-relaxed" }, r.limitations),
+        ],
+      ),
     ]),
   ]);
 
@@ -231,7 +383,10 @@ export function assessmentReport(
                 "dl",
                 { class: "observation-list text-xs" },
                 Object.entries(c.case?.observations || {}).map(([k, v]) =>
-                  el("div", {}, [el("dt", {}, label(k, locale)), el("dd", {}, label(v, locale))]),
+                  el("div", {}, [
+                    el("dt", {}, label(k, locale)),
+                    el("dd", {}, label(v, locale)),
+                  ]),
                 ),
               ),
         ],
@@ -242,14 +397,26 @@ export function assessmentReport(
   ]);
 
   const graphHost = el("div", {
-    class: "w-full overflow-x-auto rounded border border-[var(--border)] bg-[var(--surface-2)]",
+    class:
+      "w-full overflow-x-auto rounded border border-[var(--border)] bg-[var(--surface-2)]",
     style: "min-height: 300px;",
   });
   const reasoningPanel = el("div", { class: "space-y-4" }, [
     el("div", { class: "card p-4 space-y-3" }, [
       el("div", { class: "flex items-center justify-between gap-2" }, [
-        el("span", { class: "font-mono text-xs uppercase tracking-wider text-[var(--text-3)]" }, "Fact-to-Rule-to-Fact Reasoning Graph"),
-        el("a", { href: `#/app/inference?consultationId=${encodeURIComponent(c.id)}`, class: "btn !py-1 text-xs" }, label("lab", locale)),
+        el(
+          "span",
+          { class: "font-mono text-xs uppercase tracking-wider text-[var(--text-3)]" },
+          "Fact-to-Rule-to-Fact Reasoning Graph",
+        ),
+        el(
+          "a",
+          {
+            href: `#/app/inference?consultationId=${encodeURIComponent(c.id)}`,
+            class: "btn !py-1 text-xs",
+          },
+          label("lab", locale),
+        ),
       ]),
       graphHost,
     ]),
@@ -303,11 +470,22 @@ export function assessmentReport(
     { id: "overview", label: label("tabOverview", locale), panel: overviewPanel },
     { id: "evidence", label: label("tabEvidence", locale), panel: evidencePanel },
     { id: "reasoning", label: label("tabReasoning", locale), panel: reasoningPanel },
-    { id: "sources", label: `${label("tabSources", locale)} (${sourceIds.length})`, panel: sourcesPanel },
+    {
+      id: "sources",
+      label: `${label("tabSources", locale)} (${sourceIds.length})`,
+      panel: sourcesPanel,
+    },
   ];
 
-  const tabBar = el("div", { class: "no-print flex flex-wrap gap-1 border-b border-[var(--border)]", role: "tablist" });
-  const panelHost = el("div", { class: "pt-4" }, tabDefs.map((td) => td.panel));
+  const tabBar = el("div", {
+    class: "no-print flex flex-wrap gap-1 border-b border-[var(--border)]",
+    role: "tablist",
+  });
+  const panelHost = el(
+    "div",
+    { class: "pt-4" },
+    tabDefs.map((td) => td.panel),
+  );
   let graphRendered = false;
 
   const syncTabs = () => {

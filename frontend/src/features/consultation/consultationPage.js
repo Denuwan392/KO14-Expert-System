@@ -319,7 +319,7 @@ export async function renderConsultationPage(container, query = {}) {
             el(
               "span",
               { class: "badge badge-blue mb-1" },
-              "PHASE 2 · CATALOGUE CLASSIFIER",
+              "HISTORICAL CLASSIFICATION",
             ),
             el(
               "h2",

@@ -40,11 +40,14 @@ it("renders source-backed tasks and submits canonical task values", async () => 
   const root = document.createElement("div");
   await renderTechnicalPage(root);
   root.querySelector("button").click();
+  [...root.querySelectorAll("button")]
+    .find((b) => b.textContent === "Start investigation")
+    .click();
   await vi.waitFor(() => expect(root.textContent).toContain("Current evidence"));
   expect(fetcher).toHaveBeenCalledWith(
     "/api/v1/technical/consultations",
     expect.objectContaining({
-      body: JSON.stringify({ task: "materials", observations: { documentation: "no" } }),
+      body: JSON.stringify({ task: "materials", observations: {} }),
     }),
   );
   vi.restoreAllMocks();

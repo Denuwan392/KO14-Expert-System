@@ -4,3 +4,5 @@ Register and inspect a source before making a factual claim. Separate historical
 Run pytest, Ruff and mypy from backend. Regenerate the catalog and OpenAPI after contract or rule changes. Use a temporary database for demonstrations and tests. Preserve session isolation and synthetic scope in every change.
 
 Technical task vocabulary and productions live in backend/expert_system/technical. Published technical releases under expert_system/releases are immutable after delivery. Create a new release snapshot when changing an existing task interpretation and preserve old investigation replay. Run both native rule-coverage suites and the reviewed technical-extension lifecycle tests. Regenerate docs with python -m scripts.export.
+
+Before modifying frontend code, read and comply with docs/UI_UX_GUIDELINES.md. Preserve the existing Qwen palette and shared components. Verify changed flows in a real browser and record viewport-specific evidence.
