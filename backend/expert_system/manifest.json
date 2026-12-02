@@ -1,0 +1,13 @@
+{
+  "load_order": [
+    "templates/domain.clp",
+    "facts/provenance.clp",
+    "facts/eligibility.clp",
+    "rules/diagnosis/rules.clp",
+    "rules/questioning/rules.clp",
+    "rules/acquisition/rules.clp",
+    "rules/validation/rules.clp",
+    "rules/explanation/rules.clp"
+  ],
+  "dependencies": "All facts and rules require templates/domain.clp; explanations join provenance."
+}

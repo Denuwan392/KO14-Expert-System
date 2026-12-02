@@ -1,0 +1,1 @@
+The baseline contains no acquired approvals. Every runtime approval stores a canonical candidate JSON object in a SQLite version snapshot. GET /api/v1/knowledge/versions exports those snapshots. The reviewed CLIPS projection is available through GET /api/v1/rules/EXT-{candidate_id}.

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "HISTORICAL-001",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Dehigaha-ala-kanda at Alakolavava carries the identifiers SIT 01 and KO14.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Figure 7-9",
+    "evidence": "Dehigaha-ala-kanda at Alakolavava carries the identifiers SIT 01 and KO14.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-002",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The thesis illustrates a fragmentary mammoty from SIT 33.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Figure 7-14, p. 305",
+    "evidence": "The thesis illustrates a fragmentary mammoty from SIT 33.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-003",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The authors compare excavation, a historical account and local recollections at Veralugasmankada.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-002",
+    "section": "Abstract",
+    "evidence": "The authors compare excavation, a historical account and local recollections at Veralugasmankada.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-004",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Tests on the studied smithing tools distinguished their material from the examined crucible steel.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "Abstract",
+    "evidence": "Tests on the studied smithing tools distinguished their material from the examined crucible steel.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-005",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Coomaraswamy describes ironworking near Balangoda in the period of his account.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-005",
+    "section": "Chapter XI, c22.6–8",
+    "evidence": "Coomaraswamy describes ironworking near Balangoda in the period of his account.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-006",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Juleff reports excavated iron-production sites at Samanalawewa in locations exposed to monsoon winds.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-003",
+    "section": "Abstract, Nature 379, 60–63",
+    "evidence": "Juleff reports excavated iron-production sites at Samanalawewa in locations exposed to monsoon winds.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  }
+]

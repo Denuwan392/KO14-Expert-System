@@ -1,0 +1,4 @@
+# Working on KO14
+Keep HTTP contracts in app/schemas, persistence in repositories, workflow in services and reasoning in inspectable CLIPS files. Use one fresh environment per evaluation. Use stable uppercase rule IDs and snake_case Python names. Include real rule provenance and preserve historical versions.
+Register and inspect a source before making a factual claim. Separate historical observations, engineering education, author-designed strategies and synthetic examples. Never fabricate interviews or expert validation. Limit consultations to preliminary evidence gathering for ordinary implements. Keep free text inert and review changes through the restricted compiler.
+Run pytest, Ruff and mypy from backend. Regenerate the catalog and OpenAPI after contract or rule changes. Use a temporary database for demonstrations and tests. Preserve session isolation and synthetic scope in every change.

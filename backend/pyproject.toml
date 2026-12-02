@@ -1,0 +1,29 @@
+[project]
+name = "ko14"
+version = "1.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "clipspy==1.0.6",
+    "fastapi>=0.115,<1",
+    "pydantic>=2.10,<3",
+    "sqlalchemy>=2.0,<2.1",
+    "alembic>=1.14,<2",
+    "uvicorn>=0.34,<1",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+    "mypy>=1.15,<2",
+    "httpx>=0.28,<0.29",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "clips.*"
+ignore_missing_imports = true
+

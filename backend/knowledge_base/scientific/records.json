@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SCIENTIFIC-001",
+    "category": "scientific",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "An alloy combines elements including at least one metal.",
+    "alternatives": [],
+    "constraints": [
+      "General concept only"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix B, alloy",
+    "evidence": "An alloy combines elements including at least one metal.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SCIENTIFIC-002",
+    "category": "scientific",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Moisture and oxygen participate in rust formation on iron.",
+    "alternatives": [],
+    "constraints": [
+      "General concept only"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-002",
+    "section": "17.6",
+    "evidence": "Moisture and oxygen participate in rust formation on iron.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SCIENTIFIC-003",
+    "category": "scientific",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Plastic deformation can leave a persistent change of shape after unloading.",
+    "alternatives": [],
+    "constraints": [
+      "General concept only"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-003",
+    "section": "12.4",
+    "evidence": "Plastic deformation can leave a persistent change of shape after unloading.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  }
+]

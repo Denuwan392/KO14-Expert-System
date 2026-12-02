@@ -1,0 +1,24 @@
+# Evaluation
+
+Native checks ran on macOS arm64 with CPython 3.12.0, SQLite 3.42.0, CLIPSPy 1.0.6 (documented CLIPS 6.41 binding), FastAPI 0.165.0, Pydantic 2.14.4, SQLAlchemy 2.0.58, Alembic 1.20.1, Uvicorn 0.55.0, httpx 0.28.1, pytest 9.2.0, Ruff 0.17.6 and mypy 1.20.2. Swagger UI 5.30.2 is bundled with upstream licenses. uv 0.11.14 resolved and locked dependencies.
+
+The evaluation has 18 named synthetic consultation scenarios in tests/fixtures/scenarios.json. They cover unknown identity, unavailable records, conflicting evidence, missing history, shape persistence and recovery, corrosion with and without context, previous damage, wear, multiple observations and an empty case. Additional tests exercise unsupported inputs and claims, duplicate and conflicting candidates, authorization, rejection, missing fields, session isolation, bounded execution, activation under review, exception handling, stale approval and rollback.
+
+The rule coverage test observed all 48 distinct baseline rule IDs in native firing traces. The catalog breaks them into 19 diagnosis/context/referral, 12 questioning, 10 acquisition, six validation and one explanation production. This is firing coverage. Branch and statement coverage percentages were not measured.
+
+The CLI was exercised with scripted stdin and its saved trace read back by consultation ID. The acquisition demo passed the before/after/rollback checks in a temporary database. A separately launched Uvicorn process served health, Swagger HTML, JavaScript, CSS and OpenAPI over loopback and returned a consultation and trace over HTTP. No Docker executable was available. Container startup and installation on Windows/Linux remain unverified.
+
+The software tests assess stated behavior on synthetic evidence. The available sources support local vocabulary, historical context and general material relationships. They do not provide a labelled field dataset or independent validation of repairability, fitness for use or diagnostic accuracy. Different causes can produce similar visible symptoms. This release has no empirical sensitivity, specificity or practitioner accuracy estimate.
+
+
+## Recorded checks
+
+|Command from backend|Result|
+|---|---|
+|pytest -q|36 passed. One upstream Starlette warning concerns its httpx TestClient transport.|
+|ruff check .|All checks passed.|
+|mypy app scripts|No issues in 25 source files.|
+|python -m scripts.cli demo|Activated synthetic rule, observed its firing, verified rollback.|
+|python -m scripts.export|Regenerated the OpenAPI, catalog, source register and extraction audit. The API contract test compares the exported JSON with the live schema.|
+
+The individual exported CLIPS definitions were rebuilt in a native environment. Approval regression failures, missing source references and unknown evidence states are exercised separately from the named consultation scenarios.

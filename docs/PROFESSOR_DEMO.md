@@ -1,0 +1,16 @@
+# Professor demonstration
+
+Run these commands in `backend` after the frozen installation. Use a fresh local database to start with version 1. The synthetic CLI demonstration always creates its own database.
+
+1. **Inspect the evidence.** Run `uv run python -m scripts.cli sources`. Open indigenous/records.json under knowledge_base. Find INDIGENOUS-006 and its reference to Coomaraswamy’s account of agricultural implements. Compare the author’s description with the project’s tool-context production DIA-CLASS-MAMMOTY. Historical records inform vocabulary and scope.
+
+2. **Consult on a mammoty.** Run `uv run python -m scripts.cli consult`. Enter `mammoty`, `no` for a visible crack, `yes` for repeated shape changes, `yes` for persistence, and `done`. The JSON should show supported permanent set and contradicted elastic response. The recommendation requests inspection. Copy the consultation ID and run `uv run python -m scripts.cli trace ID`. Each entry reports a firing and the agenda immediately before that firing.
+
+3. **Show differentiation in Swagger.** Start the server and visit `/docs`. POST `{"tool":"mammoty","observations":{"deformation":"yes"}}` to `/api/v1/consultations`. The two shape-change explanations initially have state `possible`. GET the consultation’s questions, then POST `{"observations":{"persistent":"no"}}` to its answers endpoint. The revised report supports elastic recovery. Open the source and CLIPS code using its source and rule identifiers. In the first trace, DIA-QUALITY-001 can appear on the agenda and disappear once a hypothesis exists. Check the fired column to demonstrate the difference.
+
+4. **Acquire and review an extension.** Run `uv run python -m scripts.cli demo`. It starts with an undocumented-history/worn-mammoty case lacking the demo's material-record request. A text-only statement triggers completeness questions. The script applies the structured interpretation in `knowledge_base/candidates/synthetic.json`, submits it, simulates local review, runs activation regressions, and repeats the case. The new EXT rule fires on version 2. The final line verifies rollback. The script labels this exercise synthetic.
+
+5. **Repeat the review through HTTP.** Set the server admin key before startup and use Swagger Authorize. POST `{"statement":"Synthetic exercise","scope":"synthetic-demo"}` to acquisitions. Inspect questions, POST the full synthetic.json to its answers route, submit, open the review queue and approve with `{"reason":"Reviewed for the synthetic class exercise"}`. Use a new consultation with `{"tool":"mammoty","scope":"synthetic-demo","observations":{"wear":"yes","history_known":"no"}}`. Find the EXT firing and its generated .clp download in the rule detail. Repeat in normal scope to verify isolation. POST a reason to the rollback route for version 1. Open a new synthetic consultation. The previous consultation retains its stored result and its pinned version.
+
+6. **Inspect implementation and reproduce validation.** Run `uv run python -m scripts.export`, open RULE_CATALOG.md, then run `uv run pytest -q`. The rule coverage test asks CLIPS which productions actually fired. The catalog consistency test compares the loaded native rule names with the catalog. See EVALUATION.md for the distinction between software behavior and domain validation.
+

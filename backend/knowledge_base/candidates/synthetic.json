@@ -1,0 +1,17 @@
+{
+  "statement": "Synthetic example: request a material record for a worn mammoty with undocumented history.",
+  "scope": "synthetic-demo",
+  "tool": "mammoty",
+  "conditions": {
+    "wear": "yes",
+    "history_known": "no"
+  },
+  "conclusion": "request_material_record",
+  "source_id": "DEMO-001",
+  "section": "Synthetic professor exercise, step 3",
+  "terminology": "Wear means a visibly changed working profile.",
+  "alternatives": "The original profile may have differed.",
+  "differentiation": "Compare an earlier dated image.",
+  "exceptions": "Applies only to a reported worn profile and an undocumented history.",
+  "confirmed": true
+}

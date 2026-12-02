@@ -1,0 +1,10 @@
+(deffacts review-vocabulary
+  (eligible-source (scope "normal") (id "SCI-002"))
+  (eligible-source (scope "normal") (id "SCI-003"))
+  (eligible-source (scope "synthetic-demo") (id "DEMO-001"))
+  (vague-term (term "good"))
+  (vague-term (term "bad"))
+  (vague-term (term "weak"))
+  (vague-term (term "strong"))
+  (vague-term (term "hard"))
+  (vague-term (term "soft")))

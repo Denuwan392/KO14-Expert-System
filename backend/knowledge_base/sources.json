@@ -1,0 +1,137 @@
+[
+  {
+    "id": "SL-001",
+    "title": "Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka",
+    "author": "Rose Solangaarachchi",
+    "year": 2011,
+    "url": "https://www.academia.edu/50004177/ANCIENT_IRON_SMELTING_TECHNOLOGY_AND_THE_SETTLEMENT_PATTERN_IN_THE_KIRI_OYA_BASIN_IN_THE_DRY_ZONE_OF_SRI_LANKA",
+    "access": "Thesis text",
+    "section": "Ch. 7 figs. 7-9, 7-14; Appendices A and B"
+  },
+  {
+    "id": "SL-002",
+    "title": "In the footsteps of Ananda Coomaraswamy: Veralugasmankada and the archaeology and oral history of traditional iron smelting in Sri Lanka",
+    "author": "Gill Juleff, Paul Craddock and Tim Malim",
+    "year": 2009,
+    "url": "https://hmsjournal.org/index.php/home/article/view/170",
+    "access": "Abstract (online posting 2021)",
+    "section": "43(2), abstract"
+  },
+  {
+    "id": "SL-003",
+    "title": "An Ancient Wind-Powered Iron Smelting Technology in Sri Lanka",
+    "author": "Gill Juleff",
+    "year": 1996,
+    "url": "https://www.nature.com/articles/379060a0",
+    "access": "Publisher abstract accessible via indexed publisher page; full text unverified",
+    "section": "Abstract, Nature 379, 60–63"
+  },
+  {
+    "id": "SL-004",
+    "title": "Crucible steelmaking in Sri Lanka",
+    "author": "M L Wayman and G Juleff",
+    "year": 1999,
+    "url": "https://hmsjournal.org/index.php/home/article/view/303",
+    "access": "Abstract (online posting 2022)",
+    "section": "33(1), abstract"
+  },
+  {
+    "id": "SL-005",
+    "title": "Mediaeval Sinhalese Art",
+    "author": "Ananda K Coomaraswamy",
+    "year": 1908,
+    "url": "https://indike.org/pramana/ins.art.coomaraswamy-1908",
+    "access": "Digital transcription",
+    "section": "Ch. XI c22.6–8"
+  },
+  {
+    "id": "SL-006",
+    "title": "Brassware and Metalware of Sri Lanka",
+    "author": "Asia InCH / Craft Revival Trust",
+    "year": null,
+    "url": "https://asiainch.org/craft/brassware-metalware/",
+    "access": "Article",
+    "section": "Opening paragraph"
+  },
+  {
+    "id": "SCI-001",
+    "title": "Failure Analysis and Prevention",
+    "author": "D K Dwivedi, IIT Roorkee",
+    "year": null,
+    "url": "https://nptel.ac.in/courses/112107241",
+    "access": "Listing only; linked syllabus unavailable",
+    "section": "Course Details"
+  },
+  {
+    "id": "SCI-002",
+    "title": "Chemistry 2e",
+    "author": "OpenStax",
+    "year": 2019,
+    "url": "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion",
+    "access": "Chapter text",
+    "section": "17.6 Corrosion"
+  },
+  {
+    "id": "SCI-003",
+    "title": "University Physics Volume 1",
+    "author": "OpenStax",
+    "year": 2016,
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity",
+    "access": "Chapter text",
+    "section": "12.4 Elasticity and Plasticity"
+  },
+  {
+    "id": "KE-001",
+    "title": "CM3610 Expert Systems lectures",
+    "author": "Project owner",
+    "year": null,
+    "url": null,
+    "access": "Not supplied",
+    "section": "No extraction"
+  },
+  {
+    "id": "SYS-001",
+    "title": "KO14 assessment and elicitation policy",
+    "author": "KO14 project",
+    "year": 2026,
+    "url": null,
+    "access": "Project design",
+    "section": "docs/KADS_MODEL.md"
+  },
+  {
+    "id": "DEMO-001",
+    "title": "Synthetic evidence elicitation exercise",
+    "author": "KO14 project",
+    "year": 2026,
+    "url": null,
+    "access": "Synthetic demo only",
+    "section": "docs/PROFESSOR_DEMO.md"
+  },
+  {
+    "id": "TECH-001",
+    "title": "CLIPS",
+    "author": "CLIPS project",
+    "year": null,
+    "url": "https://www.clipsrules.net/",
+    "access": "Documentation",
+    "section": "Introduction"
+  },
+  {
+    "id": "TECH-002",
+    "title": "CLIPS Python bindings",
+    "author": "CLIPSPy project",
+    "year": null,
+    "url": "https://clipspy.readthedocs.io/en/latest/",
+    "access": "Documentation",
+    "section": "Introduction"
+  },
+  {
+    "id": "TECH-003",
+    "title": "FastAPI",
+    "author": "FastAPI project",
+    "year": null,
+    "url": "https://fastapi.tiangolo.com/",
+    "access": "Documentation",
+    "section": "Introduction"
+  }
+]

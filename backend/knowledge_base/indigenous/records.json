@@ -1,0 +1,134 @@
+[
+  {
+    "id": "INDIGENOUS-001",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Achari denotes a smith in the recorded glossary.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix A, achari",
+    "evidence": "Achari denotes a smith in the recorded glossary.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-002",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Yakede denotes iron in this source.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix A, yakede",
+    "evidence": "Yakede denotes iron in this source.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-003",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Yapas refers to iron ore.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix A, yapas",
+    "evidence": "Yapas refers to iron ore.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-004",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Yabora denotes iron slag.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix A, yabora",
+    "evidence": "Yabora denotes iron slag.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-005",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The entry distinguishes blacksmiths (acari) and foundry workers (lokuru).",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-006",
+    "section": "Opening paragraph",
+    "evidence": "The entry distinguishes blacksmiths (acari) and foundry workers (lokuru).",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-006",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Coomaraswamy lists udalu among the agricultural implements produced by ordinary smiths.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-005",
+    "section": "Chapter XI, paragraph beginning “The chief work of ordinary smiths”",
+    "evidence": "Coomaraswamy lists udalu among the agricultural implements produced by ordinary smiths.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  }
+]
