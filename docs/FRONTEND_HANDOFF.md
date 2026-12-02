@@ -18,3 +18,15 @@ The system has local administrative authorization and no multi-tenant user accou
 Existing routes and required fields remain available. Additive response fields include result.version, classifications, deferred_questions and question_status, Finding.layer/premises/fact_id and Step.basis/produced. New optional observations are handle_curve, prior_profile_same, blade_affected and same_tool_reference. Explicit unknown answers defer a question; list deferred questions separately if desired.
 
 POST /classifications accepts term, crop (kurakkan/other/unknown) and size (smaller/other/unknown). Source review routes and the classification candidate category are optional additions. Existing evidence-request payloads retain their defaults. The existing frontend's ten unit tests pass. New Phase 2 features require frontend screens to expose them.
+
+## Human-centered consultation display
+
+Consultations and explanation reports default to User View. Expert / Academic View opens the same response's technical detail panels. The Inference Laboratory retains its native memory, agenda and trace interface.
+
+Shared utilities in frontend/src/utils/assessment.js map canonical identifiers to English/Sinhala display labels and derive unresolved evidence from reported unknown/conflicting values plus pending/deferred questions. Components in frontend/src/components/consultation render findings, native details, source titles, evidence states and the ordered report. Display labels never enter answer payloads. Active consultation sends one canonical observation update per answer. “Answer later” persists an unknown through the existing backend endpoint.
+
+The report orders summary, supported findings, alternatives, actions, observations, missing/deferred evidence, sources, limitations and technical details. Original backend text remains available in the selected UI alongside localized headings, identifier labels and evidence-state explanations. New identifiers receive a readable title fallback. Scientific prose from the backend remains in its source language.
+
+Print / Save PDF uses a white reading layout. The appendix checkbox includes native response detail. Readable text export contains the displayed report, with an optional original JSON appendix. JSON export preserves the original consultation. Source loading failure is labelled explicitly and leaves the report usable.
+
+Verification covers 22 frontend tests, ESLint and Vite build, plus 59 backend regressions. Native-backend browser checks exercise deformation, handle-profile change, corrosion, wear, historical classification and deferred unknown evidence. A 390px viewport was checked for horizontal overflow and PDF output was generated. No backend production changes were required.
