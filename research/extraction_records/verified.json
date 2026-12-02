@@ -396,6 +396,94 @@
     "path": null
   },
   {
+    "id": "INDIGENOUS-011",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The study names the mammoty handle mita, the blade thalaya and the neck udalu mala.",
+    "alternatives": [],
+    "constraints": [
+      "Haltota study terminology"
+    ],
+    "exceptions": [],
+    "source_id": "SL-007",
+    "section": "pp. 86–87, description of the investigated mamoty, figs 4–5",
+    "evidence": "The study names the mammoty handle mita, the blade thalaya and the neck udalu mala.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-012",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Some farmers in the study preferred a slight curve in the handle.",
+    "alternatives": [],
+    "constraints": [
+      "Handle profile in the studied group; cannot explain damage to a particular specimen"
+    ],
+    "exceptions": [],
+    "source_id": "SL-007",
+    "section": "pp. 86–87, paragraph crossing page break immediately before fig. 5",
+    "evidence": "Some farmers in the study preferred a slight curve in the handle.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-013",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The report associates Udalla with a garden hoe and documents mammoty use in rain-fed land preparation in parts of Kalutara and Ratnapura.",
+    "alternatives": [],
+    "constraints": [
+      "Reported agricultural use in the sampled districts"
+    ],
+    "exceptions": [],
+    "source_id": "SL-008",
+    "section": "§4.4.10.2 Farm Equipment, mammoty paragraph",
+    "evidence": "The report associates Udalla with a garden hoe and documents mammoty use in rain-fed land preparation in parts of Kalutara and Ratnapura.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-014",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Udalu gaanawa is reported as a local expression for removing weeds.",
+    "alternatives": [],
+    "constraints": [
+      "Terminology of farmers in the study"
+    ],
+    "exceptions": [],
+    "source_id": "SL-007",
+    "section": "p. 87, field activities list",
+    "evidence": "Udalu gaanawa is reported as a local expression for removing weeds.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
     "id": "SCIENTIFIC-001",
     "category": "scientific",
     "domain": "Sri Lankan hand implement assessment",
@@ -457,6 +545,28 @@
     "evidence_status": "source-verified",
     "review_status": "pending-review",
     "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SCIENTIFIC-004",
+    "category": "scientific",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The Ampara comparison records handle and blade dimensions and their relative angle across five hoes.",
+    "alternatives": [],
+    "constraints": [
+      "Five studied hoe types. No universal dimensions inferred."
+    ],
+    "exceptions": [],
+    "source_id": "SL-009",
+    "section": "Description of different hoe types; Table 1",
+    "evidence": "The Ampara comparison records handle and blade dimensions and their relative angle across five hoes.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null

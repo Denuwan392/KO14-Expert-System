@@ -30,5 +30,16 @@
   ],
   "DEMO-001": [
     "synthetic_demonstration"
+  ],
+  "SL-007": [
+    "indigenous_terminology",
+    "contemporary_documented_practice"
+  ],
+  "SL-008": [
+    "indigenous_terminology",
+    "contemporary_documented_practice"
+  ],
+  "SL-009": [
+    "contemporary_documented_practice"
   ]
 }

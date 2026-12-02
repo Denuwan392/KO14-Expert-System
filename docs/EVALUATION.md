@@ -22,3 +22,10 @@ The software tests assess stated behavior on synthetic evidence. The available s
 |python -m scripts.export|Regenerated the OpenAPI, catalog, source register and extraction audit. The API contract test compares the exported JSON with the live schema.|
 
 The individual exported CLIPS definitions were rebuilt in a native environment. Approval regression failures, missing source references and unknown evidence states are exercised separately from the named consultation scenarios.
+
+
+## Phase 2 enhancement
+
+Phase 2 began with all 36 baseline tests passing. The expanded backend suite passes 59 tests, including all baseline scenarios and native production-firing coverage. Ruff and mypy are run with the same pinned environment. The frontend suite passed ten tests. No dependency changes were required.
+
+The new cases test historical classification, crop/size differentiation, mammoty handle alternatives, component questions, compatible actions, equivalent predicates, overlap, subsumption, seven source-use scopes, source rejection, classification publication and rollback, unknown deferral, answer revision and archived-release replay. All cases are synthetic. No practitioner accuracy or field reliability estimate is claimed. The CLI acquisition lifecycle is retained. Source approval documents eligibility and review history; independent domain validation remains open.

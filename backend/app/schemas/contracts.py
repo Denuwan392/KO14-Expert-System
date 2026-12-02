@@ -20,10 +20,20 @@ Key = Literal[
     "ferrous",
     "use_known",
     "history_known",
+    "handle_curve",
+    "prior_profile_same",
+    "blade_affected",
+    "same_tool_reference",
 ]
 Value = Literal["yes", "no", "unknown", "conflicting"]
 Scope = Literal["normal", "synthetic-demo"]
-Action = Literal["request_history", "request_inspection", "request_material_record","identity_documented","identity_unresolved"]
+Action = Literal[
+    "request_history",
+    "request_inspection",
+    "request_material_record",
+    "identity_documented",
+    "identity_unresolved",
+]
 
 
 class Contract(BaseModel):
@@ -31,9 +41,12 @@ class Contract(BaseModel):
 
 
 class ProfileQuery(Contract):
-    term: Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=100)]
-    crop: Literal["kurakkan","other","unknown"]="unknown"
-    size: Literal["smaller","other","unknown"]="unknown"
+    term: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+    crop: Literal["kurakkan", "other", "unknown"] = "unknown"
+    size: Literal["smaller", "other", "unknown"] = "unknown"
+
 
 class Answers(Contract):
     observations: dict[Key, Value] = Field(
@@ -50,7 +63,7 @@ class Case(Answers):
 
 
 class Candidate(Contract):
-    category: Literal["evidence_request","classification"] = "evidence_request"
+    category: Literal["evidence_request", "classification"] = "evidence_request"
     statement: Text
     scope: Scope = "normal"
     tool: Tool | None = None
@@ -68,7 +81,10 @@ class Candidate(Contract):
 
     @model_validator(mode="after")
     def disjoint_conditions(self):
-        if self.conclusion and (self.conclusion.startswith("identity_") != (self.category=="classification")):
+        if self.conclusion and (
+            self.conclusion.startswith("identity_")
+            != (self.category == "classification")
+        ):
             raise ValueError("Choose an action from the selected production template")
         if self.conditions.keys() & self.unless.keys():
             raise ValueError("Use a single predicate for each observation")
@@ -111,6 +127,9 @@ class Record(Contract):
 
 
 class Finding(Contract):
+    layer: str | None = None
+    fact_id: int | None = None
+    premises: list[str] = Field(default_factory=list)
     code: str
     text: str
     rule: str
@@ -121,6 +140,8 @@ class Finding(Contract):
 
 
 class Step(Contract):
+    basis: list[int] = Field(default_factory=list)
+    produced: list[int] = Field(default_factory=list)
     agenda: list[str]
     fired: str
     activation: str
@@ -128,10 +149,10 @@ class Step(Contract):
 
 
 class Result(Contract):
-    version: int|None=None
-    classifications: list[Finding]=Field(default_factory=list)
-    deferred_questions: list[Finding]=Field(default_factory=list)
-    question_status: Literal["open","deferred","complete"]="complete"
+    version: int | None = None
+    classifications: list[Finding] = Field(default_factory=list)
+    deferred_questions: list[Finding] = Field(default_factory=list)
+    question_status: Literal["open", "deferred", "complete"] = "complete"
     hypotheses: list[Finding]
     questions: list[Finding]
     recommendations: list[Finding]
@@ -142,7 +163,7 @@ class Result(Contract):
 
 
 class Consultation(Contract):
-    deferred: list[Key]=Field(default_factory=list)
+    deferred: list[Key] = Field(default_factory=list)
     id: str
     version: int
     case: Case
@@ -158,29 +179,53 @@ class Acquisition(Contract):
     decision: str | None = None
 
 
-Use = Literal["historical_description","indigenous_terminology","contemporary_documented_practice","scientific_principle","operational_engineering_guidance","methodological_knowledge","synthetic_demonstration"]
+Use = Literal[
+    "historical_description",
+    "indigenous_terminology",
+    "contemporary_documented_practice",
+    "scientific_principle",
+    "operational_engineering_guidance",
+    "methodological_knowledge",
+    "synthetic_demonstration",
+]
+
 
 class SourceProposal(Contract):
     source: Source
     use: Use
     passage_summary: Text
     limitation: Text
+
     @model_validator(mode="after")
     def citation(self):
         import re
+
         if not re.fullmatch(r"REF-[A-Z0-9-]{1,40}", self.source.id):
             raise ValueError("New sources require a REF- identifier")
-        if not all(v and v.strip() and len(v)<=1200 for v in (self.source.title,self.source.author,self.source.section,self.source.access,self.source.url)):
-            raise ValueError("Provide bibliographic metadata, a URL and a passage locator")
+        if not all(
+            v and v.strip() and len(v) <= 1200
+            for v in (
+                self.source.title,
+                self.source.author,
+                self.source.section,
+                self.source.access,
+                self.source.url,
+            )
+        ):
+            raise ValueError(
+                "Provide bibliographic metadata, a URL and a passage locator"
+            )
         return self
 
+
 class SourceReview(SourceProposal):
-    status: Literal["pending","approved","rejected"]="pending"
-    reason: str|None=None
+    status: Literal["pending", "approved", "rejected"] = "pending"
+    reason: str | None = None
+
 
 class Version(Contract):
-    release: Literal[1,2]=2
-    grants: dict[str,SourceReview]=Field(default_factory=dict)
+    release: Literal[1, 2] = 2
+    grants: dict[str, SourceReview] = Field(default_factory=dict)
     id: int
     parent: int | None
     entries: dict[str, Candidate]
@@ -194,9 +239,9 @@ class Info(Contract):
 
 
 class Rule(Contract):
-    locator: str|None=None
-    record_id: str|None=None
-    applicability: str|None=None
+    locator: str | None = None
+    record_id: str | None = None
+    applicability: str | None = None
     id: str
     category: str
     path: str

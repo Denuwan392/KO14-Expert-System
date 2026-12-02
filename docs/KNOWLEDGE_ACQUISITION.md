@@ -19,3 +19,12 @@ POST the complete edited candidate to the answers endpoint. Read its findings, t
 
 Only registered SCI-002 and SCI-003 serve as normal extension sources in this release. Synthetic cases use DEMO-001. Historical references remain contextual. To introduce a verified engineering source, update the registry and the reviewed eligibility deffacts with an accompanying test. The simulated review in the CLI exercises software behavior and supplies no practitioner evidence.
 
+
+
+## Phase 2 enhancement
+
+ACQ-SAME-DIFFERENTIATOR compares normalized alternative and differentiation text. ACQ-CAUSAL-WORDING flags three causal phrases. ACQ-NARRATIVE-EXCEPTION requests structured exception predicates for explicit unless/except wording. These add to the ten original completeness rules. Test references are test_relationships and test_classification_compiler_and_pin.
+
+Source registration uses administrator-only POST /review/sources followed by approve/reject. A proposal includes a bounded REF identifier, citation, passage summary, limitation and use category. Approval creates an immutable version grant. Historical, indigenous, contemporary-practice, scientific, operational, methodological and synthetic uses are recorded separately. Scientific/operational grants permit normal evidence requests; synthetic grants apply to demo scope. Other uses remain contextual. The approved passage locator must match the candidate. This controlled workflow relies on the human reviewer to verify accessible evidence.
+
+Equal normalized predicates with the same action are duplicate or logical-equivalence findings. Complementary requests produce an advisory compatible event. Unequal but intersecting predicates produce overlap or directional subsumption findings. Blocking contradictions require mutually exclusive identity classifications. Python computes finite predicate relationships; CLIPS metarules classify them.

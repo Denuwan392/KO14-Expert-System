@@ -164,3 +164,17 @@
     (code "collection_material") (rule "HIS-COLLECTION-MATERIAL")
     (text "A shared collection is insufficient to assign a crucible-steel identity to its tools.")
     (evidence "term=siyadoris collection" "HISTORICAL-007") (state "possible") (priority 20))))
+
+; Purpose: The source records this expression for a weeding activity.
+; Conditions: (profile-query (term "udalu gaanawa")), (passage (id "INDIGENOUS-014"))
+; Consequence: classification-result weeding_task.
+; Source: SL-007, p. 87, field activities list.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule FUN-UDALU-GAANAWA
+  (declare (salience 25))
+  (profile-query (term "udalu gaanawa"))
+  (passage (id "INDIGENOUS-014"))
+  =>
+  (assert (classification-result (code "weeding_task") (rule "FUN-UDALU-GAANAWA")
+    (text "The source records this expression for a weeding activity.")
+    (evidence "term=udalu gaanawa" "INDIGENOUS-014") (state "supported") (priority 25))))

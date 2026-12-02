@@ -91,3 +91,21 @@ https://clipspy.readthedocs.io/en/latest/
 FastAPI project. Year unverified. Documentation. Introduction.
 
 https://fastapi.tiangolo.com/
+
+## SL-007 — Mamoty as a Manual Handling Traditional Agriculture Tool; Impact of its Form and Structure for User Experience
+
+W.P.S.G. Perera and M.K. Dissanayake. 2022. Full article/report body inspected. pp. 86–87, paragraphs around figs 4–5 and list of field activities.
+
+https://faruj.sljol.info/articles/146/files/submission/proof/146-1-1861-1-10-20221227.pdf
+
+## SL-008 — Importance of Indigenous Knowledge for Food Security: In Relation to Paddy Cultivation
+
+R.L.N. Jayatissa, A.K.A. Dissanayake and M. Dilini D. Perera. 2019. Full article/report body inspected. §4.4.10.2 Farm Equipment, paragraph on Udalla, printed p. 54.
+
+https://www.harti.gov.lk/assets/pdf/publications/1/report_229.pdf
+
+## SL-009 — Ergonomic evaluation of the manual long handle hoes used in farm work in sandy soil in Sri Lanka
+
+Mohamed Gazzaly Mohamed Thariq, Koongodage Sayuri Ravi Hansika and Abdul Munaf Mohamed Irfeey. 2022. Full article/report body inspected. Description of different hoe types used in the study, Table 1, pp. 205–206.
+
+https://dspace.lib.seu.ac.lk/server/api/core/bitstreams/41c8d140-c2d7-4570-8b77-ba03540243e9/content

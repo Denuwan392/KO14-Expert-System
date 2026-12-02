@@ -63,3 +63,8 @@ Demo numbers correspond to PROFESSOR_DEMO.md. Test names are executable pytest f
 
 
 The service-level regression failure test is in backend/tests/unit/test_service.py. The Alembic script.py.mako template supports future migration generation.
+
+
+## Phase 2 enhancement
+
+Phase 2 files include domain/compiler.py (two constrained categories), inference/engine.py (predicate_extent, classify, load_passages and native premise capture), services/workflows.py (register_source, review_source and deferral), repositories/store.py (legacy version decoding), expert_system/releases/phase1.clp (archived shell), reasoning/source_uses.json (baseline reviewed source scopes), rules/classification/rules.clp (catalogue inference), tests/fixtures/phase2.py (synthetic evidence sets), tests/rules/test_phase2.py and tests/integration/test_phase2.py. tests/integration/test_legacy.py exercises preservation and replay. SOURCE_RULE_MATRIX.md maps all production conditions, sources, locators and tests.

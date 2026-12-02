@@ -11,3 +11,10 @@ Generate client types from openapi.json. Point the client at the same origin und
 
 The system has local administrative authorization and no multi-tenant user accounts. Scope, conditions, exception predicates and actions use finite enumerations in the contract. Free-text evidence and reviewer reasons should be rendered as text.
 
+
+
+## Phase 2 enhancement
+
+Existing routes and required fields remain available. Additive response fields include result.version, classifications, deferred_questions and question_status, Finding.layer/premises/fact_id and Step.basis/produced. New optional observations are handle_curve, prior_profile_same, blade_affected and same_tool_reference. Explicit unknown answers defer a question; list deferred questions separately if desired.
+
+POST /classifications accepts term, crop (kurakkan/other/unknown) and size (smaller/other/unknown). Source review routes and the classification candidate category are optional additions. Existing evidence-request payloads retain their defaults. The existing frontend's ten unit tests pass. New Phase 2 features require frontend screens to expose them.

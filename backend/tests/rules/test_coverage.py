@@ -47,5 +47,9 @@ def test_every_production_fires(candidate, version):
             candidate.model_copy(update={"conclusion": "request_inspection"}), version
         )
     )
+    from tests.fixtures.phase2 import phase2_runs
+
+    runs.extend(phase2_runs(e, candidate, version))
+
     fired = {step.fired for run in runs for step in run.trace}
     assert set(rules()) == fired

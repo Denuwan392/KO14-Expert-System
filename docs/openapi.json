@@ -2836,7 +2836,11 @@
                 "material_known",
                 "ferrous",
                 "use_known",
-                "history_known"
+                "history_known",
+                "handle_curve",
+                "prior_profile_same",
+                "blade_affected",
+                "same_tool_reference"
               ]
             },
             "type": "object",
@@ -2914,7 +2918,11 @@
                 "material_known",
                 "ferrous",
                 "use_known",
-                "history_known"
+                "history_known",
+                "handle_curve",
+                "prior_profile_same",
+                "blade_affected",
+                "same_tool_reference"
               ]
             },
             "type": "object",
@@ -3036,7 +3044,11 @@
                 "material_known",
                 "ferrous",
                 "use_known",
-                "history_known"
+                "history_known",
+                "handle_curve",
+                "prior_profile_same",
+                "blade_affected",
+                "same_tool_reference"
               ]
             },
             "type": "object",
@@ -3088,7 +3100,11 @@
                 "material_known",
                 "ferrous",
                 "use_known",
-                "history_known"
+                "history_known",
+                "handle_curve",
+                "prior_profile_same",
+                "blade_affected",
+                "same_tool_reference"
               ]
             },
             "type": "object",
@@ -3153,7 +3169,11 @@
                 "material_known",
                 "ferrous",
                 "use_known",
-                "history_known"
+                "history_known",
+                "handle_curve",
+                "prior_profile_same",
+                "blade_affected",
+                "same_tool_reference"
               ]
             },
             "type": "array",
@@ -3260,6 +3280,35 @@
       },
       "Finding": {
         "properties": {
+          "layer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layer"
+          },
+          "fact_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fact Id"
+          },
+          "premises": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Premises"
+          },
           "code": {
             "type": "string",
             "title": "Code"
@@ -3845,6 +3894,20 @@
       },
       "Step": {
         "properties": {
+          "basis": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Basis"
+          },
+          "produced": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Produced"
+          },
           "agenda": {
             "items": {
               "type": "string"

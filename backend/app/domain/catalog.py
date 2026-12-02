@@ -15,12 +15,16 @@ def sources() -> dict[str, Source]:
 
 
 @lru_cache
-def rules(release:int=2) -> dict[str, Rule]:
+def rules(release: int = 2) -> dict[str, Rule]:
     catalog = {}
-    metadata=KB/"reasoning/catalog.json" if release==2 else SHELL/"releases/phase1-catalog.json"
+    metadata = (
+        KB / "reasoning/catalog.json"
+        if release == 2
+        else SHELL / "releases/phase1-catalog.json"
+    )
     for row in json.loads(metadata.read_text(encoding="utf-8")):
-        if release==1:
-            row["path"]="expert_system/releases/phase1.clp"
+        if release == 1:
+            row["path"] = "expert_system/releases/phase1.clp"
         content = (SHELL.parent / row["path"]).read_text(encoding="utf-8")
         match = re.search(
             r"^\(defrule " + re.escape(row["id"]) + r"\n.*?(?=^;|\Z)",

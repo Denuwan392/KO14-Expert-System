@@ -14,3 +14,14 @@ Run these commands in `backend` after the frozen installation. Use a fresh local
 
 6. **Inspect implementation and reproduce validation.** Run `uv run python -m scripts.export`, open RULE_CATALOG.md, then run `uv run pytest -q`. The rule coverage test asks CLIPS which productions actually fired. The catalog consistency test compares the loaded native rule names with the catalog. See EVALUATION.md for the distinction between software behavior and domain validation.
 
+
+
+## Phase 2 enhancement
+
+Synthetic Phase 2 demonstrations, from backend:
+
+1. POST /api/v1/classifications with {"term":"de-keti"}. Inspect HIS-SICKLE, missing crop and size questions, and SL-005 provenance. Repeat with crop kurakkan and size smaller. HIS-KURAKKAN-FORM fires after the sickle hypothesis.
+2. Create a mammoty case with handle_curve yes. Two profile alternatives remain possible. Supply prior_profile_same yes and inspect the contradiction event for changed_handle_profile. Revise the answer to no and inspect the recalculated state.
+3. Create a mammoty case with crack yes. QST-MAMMOTY-BLADE uses the documented component vocabulary. Answer blade_affected unknown twice. The prompt remains deferred.
+4. Use pytest tests/rules/test_phase2.py to inspect equivalent predicates, compatible requests, overlap and subsumption. Use tests/integration/test_phase2.py for source review, activation, pinned sessions and rollback.
+5. Run python -m scripts.cli demo for the original isolated acquisition lifecycle. All inputs in these exercises are synthetic.

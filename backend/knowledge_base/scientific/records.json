@@ -64,5 +64,27 @@
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "SCIENTIFIC-004",
+    "category": "scientific",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The Ampara comparison records handle and blade dimensions and their relative angle across five hoes.",
+    "alternatives": [],
+    "constraints": [
+      "Five studied hoe types. No universal dimensions inferred."
+    ],
+    "exceptions": [],
+    "source_id": "SL-009",
+    "section": "Description of different hoe types; Table 1",
+    "evidence": "The Ampara comparison records handle and blade dimensions and their relative angle across five hoes.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
   }
 ]

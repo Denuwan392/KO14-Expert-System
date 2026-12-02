@@ -218,3 +218,65 @@
       (evidence ?key)
       (state "contradicted")
       (priority 95))))
+
+; Purpose: Does an earlier dated record show the same curve in this handle?
+; Conditions: (hypothesis (code "changed_handle_profile")), (unknown (key "prior_profile_same"))
+; Consequence: question prior_profile_same.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule QST-EARLIER-PROFILE
+  (declare (salience 68))
+  (hypothesis (code "changed_handle_profile"))
+  (unknown (key "prior_profile_same"))
+  =>
+  (assert (question (code "prior_profile_same") (rule "QST-EARLIER-PROFILE")
+    (text "Does an earlier dated record show the same curve in this handle?")
+    (evidence "DIA-CHANGED-PROFILE" "prior_profile_same=unknown") (state "possible") (priority 68))))
+
+; Purpose: Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).
+; Conditions: (consultation (tool "mammoty")), (observation (key "crack") (value "yes")), (unknown (key "blade_affected")), (passage (id "INDIGENOUS-011"))
+; Consequence: question blade_affected.
+; Source: SL-007, pp. 86–87, description of the investigated mamoty, figs 4–5.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule QST-MAMMOTY-BLADE
+  (declare (salience 78))
+  (consultation (tool "mammoty"))
+  (observation (key "crack") (value "yes"))
+  (unknown (key "blade_affected"))
+  (passage (id "INDIGENOUS-011"))
+  =>
+  (assert (question (code "blade_affected") (rule "QST-MAMMOTY-BLADE")
+    (text "Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).")
+    (evidence "crack=yes" "tool=mammoty" "blade_affected=unknown" "INDIGENOUS-011") (state "possible") (priority 78))))
+
+; Purpose: Is a curve visible in the handle itself (mita)?
+; Conditions: (consultation (tool "mammoty")), (observation (key "deformation") (value "yes")), (unknown (key "handle_curve")), (passage (id "INDIGENOUS-012"))
+; Consequence: question handle_curve.
+; Source: SL-007, pp. 86–87, handle-profile paragraph around figs 4–5.
+; Scope: Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.
+(defrule QST-HANDLE-CURVE
+  (declare (salience 58))
+  (consultation (tool "mammoty"))
+  (observation (key "deformation") (value "yes"))
+  (unknown (key "handle_curve"))
+  (passage (id "INDIGENOUS-012"))
+  =>
+  (assert (question (code "handle_curve") (rule "QST-HANDLE-CURVE")
+    (text "Is a curve visible in the handle itself (mita)?")
+    (evidence "tool=mammoty" "deformation=yes" "handle_curve=unknown" "INDIGENOUS-012") (priority 58))))
+
+; Purpose: Is an earlier profile of this same hoe available for comparison?
+; Conditions: (consultation (tool "hoe")), (hypothesis (code "profile_loss")), (unknown (key "same_tool_reference")), (passage (id "SCIENTIFIC-004"))
+; Consequence: question same_tool_reference.
+; Source: SL-009, Description of different hoe types used in the study, Table 1.
+; Scope: Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.
+(defrule QST-HOE-COMPARATOR
+  (declare (salience 54))
+  (consultation (tool "hoe"))
+  (hypothesis (code "profile_loss"))
+  (unknown (key "same_tool_reference"))
+  (passage (id "SCIENTIFIC-004"))
+  =>
+  (assert (question (code "same_tool_reference") (rule "QST-HOE-COMPARATOR")
+    (text "Is an earlier profile of this same hoe available for comparison?")
+    (evidence "tool=hoe" "DIA-WEAR-001" "same_tool_reference=unknown" "SCIENTIFIC-004") (priority 54))))

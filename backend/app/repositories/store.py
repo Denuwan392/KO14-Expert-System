@@ -17,6 +17,13 @@ class Conflict(ValueError):
     pass
 
 
+def decode[T: BaseModel](row: Document, model: type[T]) -> T:
+    payload = row.payload
+    if row.kind == "version" and "release" not in payload:
+        payload = {**payload, "release": 1}
+    return model.model_validate(payload)
+
+
 class Store:
     def __init__(self, db: Session):
         self.db = db
@@ -25,7 +32,7 @@ class Store:
         row = self.db.get(Document, (kind, key))
         if row is None:
             raise Missing(f"Unknown {kind} identifier")
-        return model.model_validate(row.payload)
+        return decode(row, model)
 
     def put(self, kind: str, key: str, value: BaseModel) -> None:
         self.db.merge(
@@ -43,4 +50,4 @@ class Store:
             .offset(offset)
             .limit(limit)
         )
-        return [model.model_validate(row.payload) for row in self.db.scalars(query)]
+        return [decode(row, model) for row in self.db.scalars(query)]

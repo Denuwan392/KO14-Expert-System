@@ -1,6 +1,6 @@
 # Rule catalog
 
-diagnosis: 20, questioning: 12, acquisition: 13, validation: 12, explanation: 1, classification: 11
+diagnosis: 28, questioning: 16, acquisition: 13, validation: 12, explanation: 1, classification: 12
 
 ## DIA-DEFORM-001
 
@@ -1647,4 +1647,285 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
   =>
   (assert (validation-finding (code "passage_mismatch") (text "Cite the approved passage or register the other passage for separate review.")
     (rule "VAL-PASSAGE-MISMATCH") (evidence "passage_mismatch") (priority 70))))
+```
+
+## DIA-HANDLE-PROFILE
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SL-007. pp. 86–87, paragraphs around figs 4–5 and list of field activities.
+
+A pre-existing handle curve is plausible. A present curve alone does not establish damage.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-HANDLE-PROFILE
+  (declare (salience 25))
+  (consultation (tool "mammoty"))
+  (observation (key "handle_curve") (value "yes"))
+  (passage (id "INDIGENOUS-012"))
+  =>
+  (assert (hypothesis (code "existing_handle_profile") (rule "DIA-HANDLE-PROFILE")
+    (text "A pre-existing handle curve is plausible. A present curve alone does not establish damage.")
+    (evidence "tool=mammoty" "handle_curve=yes" "INDIGENOUS-012") (state "possible") (priority 25))))
+```
+
+## DIA-CHANGED-PROFILE
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+A change since an earlier handle profile remains an alternative.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-CHANGED-PROFILE
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  =>
+  (assert (hypothesis (code "changed_handle_profile") (rule "DIA-CHANGED-PROFILE")
+    (text "A change since an earlier handle profile remains an alternative.")
+    (evidence "DIA-HANDLE-PROFILE") (state "possible") (priority 25))))
+```
+
+## QST-EARLIER-PROFILE
+
+File: `backend/expert_system/rules/questioning/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Does an earlier dated record show the same curve in this handle?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule QST-EARLIER-PROFILE
+  (declare (salience 68))
+  (hypothesis (code "changed_handle_profile"))
+  (unknown (key "prior_profile_same"))
+  =>
+  (assert (question (code "prior_profile_same") (rule "QST-EARLIER-PROFILE")
+    (text "Does an earlier dated record show the same curve in this handle?")
+    (evidence "DIA-CHANGED-PROFILE" "prior_profile_same=unknown") (state "possible") (priority 68))))
+```
+
+## DIA-EXISTING-HANDLE-PROFILE-YES
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The reported comparison with the earlier profile leaves existing handle profile supported.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-EXISTING-HANDLE-PROFILE-YES
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  (observation (key "prior_profile_same") (value "yes"))
+  =>
+  (assert (supporting-evidence (code "existing_handle_profile") (rule "DIA-EXISTING-HANDLE-PROFILE-YES")
+    (text "The reported comparison with the earlier profile leaves existing handle profile supported.")
+    (evidence "handle_curve=yes" "prior_profile_same=yes") (state "supported") (priority 25))))
+```
+
+## DIA-EXISTING-HANDLE-PROFILE-NO
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The reported comparison with the earlier profile leaves existing handle profile contradicted.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-EXISTING-HANDLE-PROFILE-NO
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  (observation (key "prior_profile_same") (value "no"))
+  =>
+  (assert (contradicting-evidence (code "existing_handle_profile") (rule "DIA-EXISTING-HANDLE-PROFILE-NO")
+    (text "The reported comparison with the earlier profile leaves existing handle profile contradicted.")
+    (evidence "handle_curve=yes" "prior_profile_same=no") (state "contradicted") (priority 25))))
+```
+
+## DIA-CHANGED-HANDLE-PROFILE-NO
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The reported comparison with the earlier profile leaves changed handle profile supported.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-CHANGED-HANDLE-PROFILE-NO
+  (declare (salience 25))
+  (hypothesis (code "changed_handle_profile"))
+  (observation (key "prior_profile_same") (value "no"))
+  =>
+  (assert (supporting-evidence (code "changed_handle_profile") (rule "DIA-CHANGED-HANDLE-PROFILE-NO")
+    (text "The reported comparison with the earlier profile leaves changed handle profile supported.")
+    (evidence "handle_curve=yes" "prior_profile_same=no") (state "supported") (priority 25))))
+```
+
+## DIA-CHANGED-HANDLE-PROFILE-YES
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The reported comparison with the earlier profile leaves changed handle profile contradicted.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-CHANGED-HANDLE-PROFILE-YES
+  (declare (salience 25))
+  (hypothesis (code "changed_handle_profile"))
+  (observation (key "prior_profile_same") (value "yes"))
+  =>
+  (assert (contradicting-evidence (code "changed_handle_profile") (rule "DIA-CHANGED-HANDLE-PROFILE-YES")
+    (text "The reported comparison with the earlier profile leaves changed handle profile contradicted.")
+    (evidence "handle_curve=yes" "prior_profile_same=yes") (state "contradicted") (priority 25))))
+```
+
+## QST-MAMMOTY-BLADE
+
+File: `backend/expert_system/rules/questioning/rules.clp`
+
+Source: SL-007. pp. 86–87, paragraphs around figs 4–5 and list of field activities.
+
+Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule QST-MAMMOTY-BLADE
+  (declare (salience 78))
+  (consultation (tool "mammoty"))
+  (observation (key "crack") (value "yes"))
+  (unknown (key "blade_affected"))
+  (passage (id "INDIGENOUS-011"))
+  =>
+  (assert (question (code "blade_affected") (rule "QST-MAMMOTY-BLADE")
+    (text "Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).")
+    (evidence "crack=yes" "tool=mammoty" "blade_affected=unknown" "INDIGENOUS-011") (state "possible") (priority 78))))
+```
+
+## DIA-UDALLA-FUNCTION
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SL-008. §4.4.10.2 Farm Equipment, paragraph on Udalla, printed p. 54.
+
+The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-UDALLA-FUNCTION
+  (declare (salience 25))
+  (consultation (tool "mammoty") (activity "soil_preparation"))
+  (passage (id "INDIGENOUS-013"))
+  =>
+  (assert (classification-result (code "documented_soil_use") (rule "DIA-UDALLA-FUNCTION")
+    (text "The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.")
+    (evidence "tool=mammoty" "activity=soil_preparation" "INDIGENOUS-013") (state "supported") (priority 25))))
+```
+
+## FUN-UDALU-GAANAWA
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-007. pp. 86–87, paragraphs around figs 4–5 and list of field activities.
+
+The source records this expression for a weeding activity.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule FUN-UDALU-GAANAWA
+  (declare (salience 25))
+  (profile-query (term "udalu gaanawa"))
+  (passage (id "INDIGENOUS-014"))
+  =>
+  (assert (classification-result (code "weeding_task") (rule "FUN-UDALU-GAANAWA")
+    (text "The source records this expression for a weeding activity.")
+    (evidence "term=udalu gaanawa" "INDIGENOUS-014") (state "supported") (priority 25))))
+```
+
+## QST-HANDLE-CURVE
+
+File: `backend/expert_system/rules/questioning/rules.clp`
+
+Source: SL-007. pp. 86–87, paragraphs around figs 4–5 and list of field activities.
+
+Is a curve visible in the handle itself (mita)?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule QST-HANDLE-CURVE
+  (declare (salience 58))
+  (consultation (tool "mammoty"))
+  (observation (key "deformation") (value "yes"))
+  (unknown (key "handle_curve"))
+  (passage (id "INDIGENOUS-012"))
+  =>
+  (assert (question (code "handle_curve") (rule "QST-HANDLE-CURVE")
+    (text "Is a curve visible in the handle itself (mita)?")
+    (evidence "tool=mammoty" "deformation=yes" "handle_curve=unknown" "INDIGENOUS-012") (priority 58))))
+```
+
+## QST-HOE-COMPARATOR
+
+File: `backend/expert_system/rules/questioning/rules.clp`
+
+Source: SL-009. Description of different hoe types used in the study, Table 1, pp. 205–206.
+
+Is an earlier profile of this same hoe available for comparison?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule QST-HOE-COMPARATOR
+  (declare (salience 54))
+  (consultation (tool "hoe"))
+  (hypothesis (code "profile_loss"))
+  (unknown (key "same_tool_reference"))
+  (passage (id "SCIENTIFIC-004"))
+  =>
+  (assert (question (code "same_tool_reference") (rule "QST-HOE-COMPARATOR")
+    (text "Is an earlier profile of this same hoe available for comparison?")
+    (evidence "tool=hoe" "DIA-WEAR-001" "same_tool_reference=unknown" "SCIENTIFIC-004") (priority 54))))
+```
+
+## DIA-COMPARISON-LIMIT
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SL-009. Description of different hoe types used in the study, Table 1, pp. 205–206.
+
+Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-COMPARISON-LIMIT
+  (declare (salience 19))
+  (consultation (tool "hoe"))
+  (hypothesis (code "profile_loss"))
+  (observation (key "same_tool_reference") (value "no"))
+  (passage (id "SCIENTIFIC-004"))
+  =>
+  (assert (recommendation (code "comparison_limit") (rule "DIA-COMPARISON-LIMIT")
+    (text "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.")
+    (evidence "tool=hoe" "DIA-WEAR-001" "same_tool_reference=no" "SCIENTIFIC-004") (priority 19))))
 ```

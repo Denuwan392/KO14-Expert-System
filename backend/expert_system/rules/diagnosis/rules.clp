@@ -353,3 +353,117 @@
     (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR")
     (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.")
     (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))
+
+; Purpose: A pre-existing handle curve is plausible. A present curve alone does not establish damage.
+; Conditions: (consultation (tool "mammoty")), (observation (key "handle_curve") (value "yes")), (passage (id "INDIGENOUS-012"))
+; Consequence: hypothesis existing_handle_profile.
+; Source: SL-007, pp. 86–87, paragraph crossing page break immediately before fig. 5.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-HANDLE-PROFILE
+  (declare (salience 25))
+  (consultation (tool "mammoty"))
+  (observation (key "handle_curve") (value "yes"))
+  (passage (id "INDIGENOUS-012"))
+  =>
+  (assert (hypothesis (code "existing_handle_profile") (rule "DIA-HANDLE-PROFILE")
+    (text "A pre-existing handle curve is plausible. A present curve alone does not establish damage.")
+    (evidence "tool=mammoty" "handle_curve=yes" "INDIGENOUS-012") (state "possible") (priority 25))))
+
+; Purpose: A change since an earlier handle profile remains an alternative.
+; Conditions: (hypothesis (code "existing_handle_profile"))
+; Consequence: hypothesis changed_handle_profile.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-CHANGED-PROFILE
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  =>
+  (assert (hypothesis (code "changed_handle_profile") (rule "DIA-CHANGED-PROFILE")
+    (text "A change since an earlier handle profile remains an alternative.")
+    (evidence "DIA-HANDLE-PROFILE") (state "possible") (priority 25))))
+
+; Purpose: The reported comparison with the earlier profile leaves existing handle profile supported.
+; Conditions: (hypothesis (code "existing_handle_profile")), (observation (key "prior_profile_same") (value "yes"))
+; Consequence: supporting-evidence existing_handle_profile.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-EXISTING-HANDLE-PROFILE-YES
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  (observation (key "prior_profile_same") (value "yes"))
+  =>
+  (assert (supporting-evidence (code "existing_handle_profile") (rule "DIA-EXISTING-HANDLE-PROFILE-YES")
+    (text "The reported comparison with the earlier profile leaves existing handle profile supported.")
+    (evidence "handle_curve=yes" "prior_profile_same=yes") (state "supported") (priority 25))))
+
+; Purpose: The reported comparison with the earlier profile leaves existing handle profile contradicted.
+; Conditions: (hypothesis (code "existing_handle_profile")), (observation (key "prior_profile_same") (value "no"))
+; Consequence: contradicting-evidence existing_handle_profile.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-EXISTING-HANDLE-PROFILE-NO
+  (declare (salience 25))
+  (hypothesis (code "existing_handle_profile"))
+  (observation (key "prior_profile_same") (value "no"))
+  =>
+  (assert (contradicting-evidence (code "existing_handle_profile") (rule "DIA-EXISTING-HANDLE-PROFILE-NO")
+    (text "The reported comparison with the earlier profile leaves existing handle profile contradicted.")
+    (evidence "handle_curve=yes" "prior_profile_same=no") (state "contradicted") (priority 25))))
+
+; Purpose: The reported comparison with the earlier profile leaves changed handle profile supported.
+; Conditions: (hypothesis (code "changed_handle_profile")), (observation (key "prior_profile_same") (value "no"))
+; Consequence: supporting-evidence changed_handle_profile.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-CHANGED-HANDLE-PROFILE-NO
+  (declare (salience 25))
+  (hypothesis (code "changed_handle_profile"))
+  (observation (key "prior_profile_same") (value "no"))
+  =>
+  (assert (supporting-evidence (code "changed_handle_profile") (rule "DIA-CHANGED-HANDLE-PROFILE-NO")
+    (text "The reported comparison with the earlier profile leaves changed handle profile supported.")
+    (evidence "handle_curve=yes" "prior_profile_same=no") (state "supported") (priority 25))))
+
+; Purpose: The reported comparison with the earlier profile leaves changed handle profile contradicted.
+; Conditions: (hypothesis (code "changed_handle_profile")), (observation (key "prior_profile_same") (value "yes"))
+; Consequence: contradicting-evidence changed_handle_profile.
+; Source: SYS-001, Project cover-and-differentiate strategy.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-CHANGED-HANDLE-PROFILE-YES
+  (declare (salience 25))
+  (hypothesis (code "changed_handle_profile"))
+  (observation (key "prior_profile_same") (value "yes"))
+  =>
+  (assert (contradicting-evidence (code "changed_handle_profile") (rule "DIA-CHANGED-HANDLE-PROFILE-YES")
+    (text "The reported comparison with the earlier profile leaves changed handle profile contradicted.")
+    (evidence "handle_curve=yes" "prior_profile_same=yes") (state "contradicted") (priority 25))))
+
+; Purpose: The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.
+; Conditions: (consultation (tool "mammoty") (activity "soil_preparation")), (passage (id "INDIGENOUS-013"))
+; Consequence: classification-result documented_soil_use.
+; Source: SL-008, §4.4.10.2 Farm Equipment, mammoty paragraph.
+; Scope: reported mammoty context; specimen condition needs separate evidence.
+(defrule DIA-UDALLA-FUNCTION
+  (declare (salience 25))
+  (consultation (tool "mammoty") (activity "soil_preparation"))
+  (passage (id "INDIGENOUS-013"))
+  =>
+  (assert (classification-result (code "documented_soil_use") (rule "DIA-UDALLA-FUNCTION")
+    (text "The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.")
+    (evidence "tool=mammoty" "activity=soil_preparation" "INDIGENOUS-013") (state "supported") (priority 25))))
+
+; Purpose: Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.
+; Conditions: (consultation (tool "hoe")), (hypothesis (code "profile_loss")), (observation (key "same_tool_reference") (value "no")), (passage (id "SCIENTIFIC-004"))
+; Consequence: recommendation comparison_limit.
+; Source: SL-009, Description of different hoe types used in the study, Table 1.
+; Scope: Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.
+(defrule DIA-COMPARISON-LIMIT
+  (declare (salience 19))
+  (consultation (tool "hoe"))
+  (hypothesis (code "profile_loss"))
+  (observation (key "same_tool_reference") (value "no"))
+  (passage (id "SCIENTIFIC-004"))
+  =>
+  (assert (recommendation (code "comparison_limit") (rule "DIA-COMPARISON-LIMIT")
+    (text "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.")
+    (evidence "tool=hoe" "DIA-WEAR-001" "same_tool_reference=no" "SCIENTIFIC-004") (priority 19))))

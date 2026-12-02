@@ -885,5 +885,208 @@
     "conclusion": "Cite the approved passage or register the other passage for separate review.",
     "source_id": "SYS-001",
     "explanation": "Cite the approved passage or register the other passage for separate review."
+  },
+  {
+    "id": "DIA-HANDLE-PROFILE",
+    "source_id": "SL-007",
+    "conditions": [
+      "(consultation (tool \"mammoty\"))",
+      "(observation (key \"handle_curve\") (value \"yes\"))",
+      "(passage (id \"INDIGENOUS-012\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "A pre-existing handle curve is plausible. A present curve alone does not establish damage.",
+    "explanation": "A pre-existing handle curve is plausible. A present curve alone does not establish damage.",
+    "locator": "pp. 86–87, paragraph crossing page break immediately before fig. 5",
+    "record_id": "INDIGENOUS-012",
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-CHANGED-PROFILE",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"existing_handle_profile\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "A change since an earlier handle profile remains an alternative.",
+    "explanation": "A change since an earlier handle profile remains an alternative.",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "QST-EARLIER-PROFILE",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"changed_handle_profile\"))",
+      "(unknown (key \"prior_profile_same\"))"
+    ],
+    "category": "questioning",
+    "path": "expert_system/rules/questioning/rules.clp",
+    "conclusion": "Does an earlier dated record show the same curve in this handle?",
+    "explanation": "Does an earlier dated record show the same curve in this handle?",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-EXISTING-HANDLE-PROFILE-YES",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"existing_handle_profile\"))",
+      "(observation (key \"prior_profile_same\") (value \"yes\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "The reported comparison with the earlier profile leaves existing handle profile supported.",
+    "explanation": "The reported comparison with the earlier profile leaves existing handle profile supported.",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-EXISTING-HANDLE-PROFILE-NO",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"existing_handle_profile\"))",
+      "(observation (key \"prior_profile_same\") (value \"no\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "The reported comparison with the earlier profile leaves existing handle profile contradicted.",
+    "explanation": "The reported comparison with the earlier profile leaves existing handle profile contradicted.",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-CHANGED-HANDLE-PROFILE-NO",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"changed_handle_profile\"))",
+      "(observation (key \"prior_profile_same\") (value \"no\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "The reported comparison with the earlier profile leaves changed handle profile supported.",
+    "explanation": "The reported comparison with the earlier profile leaves changed handle profile supported.",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-CHANGED-HANDLE-PROFILE-YES",
+    "source_id": "SYS-001",
+    "conditions": [
+      "(hypothesis (code \"changed_handle_profile\"))",
+      "(observation (key \"prior_profile_same\") (value \"yes\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "The reported comparison with the earlier profile leaves changed handle profile contradicted.",
+    "explanation": "The reported comparison with the earlier profile leaves changed handle profile contradicted.",
+    "locator": "Project cover-and-differentiate strategy",
+    "record_id": null,
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "QST-MAMMOTY-BLADE",
+    "source_id": "SL-007",
+    "conditions": [
+      "(consultation (tool \"mammoty\"))",
+      "(observation (key \"crack\") (value \"yes\"))",
+      "(unknown (key \"blade_affected\"))",
+      "(passage (id \"INDIGENOUS-011\"))"
+    ],
+    "category": "questioning",
+    "path": "expert_system/rules/questioning/rules.clp",
+    "conclusion": "Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).",
+    "explanation": "Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita).",
+    "locator": "pp. 86–87, description of the investigated mamoty, figs 4–5",
+    "record_id": "INDIGENOUS-011",
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "DIA-UDALLA-FUNCTION",
+    "source_id": "SL-008",
+    "conditions": [
+      "(consultation (tool \"mammoty\") (activity \"soil_preparation\"))",
+      "(passage (id \"INDIGENOUS-013\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.",
+    "explanation": "The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed.",
+    "locator": "§4.4.10.2 Farm Equipment, mammoty paragraph",
+    "record_id": "INDIGENOUS-013",
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "FUN-UDALU-GAANAWA",
+    "source_id": "SL-007",
+    "conditions": [
+      "(profile-query (term \"udalu gaanawa\"))",
+      "(passage (id \"INDIGENOUS-014\"))"
+    ],
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conclusion": "The source records this expression for a weeding activity.",
+    "explanation": "The source records this expression for a weeding activity.",
+    "locator": "p. 87, field activities list",
+    "record_id": "INDIGENOUS-014",
+    "applicability": "Reported mammoty context; contextual classification only."
+  },
+  {
+    "id": "QST-HANDLE-CURVE",
+    "source_id": "SL-007",
+    "conditions": [
+      "(consultation (tool \"mammoty\"))",
+      "(observation (key \"deformation\") (value \"yes\"))",
+      "(unknown (key \"handle_curve\"))",
+      "(passage (id \"INDIGENOUS-012\"))"
+    ],
+    "category": "questioning",
+    "path": "expert_system/rules/questioning/rules.clp",
+    "conclusion": "Is a curve visible in the handle itself (mita)?",
+    "explanation": "Is a curve visible in the handle itself (mita)?",
+    "locator": "pp. 86–87, handle-profile paragraph around figs 4–5",
+    "record_id": "INDIGENOUS-012",
+    "applicability": "Evidence gathering only. Regional tool observations do not establish the original shape of this specimen."
+  },
+  {
+    "id": "QST-HOE-COMPARATOR",
+    "source_id": "SL-009",
+    "conditions": [
+      "(consultation (tool \"hoe\"))",
+      "(hypothesis (code \"profile_loss\"))",
+      "(unknown (key \"same_tool_reference\"))",
+      "(passage (id \"SCIENTIFIC-004\"))"
+    ],
+    "category": "questioning",
+    "path": "expert_system/rules/questioning/rules.clp",
+    "conclusion": "Is an earlier profile of this same hoe available for comparison?",
+    "explanation": "Is an earlier profile of this same hoe available for comparison?",
+    "locator": "Description of different hoe types used in the study, Table 1",
+    "record_id": "SCIENTIFIC-004",
+    "applicability": "Evidence gathering only. Regional tool observations do not establish the original shape of this specimen."
+  },
+  {
+    "id": "DIA-COMPARISON-LIMIT",
+    "source_id": "SL-009",
+    "conditions": [
+      "(consultation (tool \"hoe\"))",
+      "(hypothesis (code \"profile_loss\"))",
+      "(observation (key \"same_tool_reference\") (value \"no\"))",
+      "(passage (id \"SCIENTIFIC-004\"))"
+    ],
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conclusion": "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.",
+    "explanation": "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.",
+    "locator": "Description of different hoe types used in the study, Table 1",
+    "record_id": "SCIENTIFIC-004",
+    "applicability": "Evidence gathering only. Regional tool observations do not establish the original shape of this specimen."
   }
 ]

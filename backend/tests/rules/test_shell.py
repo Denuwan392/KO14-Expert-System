@@ -61,9 +61,9 @@ def test_overlap(version, candidate):
         f.code for f in ClipsEngine().acquire(candidate, version).findings
     }
     candidate = candidate.model_copy(update={"conclusion": "request_history"})
-    assert "contradiction" in {
-        f.code for f in ClipsEngine().acquire(candidate, version).findings
-    }
+    result = ClipsEngine().acquire(candidate, version)
+    assert "compatible" in {f.code for f in result.explanations}
+    assert "contradiction" not in {f.code for f in result.findings}
 
 
 def test_native_catalog_exports(version):

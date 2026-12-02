@@ -14,7 +14,6 @@ from app.inference.engine import ClipsEngine
 from app.repositories.store import Missing
 from app.schemas.contracts import (
     Acquisition,
-    ProfileQuery, SourceProposal, SourceReview,
     Answers,
     Candidate,
     Case,
@@ -23,10 +22,13 @@ from app.schemas.contracts import (
     ErrorResponse,
     Finding,
     Info,
+    ProfileQuery,
     Record,
     Result,
     Rule,
     Source,
+    SourceProposal,
+    SourceReview,
     Step,
     Version,
 )
@@ -192,8 +194,8 @@ def catalog(s: Svc, offset: Offset = 0, limit: Limit = 50) -> list[Rule]:
 
 @router.get("/rules/{id}")
 def rule(id: str, s: Svc, version: int | None = None) -> Rule:
-    active=s.version(version) if version is not None else s.current()
-    item=(rules(active.release)|extension_rules(active)).get(id)
+    active = s.version(version) if version is not None else s.current()
+    item = (rules(active.release) | extension_rules(active)).get(id)
     if not item:
         raise Missing("Unknown rule identifier")
     return item
@@ -281,23 +283,28 @@ def production(version: int, id: str, s: Svc) -> str:
     """Download reproducible CLIPS source for a versioned approved production."""
     return rule(id, s, version).code
 
-@router.post("/classifications")
-def classify(payload:ProfileQuery,s:Svc) -> Result:
-    """Interpret a historical catalogue description using source-specific vocabulary."""
-    return ClipsEngine().classify(payload,s.current())
 
-@router.post("/review/sources",dependencies=[Depends(admin)],status_code=201)
-def register_source(payload:SourceProposal,s:Svc) -> SourceReview:
+@router.post("/classifications")
+def classify(payload: ProfileQuery, s: Svc) -> Result:
+    """Interpret a historical catalogue description using source-specific vocabulary."""
+    return ClipsEngine().classify(payload, s.current())
+
+
+@router.post("/review/sources", dependencies=[Depends(admin)], status_code=201)
+def register_source(payload: SourceProposal, s: Svc) -> SourceReview:
     return s.register_source(payload)
 
-@router.get("/review/sources/{id}",dependencies=[Depends(admin)])
-def source_review(id:str,s:Svc) -> SourceReview:
-    return s.store.get("source-review",id,SourceReview)
 
-@router.post("/review/sources/{id}/approve",dependencies=[Depends(admin)])
-def approve_source(id:str,payload:Decision,s:Svc) -> SourceReview:
-    return s.review_source(id,True,payload.reason)
+@router.get("/review/sources/{id}", dependencies=[Depends(admin)])
+def source_review(id: str, s: Svc) -> SourceReview:
+    return s.store.get("source-review", id, SourceReview)
 
-@router.post("/review/sources/{id}/reject",dependencies=[Depends(admin)])
-def reject_source(id:str,payload:Decision,s:Svc) -> SourceReview:
-    return s.review_source(id,False,payload.reason)
+
+@router.post("/review/sources/{id}/approve", dependencies=[Depends(admin)])
+def approve_source(id: str, payload: Decision, s: Svc) -> SourceReview:
+    return s.review_source(id, True, payload.reason)
+
+
+@router.post("/review/sources/{id}/reject", dependencies=[Depends(admin)])
+def reject_source(id: str, payload: Decision, s: Svc) -> SourceReview:
+    return s.review_source(id, False, payload.reason)

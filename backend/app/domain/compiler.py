@@ -5,8 +5,8 @@ import re
 from app.schemas.contracts import Candidate
 
 ACTIONS = {
-    "identity_documented":"A material identity record is reported as available.",
-    "identity_unresolved":"The reported material identity lacks documentation.",
+    "identity_documented": "A material identity record is reported as available.",
+    "identity_unresolved": "The reported material identity lacks documentation.",
     "request_history": "Request a dated account of previous use and repairs.",
     "request_inspection": "Request an independent inspection of the reported condition.",
     "request_material_record": "Request documentation identifying the implement material.",
@@ -22,11 +22,15 @@ def compile_rule(identifier: str, candidate: Candidate) -> str:
         or not c.conclusion
     ):
         raise ValueError("Incomplete production")
-    if c.category=="classification":
-        expected="yes" if c.conclusion=="identity_documented" else "no"
-        if c.conditions.get("material_known")!=expected:
-            raise ValueError("Identity classification requires the matching material-record observation")
-    target="classification-result" if c.category=="classification" else "recommendation"
+    if c.category == "classification":
+        expected = "yes" if c.conclusion == "identity_documented" else "no"
+        if c.conditions.get("material_known") != expected:
+            raise ValueError(
+                "Identity classification requires the matching material-record observation"
+            )
+    target = (
+        "classification-result" if c.category == "classification" else "recommendation"
+    )
     rule = f"EXT-{identifier}"
     lhs = [f'(consultation (tool "{c.tool}") (scope "{c.scope}"))']
     evidence = []

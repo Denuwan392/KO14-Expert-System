@@ -15,3 +15,10 @@ For reported deformation, DIA-DEFORM-001 and DIA-RECOVERY-001 cover persistent a
 
 An absent observation and an explicit unknown both represent missing evidence in CLIPS. The persisted case preserves the original answer. A negative report is a separate observation. A conflicting report generates a clarification request. A reported crack has an inspection referral even when the cause is unknown. Repairability and fitness for use remain undetermined on self-report alone.
 
+
+
+## Phase 2 enhancement
+
+Every new result includes its version. Finding.layer describes the representation level. Finding.premises contains the native facts matched by the firing that produced that finding. Step.basis and Step.produced contain native fact IDs. Explanation entries include questions, recommendations, classifications and evidence updates. Their references come from actual native firings.
+
+Answers explicitly set to unknown are deferred for that session. Results expose deferred_questions and question_status. Any revised definite answer clears that key's deferral. A new evaluation recalculates conclusions from current observations. Existing sessions with old versions replay the archived phase1.clp. On first startup with an old database, a new Phase 2 version is appended; old version payloads and consultation results retain their original data. test_old_database_replay checks idempotent upgrade and replay.
