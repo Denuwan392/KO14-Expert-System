@@ -574,6 +574,7 @@ body {
   gap: 0.35rem;
   min-height: 2.15rem;
   padding: 0.35rem 0.9rem;
+  font-family: "Inter", "Noto Sans Sinhala", sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-2);
@@ -609,7 +610,7 @@ body {
   color: var(--text-3);
 }
 .meta-text {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono", "Noto Sans Sinhala", monospace;
   font-size: 0.75rem;
   color: var(--text-3);
 }

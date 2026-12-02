@@ -1,7 +1,7 @@
 import { store } from "@/app/store.js";
 import { formField, segmentedControl } from "@/components/forms/controls.js";
 import { refreshIcons } from "@/components/layout/icons.js";
-import { label, downloadText } from "@/utils/assessment.js";
+import { label, downloadText, assessmentSummary } from "@/utils/assessment.js";
 import { el } from "@/utils/dom.js";
 import { request as apiRequest, apiClient } from "@/services/apiClient.js";
 import {
@@ -329,7 +329,7 @@ export async function renderConsultationPage(container) {
       let appendix = false;
       root.append(
         el("div", { class: "card p-4 flex flex-wrap items-center justify-between gap-4" }, [
-          el("h2", { class: "font-display text-xl font-medium" }, item.title),
+          el("h2", { class: "font-display text-xl font-medium" }, si ? item.sinhala : item.title),
           el("div", { class: "no-print flex flex-wrap items-center gap-3 text-xs" }, [
             modeControl(expert, (v) => {
               expert = v;
@@ -536,11 +536,12 @@ export async function renderConsultationPage(container) {
         const input = options
           ? el(
               "select",
-              { class: "select" },
+              { class: "select", "aria-label": title },
               options.map((v) => el("option", { value: v }, v)),
             )
           : el("input", {
               class: "input",
+              "aria-label": title,
               required: true,
               type: numeric ? "number" : "text",
               step: numeric ? "any" : null,
@@ -582,7 +583,7 @@ export async function renderConsultationPage(container) {
         }
       });
       if (
-        ["testing", "quality", "surface", "materials", "thermal"].includes(
+        ["testing", "quality"].includes(
           row.request.task,
         )
       ) {
@@ -617,9 +618,9 @@ export async function renderConsultationPage(container) {
         ),
         el(
           "p",
-          { class: "text-base font-medium leading-relaxed", "aria-live": "polite" },
+          { class: "text-base font-medium leading-relaxed", "aria-live": "polite", "data-assessment-summary": q ? null : "" },
           q?.text ||
-            r.stopping_reason ||
+            assessmentSummary(r) ||
             "The selected goal has reached its current evidence limit.",
         ),
         q
@@ -658,7 +659,7 @@ export async function renderConsultationPage(container) {
               ),
             )
           : null,
-        el(
+        q ? el(
           "button",
           {
             class: "btn",
@@ -689,7 +690,7 @@ export async function renderConsultationPage(container) {
             },
           },
           "Finish with available evidence",
-        ),
+        ) : null,
         el("h3", { class: "font-display text-base font-medium pt-2" }, "Assessment"),
         el(
           "div",
@@ -789,8 +790,8 @@ export async function renderConsultationPage(container) {
           { class: "btn", href: "#/app/inference?consultationId=" + row.id },
           "Open Inference Laboratory",
         ),
-        ...r.hypotheses.map((f) => card(f)),
-        ...r.recommendations.slice(0, 2).map((f) => card(f)),
+        ...(q ? r.hypotheses.map((f) => card(f)) : []),
+        ...(q ? r.recommendations.slice(0, 2).map((f) => card(f)) : []),
         el(
           "p",
           { class: "text-xs text-[var(--text-3)] leading-relaxed" },

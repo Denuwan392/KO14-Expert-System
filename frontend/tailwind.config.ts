@@ -28,9 +28,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "system-ui", "sans-serif"],
+        display: ['"Space Grotesk"', '"Noto Sans Sinhala"', "system-ui", "sans-serif"],
         body: ["Inter", '"Noto Sans Sinhala"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        mono: ['"JetBrains Mono"', '"Noto Sans Sinhala"', "ui-monospace", "monospace"],
         sinhala: ['"Noto Sans Sinhala"', "sans-serif"],
       },
       letterSpacing: {
