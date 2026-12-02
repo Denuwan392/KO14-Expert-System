@@ -1,0 +1,306 @@
+[
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_inert_text",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/unit/test_validation.py"
+    ]
+  },
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_unsupported_input",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/unit/test_validation.py"
+    ]
+  },
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_knowledge_schema_and_unique_ids",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/unit/test_validation.py"
+    ]
+  },
+  {
+    "file": "backend/tests/unit/test_service.py",
+    "test": "test_activation_regression_rejects_missing_projection",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/unit/test_service.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_source_review_scope",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_source_review.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_classification_compiler_and_pin",
+    "decision": "migrated or intentionally retired",
+    "current": "identity-classification grammar intentionally retired; extension pinning retained in test_approval_cycle and reviewed extension lifecycle"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_defer_revise_and_explain",
+    "decision": "migrated or intentionally retired",
+    "current": "test_session_scope_revision_and_repeated_unknown + test_adaptive_paths_revision_and_deferral + integrated historical browser case"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_reject_source",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_source_review.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_legacy.py",
+    "test": "test_old_database_replay",
+    "decision": "migrated or intentionally retired",
+    "current": "replay intentionally retired; data preservation replaced by test_migration_preserves_old_data_and_exports"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_approval_cycle",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_reject",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_routes",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_review_exceptions_and_archived_code",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_stale_review_is_atomic",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_offline_contract_and_assets",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_api.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_native_technical_coverage",
+    "decision": "migrated or intentionally retired",
+    "current": "test_every_production_fires"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_synthetic_technical_scenarios",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_technical_scope_validation",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_interval_and_units",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_acquisition_modules",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_cast_iron_cover_and_differentiate",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_thermal_multistep",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_technical_session_scope_and_version",
+    "decision": "migrated or intentionally retired",
+    "current": "test_session_scope_revision_and_repeated_unknown"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_reviewed_technical_extension_is_pinned_and_rollbackable",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_adaptive_paths_revision_and_deferral",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_irrelevant_evidence_and_unverified_claim_cannot_publish",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_native_memory_corresponds_to_trace",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/integration/test_consultations.py"
+    ]
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_archived_technical_http_replay",
+    "decision": "migrated or intentionally retired",
+    "current": "replay intentionally retired; repeated Unknown behavior retained in test_session_scope_revision_and_repeated_unknown"
+  },
+  {
+    "file": "backend/tests/scenarios/test_scenarios.py",
+    "test": "test_synthetic_case",
+    "decision": "migrated or intentionally retired",
+    "current": "18 old implement-only questionnaire cases intentionally retired; current seven task scenarios and native coverage replace that consultation contract"
+  },
+  {
+    "file": "backend/tests/rules/test_coverage.py",
+    "test": "test_every_production_fires",
+    "decision": "retained/adapted",
+    "current": [
+      "backend/tests/rules/test_coverage.py"
+    ]
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_documented_profiles",
+    "decision": "migrated or intentionally retired",
+    "current": "test_every_production_fires + test_historical_knowledge_is_integrated"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_historical_differentiation",
+    "decision": "migrated or intentionally retired",
+    "current": "test_historical_knowledge_is_integrated + integrated browser crop/size case"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_mammoty_prior_profile",
+    "decision": "migrated or intentionally retired",
+    "current": "tool-specific handle questionnaire intentionally retired; cited handle research retained in contextual knowledge"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_relationships",
+    "decision": "migrated or intentionally retired",
+    "current": "test_module_requirements_and_normalized_relationships"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_catalog_matches_shell",
+    "decision": "migrated or intentionally retired",
+    "current": "test_catalog_matches_native_and_actual_lines"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_agenda_and_trace",
+    "decision": "migrated or intentionally retired",
+    "current": "test_every_production_fires + test_native_memory_corresponds_to_trace"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_limit",
+    "decision": "migrated or intentionally retired",
+    "current": "test_limit_isolation_and_qualitative_deformation"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_isolation",
+    "decision": "migrated or intentionally retired",
+    "current": "test_limit_isolation_and_qualitative_deformation"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_meta_rules",
+    "decision": "migrated or intentionally retired",
+    "current": "test_each_required_field_is_checked_by_clips + test_module_requirements_and_normalized_relationships"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_overlap",
+    "decision": "migrated or intentionally retired",
+    "current": "test_module_requirements_and_normalized_relationships"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_native_catalog_exports",
+    "decision": "migrated or intentionally retired",
+    "current": "test_catalog_matches_native_and_actual_lines + test_rule_inspection_uses_actual_firing"
+  },
+  {
+    "file": "frontend/src/tests/phase2.test.js",
+    "decision": "retired with removed tool fields, identity-classification extension grammar and inference SVG graph; current consultation, inspection, localization and API tests remain"
+  },
+  {
+    "file": "frontend/src/tests/assessment.test.js",
+    "decision": "activeConsultation-specific submission test retired with that component; canonical submission is tested in the unified consultation component and browser tour"
+  },
+  {
+    "file": "frontend/src/tests/router.test.js",
+    "decision": "retired explanation sub-route expectation replaced by unified-session routing and explicit removed-route checks"
+  }
+]

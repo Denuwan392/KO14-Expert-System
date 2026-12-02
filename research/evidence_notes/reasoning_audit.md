@@ -1,3 +1,5 @@
+Historical audit, superseded for runtime behavior by docs/SIMPLIFICATION_REPORT.md. Source observations remain research evidence.
+
 # Reasoning audit
 
 The original 145 productions were inspected through both catalogs, executable CLIPS and the Python adapter. QST-TASK-EVIDENCE joined the selected task and every unknown input. It enumerated all missing fields at priority 50. It was a task-specific completeness checker, with alphabetical output ordering at equal priority. This did not establish sophisticated diagnosis.

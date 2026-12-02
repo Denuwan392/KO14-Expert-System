@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "MAT-IDENTITY-GAP",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report."
+  },
+  {
+    "id": "MAT-COMPOSITION-LINK",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification."
+  },
+  {
+    "id": "MAT-CONFLICT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records."
+  },
+  {
+    "id": "IND-SOURCE-GAP",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The claim remains unverified. Record the statement without promoting it to executable engineering guidance."
+  },
+  {
+    "id": "IND-HISTORICAL-SCOPE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence."
+  },
+  {
+    "id": "IND-OIL-CLAIM",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence."
+  },
+  {
+    "id": "HT-CONTEXT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/thermal.clp",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "purpose": "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule."
+  },
+  {
+    "id": "HT-HARDNESS-LIMIT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/thermal.clp",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "purpose": "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence."
+  },
+  {
+    "id": "TST-SCALE-LIMIT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/testing.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis."
+  },
+  {
+    "id": "TST-HARDNESS-SCOPE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/testing.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements."
+  },
+  {
+    "id": "TST-PROVENANCE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/testing.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance."
+  },
+  {
+    "id": "QLT-SPEC-GAP",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance."
+  },
+  {
+    "id": "QLT-COMPARISON-READY",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule."
+  },
+  {
+    "id": "SUR-ROUGHNESS",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/surface.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities."
+  },
+  {
+    "id": "SUR-CORROSION",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/surface.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Electrochemical surface deterioration remains possible; examine exposure and material evidence."
+  },
+  {
+    "id": "SUR-ABRASION",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/surface.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records."
+  },
+  {
+    "id": "SUR-DIFFERENTIATE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/surface.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism."
+  },
+  {
+    "id": "FAIL-CRACK",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/failure.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause."
+  },
+  {
+    "id": "FAIL-DEFORMATION",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/failure.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause."
+  },
+  {
+    "id": "FAIL-CAUSE-GAP",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/failure.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography."
+  },
+  {
+    "id": "QLT-INTERVAL-INCOMPATIBLE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable."
+  },
+  {
+    "id": "QLT-INTERVAL-WITHIN",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement."
+  },
+  {
+    "id": "QLT-INTERVAL-OUTSIDE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition."
+  },
+  {
+    "id": "QLT-INTERVAL-OVERLAP",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/quality.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison."
+  },
+  {
+    "id": "IND-TERM-YAKEDE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The recorded glossary uses yakede for iron."
+  },
+  {
+    "id": "IND-TERM-YAMANNO",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The recorded glossary uses yamanno for iron smelters."
+  },
+  {
+    "id": "IND-TERM-PANA-POVANAWA",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters."
+  },
+  {
+    "id": "IND-TERM-THALIMANA",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/indigenous.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The recorded glossary identifies thalimana as foot bellows used in iron production."
+  },
+  {
+    "id": "VAL-TECHNICAL-CONFLICT",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/testing.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Inconsistent reports need clarification."
+  },
+  {
+    "id": "MAT-PROPERTY-REQUIREMENTS",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both."
+  },
+  {
+    "id": "MAT-SELECTION-EVIDENCE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route."
+  },
+  {
+    "id": "HT-MARTENSITIC-CONTEXT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/thermal.clp",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "purpose": "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history."
+  },
+  {
+    "id": "HT-TEMPERING-EFFECTS",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/thermal.clp",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "purpose": "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed."
+  },
+  {
+    "id": "HT-ALLOY-EVIDENCE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/thermal.clp",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "purpose": "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen."
+  },
+  {
+    "id": "TST-TENSILE-DEFINITION",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/testing.clp",
+    "path": "expert_system/rules/kb4_testing.clp",
+    "purpose": "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress."
+  },
+  {
+    "id": "MAT-CAST-IRON-CONTEXT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes."
+  },
+  {
+    "id": "QST-GRAPHITE_FLAKES_REPORTED",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Graphite flakes reported in metallography?"
+  },
+  {
+    "id": "QST-GRAPHITE_SPHEROIDS_REPORTED",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Graphite spheroids reported in metallography?"
+  },
+  {
+    "id": "MAT-GREY_IRON_CANDIDATE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review."
+  },
+  {
+    "id": "MAT-NODULAR_IRON_CANDIDATE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review."
+  },
+  {
+    "id": "MAT-FLAKE-TOUGHNESS",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence."
+  },
+  {
+    "id": "MAT-MIXED-MORPHOLOGY",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/materials.clp",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "purpose": "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype."
+  },
+  {
+    "id": "QST-TASK-EVIDENCE",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/questioning.clp",
+    "path": "expert_system/rules/questioning.clp",
+    "purpose": "A shared metarule selects prompts from explicit task facts."
+  },
+  {
+    "id": "STR-GOAL-SEED",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/questioning.clp",
+    "purpose": "Establish the minimal evidence for the selected goal."
+  },
+  {
+    "id": "STR-EVIDENCE-DEPENDENCY",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/questioning.clp",
+    "purpose": "Select an evidence dependency activated by the current report."
+  },
+  {
+    "id": "STR-INSUFFICIENT-OUTCOME",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/questioning.clp",
+    "purpose": "A completed question queue cannot settle unknown technical causes."
+  },
+  {
+    "id": "SUR-COVER-ABRASION",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Reported surface symptoms can require differentiating evidence."
+  },
+  {
+    "id": "SUR-CONTRADICT-ABRASION",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Unknown remains distinct from an explicit negative observation."
+  },
+  {
+    "id": "SUR-COVER-CORROSION",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Reported surface symptoms can require differentiating evidence."
+  },
+  {
+    "id": "SUR-CONTRADICT-CORROSION",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/strategy.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Unknown remains distinct from an explicit negative observation."
+  },
+  {
+    "id": "ACQ-MATERIALS-MATERIAL_IDENTITY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented material identity for this materials knowledge claim."
+  },
+  {
+    "id": "ACQ-MATERIALS-CLAIM_EVIDENCE",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented claim evidence for this materials knowledge claim."
+  },
+  {
+    "id": "ACQ-INDIGENOUS-PERIOD",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented period for this indigenous knowledge claim."
+  },
+  {
+    "id": "ACQ-INDIGENOUS-LOCALITY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented locality for this indigenous knowledge claim."
+  },
+  {
+    "id": "ACQ-INDIGENOUS-CLAIM_EVIDENCE",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented claim evidence for this indigenous knowledge claim."
+  },
+  {
+    "id": "ACQ-THERMAL-MATERIAL_IDENTITY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented material identity for this thermal knowledge claim."
+  },
+  {
+    "id": "ACQ-THERMAL-PROPERTY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented property for this thermal knowledge claim."
+  },
+  {
+    "id": "ACQ-THERMAL-CLAIM_EVIDENCE",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented claim evidence for this thermal knowledge claim."
+  },
+  {
+    "id": "ACQ-TESTING-METHOD",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented method for this testing knowledge claim."
+  },
+  {
+    "id": "ACQ-TESTING-UNIT",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented unit for this testing knowledge claim."
+  },
+  {
+    "id": "ACQ-TESTING-SPECIFICATION",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented specification for this testing knowledge claim."
+  },
+  {
+    "id": "ACQ-TESTING-CLAIM_EVIDENCE",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented claim evidence for this testing knowledge claim."
+  },
+  {
+    "id": "ACQ-SURFACE-METHOD",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented method for this surface knowledge claim."
+  },
+  {
+    "id": "ACQ-SURFACE-UNIT",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented unit for this surface knowledge claim."
+  },
+  {
+    "id": "ACQ-SURFACE-SPECIFICATION",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented specification for this surface knowledge claim."
+  },
+  {
+    "id": "ACQ-FAILURE-MATERIAL_IDENTITY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented material identity for this failure knowledge claim."
+  },
+  {
+    "id": "ACQ-FAILURE-CLAIM_EVIDENCE",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "purpose": "Provide documented claim evidence for this failure knowledge claim."
+  },
+  {
+    "id": "VAL-TECH-METHOD-UNIT",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "The declared method and unit are not a supported pair. Identify the method and unit from the original report."
+  },
+  {
+    "id": "VAL-TECH-HISTORICAL-SCOPE",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "A historical observation needs an explicit applicability review before it supports a present engineering claim."
+  },
+  {
+    "id": "VAL-TECH-ORIGIN-CLAIM",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/technical/acquisition.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false."
+  },
+  {
+    "id": "DIA-DEFORM-001",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "Repeated bending may include a permanent change of shape."
+  },
+  {
+    "id": "DIA-RECOVERY-001",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "A temporary change under load is another explanation for apparent bending."
+  },
+  {
+    "id": "DIA-CRACK-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported crack warrants assessment of its extent."
+  },
+  {
+    "id": "DIA-CORROSION-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Surface deterioration has been reported. Its depth remains unresolved."
+  },
+  {
+    "id": "DIA-RUST-001",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb5_surface.clp",
+    "purpose": "Moisture exposure and a reported ferrous material are consistent with rust."
+  },
+  {
+    "id": "DIA-WEAR-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported wear suggests a change in the working profile."
+  },
+  {
+    "id": "DIA-HISTORY-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Earlier damage may contribute to the reported shape change."
+  },
+  {
+    "id": "DIA-PERMANENT-SET-YES",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "Reported persistence after unloading is yes."
+  },
+  {
+    "id": "DIA-ELASTIC-RESPONSE-YES",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "Reported persistence after unloading is yes."
+  },
+  {
+    "id": "DIA-ELASTIC-RESPONSE-NO",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "Reported persistence after unloading is no."
+  },
+  {
+    "id": "DIA-PERMANENT-SET-NO",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "Reported persistence after unloading is no."
+  },
+  {
+    "id": "QST-CRACK-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Has a visible crack been reported?"
+  },
+  {
+    "id": "QST-USE-KNOWN-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is the implement’s intended use documented?"
+  },
+  {
+    "id": "QST-MATERIAL-KNOWN-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is material identity supported by a record?"
+  },
+  {
+    "id": "QST-DEFORMATION-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Has the implement repeatedly changed shape?"
+  },
+  {
+    "id": "QST-CORROSION-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is surface corrosion visible?"
+  },
+  {
+    "id": "QST-WEAR-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Has the working profile visibly worn?"
+  },
+  {
+    "id": "QST-PERSISTENT-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "From existing observations, did the shape change remain after unloading?"
+  },
+  {
+    "id": "QST-PRIOR-DAMAGE-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Was there damage before the bending was noticed?"
+  },
+  {
+    "id": "QST-MOISTURE-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is there a history of damp exposure?"
+  },
+  {
+    "id": "QST-FERROUS-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Does a material record identify iron or steel?"
+  },
+  {
+    "id": "QST-HISTORY-KNOWN-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is there a record of previous repairs or damage?"
+  },
+  {
+    "id": "QST-CONFLICT-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Reconcile the conflicting reports for the indicated observation."
+  },
+  {
+    "id": "DIA-REVIEW-CRACK",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Withhold use pending professional inspection of the reported crack."
+  },
+  {
+    "id": "DIA-REVIEW-DEFORMATION",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Refer repeated bending for inspection before any repair decision."
+  },
+  {
+    "id": "DIA-REVIEW-WEAR",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Document the worn profile for a comparative quality assessment."
+  },
+  {
+    "id": "DIA-REVIEW-MATERIAL-KNOWN",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Seek a provenance record before drawing material-specific conclusions."
+  },
+  {
+    "id": "DIA-QUALITY-001",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Available reports provide insufficient evidence for a condition assessment."
+  },
+  {
+    "id": "ACQ-MISSING-CONDITIONS",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Which observable condition must hold?"
+  },
+  {
+    "id": "ACQ-MISSING-CONCLUSION",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Which supported evidence request should follow?"
+  },
+  {
+    "id": "ACQ-MISSING-SOURCE-ID",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Which registered source supports this proposal?"
+  },
+  {
+    "id": "ACQ-MISSING-SECTION",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Which section or passage supports the statement?"
+  },
+  {
+    "id": "ACQ-MISSING-TERMINOLOGY",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "How are the terms defined in observable language?"
+  },
+  {
+    "id": "ACQ-MISSING-ALTERNATIVES",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "What other explanation could fit?"
+  },
+  {
+    "id": "ACQ-MISSING-DIFFERENTIATION",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "What observation separates the alternatives?"
+  },
+  {
+    "id": "ACQ-MISSING-TOOL",
+    "classification": "Obsolete",
+    "decision": "tool scope retired",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Which supported implement does this apply to?"
+  },
+  {
+    "id": "ACQ-MISSING-EXCEPTIONS",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "When would this rule fail to apply?"
+  },
+  {
+    "id": "ACQ-MISSING-CONFIRMED",
+    "classification": "Redundant",
+    "decision": "merged into ACQ-REQUIRED-FIELD with required-field facts",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "purpose": "Has a human confirmed the structured interpretation?"
+  },
+  {
+    "id": "VAL-CONFIDENCE",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Replace unsupported certainty with a qualitative claim."
+  },
+  {
+    "id": "VAL-SOURCE",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Provide an eligible source for this evidence scope."
+  },
+  {
+    "id": "VAL-TERMINOLOGY",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Define the vague descriptor using observable evidence."
+  },
+  {
+    "id": "EXP-EVIDENCE-001",
+    "classification": "Essential explanation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/explanation/rules.clp",
+    "path": "expert_system/rules/explanation.clp",
+    "purpose": "The hypothesis was generated from the listed observations."
+  },
+  {
+    "id": "DIA-CLASS-MAMMOTY",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported mammoty corresponds to udalu in Coomaraswamy’s agricultural implement account. Document the intended task for this specimen."
+  },
+  {
+    "id": "DIA-CLASS-HOE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Record the hoe as an agricultural hand implement and document its working profile."
+  },
+  {
+    "id": "DIA-CLASS-TROWEL",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Record the trowel as a hand implement and identify its intended task."
+  },
+  {
+    "id": "VAL-ABSOLUTE-CLAIM",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "What evidence supports the absolute claim? Rephrase the statement within the observations available."
+  },
+  {
+    "id": "HIS-MAMMOTY",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret udalu as mammoty within the cited vocabulary."
+  },
+  {
+    "id": "HIS-SICKLE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret de-keti as sickle within the cited vocabulary."
+  },
+  {
+    "id": "HIS-BORING-INSTRUMENT",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret gal-torapanaya as boring instrument within the cited vocabulary."
+  },
+  {
+    "id": "HIS-SMELTER",
+    "classification": "Duplicate",
+    "decision": "covered by IND-TERM-YAMANNO",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "purpose": "Interpret yamanno as smelter within the cited vocabulary."
+  },
+  {
+    "id": "HIS-FOUNDRY-WORKER",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret lokuru as foundry worker within the cited vocabulary."
+  },
+  {
+    "id": "HIS-ORE",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret yapas as ore within the cited vocabulary."
+  },
+  {
+    "id": "HIS-SLAG",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Interpret yabora as slag within the cited vocabulary."
+  },
+  {
+    "id": "HIS-ASK-CROP",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Which crop is associated with the implement in the collection record?"
+  },
+  {
+    "id": "HIS-ASK-SIZE",
+    "classification": "Essential problem-solving knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "Does the collection record describe the smaller form?"
+  },
+  {
+    "id": "HIS-KURAKKAN-FORM",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The recorded use and relative size fit the historical kurakkan-reaping form."
+  },
+  {
+    "id": "HIS-COLLECTION-MATERIAL",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "A shared collection is insufficient to assign a crucible-steel identity to its tools."
+  },
+  {
+    "id": "DIA-PLASTIC-BEHAVIOUR",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "purpose": "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved."
+  },
+  {
+    "id": "ACQ-SAME-DIFFERENTIATOR",
+    "classification": "Essential acquisition knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "path": "expert_system/rules/acquisition.clp",
+    "purpose": "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical."
+  },
+  {
+    "id": "ACQ-CAUSAL-WORDING",
+    "classification": "Essential acquisition knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "path": "expert_system/rules/acquisition.clp",
+    "purpose": "Supply independent evidence for the causal attribution or qualify the statement."
+  },
+  {
+    "id": "ACQ-NARRATIVE-EXCEPTION",
+    "classification": "Essential acquisition knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/acquisition/rules.clp",
+    "path": "expert_system/rules/acquisition.clp",
+    "purpose": "Translate the stated exception into an observable unless predicate or narrow the proposed rule."
+  },
+  {
+    "id": "VAL-DUPLICATE",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "The explicit conditions, exceptions and action duplicate an active production."
+  },
+  {
+    "id": "VAL-EQUIVALENT",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Different predicate encodings express the same requirement and action."
+  },
+  {
+    "id": "VAL-COMPATIBLE",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "The same evidence can support these complementary requests. Review their combined usefulness."
+  },
+  {
+    "id": "VAL-OVERLAP",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Both productions can match some cases. Inspect the shared conditions."
+  },
+  {
+    "id": "VAL-SUBSUMPTION",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "One predicate set contains the other. Check whether the narrower rule adds information."
+  },
+  {
+    "id": "VAL-CONTRADICTION",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "purpose": "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict."
+  },
+  {
+    "id": "VAL-IDENTITY-BASIS",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "purpose": "Which report establishes the claimed availability of a material record?"
+  },
+  {
+    "id": "VAL-PASSAGE-MISMATCH",
+    "classification": "Essential validation knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/validation/rules.clp",
+    "path": "expert_system/rules/validation.clp",
+    "purpose": "Cite the approved passage or register the other passage for separate review."
+  },
+  {
+    "id": "DIA-HANDLE-PROFILE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "A pre-existing handle curve is plausible. A present curve alone does not establish damage."
+  },
+  {
+    "id": "DIA-CHANGED-PROFILE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "A change since an earlier handle profile remains an alternative."
+  },
+  {
+    "id": "QST-EARLIER-PROFILE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Does an earlier dated record show the same curve in this handle?"
+  },
+  {
+    "id": "DIA-EXISTING-HANDLE-PROFILE-YES",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported comparison with the earlier profile leaves existing handle profile supported."
+  },
+  {
+    "id": "DIA-EXISTING-HANDLE-PROFILE-NO",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported comparison with the earlier profile leaves existing handle profile contradicted."
+  },
+  {
+    "id": "DIA-CHANGED-HANDLE-PROFILE-NO",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported comparison with the earlier profile leaves changed handle profile supported."
+  },
+  {
+    "id": "DIA-CHANGED-HANDLE-PROFILE-YES",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The reported comparison with the earlier profile leaves changed handle profile contradicted."
+  },
+  {
+    "id": "QST-MAMMOTY-BLADE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is the reported crack on the blade (thalaya)? Distinguish it from the neck (udalu mala) or handle (mita)."
+  },
+  {
+    "id": "DIA-UDALLA-FUNCTION",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "The stated task fits documented mammoty use in land preparation. Individual suitability remains unassessed."
+  },
+  {
+    "id": "FUN-UDALU-GAANAWA",
+    "classification": "Essential domain knowledge",
+    "decision": "retained and consolidated",
+    "old_path": "expert_system/rules/classification/rules.clp",
+    "path": "expert_system/rules/kb2_indigenous.clp",
+    "purpose": "The source records this expression for a weeding activity."
+  },
+  {
+    "id": "QST-HANDLE-CURVE",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is a curve visible in the handle itself (mita)?"
+  },
+  {
+    "id": "QST-HOE-COMPARATOR",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/questioning/rules.clp",
+    "purpose": "Is an earlier profile of this same hoe available for comparison?"
+  },
+  {
+    "id": "DIA-COMPARISON-LIMIT",
+    "classification": "Legacy-only",
+    "decision": "retired: obsolete implement workflow or removed identity-classification compiler",
+    "old_path": "expert_system/rules/diagnosis/rules.clp",
+    "purpose": "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "original_database_unchanged": true,
+  "export": "exports/ko14-before-simplification.json (Git-ignored)",
+  "original_documents": 281,
+  "non_source_payloads_preserved_exactly_in_migrated_copy": 253,
+  "temporary_copy_upgrade_passed": true
+}

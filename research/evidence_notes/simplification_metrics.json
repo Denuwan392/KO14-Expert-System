@@ -1,0 +1,20 @@
+{
+  "before": {
+    "productions": 152,
+    "contextual_facts": 53,
+    "python_lines": 2577,
+    "javascript_lines": 7863,
+    "documentation_count": 43,
+    "api_endpoints": 38,
+    "knowledge_repository_entries": 205
+  },
+  "after": {
+    "productions": 87,
+    "contextual_facts": 31,
+    "knowledge_repository_entries": 31,
+    "python_lines": 2138,
+    "javascript_lines": 5015,
+    "api_endpoints": 26,
+    "documentation_count": 12
+  }
+}

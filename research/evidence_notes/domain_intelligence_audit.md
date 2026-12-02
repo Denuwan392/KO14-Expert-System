@@ -1,3 +1,5 @@
+Historical audit, superseded for runtime behavior by docs/SIMPLIFICATION_REPORT.md. Source observations remain research evidence.
+
 # Domain intelligence audit
 
 The verified starting release is 1bd480c. Before edits, pytest passed 36 tests. It contained 48 productions, 15 contextual records, 18 synthetic consultation fixtures and 63 total assembled knowledge records. The pre-change recovery tag ko14-pre-phase2 points to 8107446 and includes the existing frontend sources. Additional repository commits arrived during this task and were retained.

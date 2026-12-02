@@ -1,6 +1,5 @@
-# Backend entry points
+# Backend
 
-Run the installation and server commands in the [repository README](../README.md) from this directory. `uv.lock` pins transitive dependencies and their hashes. `app.main:app` is the ASGI entry point. `python -m scripts.cli` runs the console and `python -m scripts.export` rebuilds the reference documents. The migration can be applied explicitly with `alembic upgrade head`. Startup also migrates and seeds the database. The local administrator key enables review, rejection and rollback.
+See the repository README for installation, data migration, authorization and verification commands. The executable path is FastAPI → Workflows → ClipsEngine → expert_system/rules. `python -m scripts.cli consult` uses the same service as HTTP; choose one of the seven tasks listed by the console. `python -m scripts.cli demo` exercises synthetic acquisition/activation/rollback in its own temporary database. `python -m scripts.cli rule RULE-ID` prints the actual file and production. `python -m scripts.export` regenerates OpenAPI, source/catalog documents and the viva map without starting the application or modifying user data.
 
-The project uses single-process local development defaults. Both approval and rollback serialize SQLite writers before reading the current version. Start one worker for the demonstration.
-
+The API has one /api/v1/consultations contract with task, finite observations, optional historical term/crop/size and optional measurement/requirement. /tasks supplies the vocabulary; /examples supplies labelled synthetic cases. /knowledge contains contextual facts; /rules contains actual productions with computed locations. Rule detail accepts consultation_id and fact_id to expose native firing context. See /docs or docs/openapi.json for the complete current contract. Retired implement payloads and /technical or /classifications routes are intentionally unsupported.

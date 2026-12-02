@@ -1,0 +1,166 @@
+[
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_inert_text"
+  },
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_unsupported_input"
+  },
+  {
+    "file": "backend/tests/unit/test_validation.py",
+    "test": "test_knowledge_schema_and_unique_ids"
+  },
+  {
+    "file": "backend/tests/unit/test_service.py",
+    "test": "test_activation_regression_rejects_missing_projection"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_source_review_scope"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_classification_compiler_and_pin"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_defer_revise_and_explain"
+  },
+  {
+    "file": "backend/tests/integration/test_phase2.py",
+    "test": "test_reject_source"
+  },
+  {
+    "file": "backend/tests/integration/test_legacy.py",
+    "test": "test_old_database_replay"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_approval_cycle"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_reject"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_routes"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_review_exceptions_and_archived_code"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_stale_review_is_atomic"
+  },
+  {
+    "file": "backend/tests/integration/test_api.py",
+    "test": "test_offline_contract_and_assets"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_native_technical_coverage"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_synthetic_technical_scenarios"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_technical_scope_validation"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_interval_and_units"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_acquisition_modules"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_cast_iron_cover_and_differentiate"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_thermal_multistep"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_technical_session_scope_and_version"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_reviewed_technical_extension_is_pinned_and_rollbackable"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_adaptive_paths_revision_and_deferral"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_irrelevant_evidence_and_unverified_claim_cannot_publish"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_native_memory_corresponds_to_trace"
+  },
+  {
+    "file": "backend/tests/integration/test_technical.py",
+    "test": "test_archived_technical_http_replay"
+  },
+  {
+    "file": "backend/tests/scenarios/test_scenarios.py",
+    "test": "test_synthetic_case"
+  },
+  {
+    "file": "backend/tests/rules/test_coverage.py",
+    "test": "test_every_production_fires"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_documented_profiles"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_historical_differentiation"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_mammoty_prior_profile"
+  },
+  {
+    "file": "backend/tests/rules/test_phase2.py",
+    "test": "test_relationships"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_catalog_matches_shell"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_agenda_and_trace"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_limit"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_isolation"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_meta_rules"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_overlap"
+  },
+  {
+    "file": "backend/tests/rules/test_shell.py",
+    "test": "test_native_catalog_exports"
+  }
+]

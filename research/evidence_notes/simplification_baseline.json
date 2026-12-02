@@ -1,0 +1,9 @@
+{
+  "productions": 152,
+  "contextual_facts": 53,
+  "python_lines": 2577,
+  "javascript_lines": 7863,
+  "documentation_count": 43,
+  "api_endpoints": 38,
+  "knowledge_repository_entries": 205
+}

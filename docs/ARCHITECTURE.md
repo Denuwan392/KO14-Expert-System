@@ -1,29 +1,24 @@
 # Architecture
 
+KO14 is a modular monolith: structured frontend → FastAPI → Workflows → ClipsEngine → canonical knowledge → qualified explanation. One input contract serves six domains. There is no separate implement system or historical replay runtime.
+
 ```mermaid
 flowchart LR
-  Swagger --> API
-  API --> Services
-  CLI --> Services
-  Services --> Adapter --> CLIPS
-  Services --> Repository --> SQLite
-  Manifest --> CLIPS
-  ReviewedJSON --> Compiler --> CLIPS
-  CLIPS --> Results --> Services
+ Frontend[HTML / vanilla JavaScript / Vite] --> API[api/v1/routes.py]
+ API --> Service[services/workflows.py]
+ Service --> Engine[inference/engine.py]
+ KB[expert_system/rules/*.clp] --> Engine
+ Facts[knowledge_base/*/records.json] --> Engine
+ Engine --> Result[Findings + native agenda/facts/trace]
+ Result --> Frontend
+ Service --> Store[repositories/store.py]
+ Store --> DB[(SQLite / SQLAlchemy)]
 ```
 
-Requests enter `app/api/v1/routes.py` through Pydantic contracts. A request-scoped dependency injects a repository and inference adapter into `Workflows`. Services enforce workflow transitions. The `Inference` protocol accepts typed cases and candidates. The adapter owns the native environment for one evaluation only.
+The student-facing path is `ConsultationInput` in schemas/contracts.py, `Workflows.consult` or `answer`, then `ClipsEngine.consult` and `evaluate`. Python validates and persists. CLIPS matches and fires the productions. Domain rules generate interpretations; shared rules select evidence and validate candidate knowledge. The native trace and parsed CLP source feed Rule Explorer and the Inference Laboratory.
 
-SQLite uses a composite primary key (aggregate kind, identifier) and a JSON payload. The repository reconstructs a typed aggregate at the boundary. Source and knowledge aggregates index seed material. An acquisition aggregate keeps the current candidate, earlier interpretations and the final review decision. Consultation aggregates store the current answers, result, complete latest trace and pinned version. Additional answer aggregates record updates. Scenario aggregates store the synthetic assessment fixtures.
+The ten CLP module files have descriptive names: six domains, questioning, acquisition, validation and explanation. templates/domain.clp is the single template set; facts/domain.clp holds finite vocabulary, dependencies and required-field policy. The manifest defines loading order. One fresh environment is created per run. There are no archived rule-directory loaders or compatibility decoders.
 
-Versions form an append-only sequence of approved structured candidate snapshots. Rollback creates a new head containing the selected historical snapshot. A write begins with SQLite `BEGIN IMMEDIATE` before selecting a version or draft. State changes and approvals commit in one transaction. The CLI demo deliberately uses a temporary store. Recorded traces preserve the latest evaluation per consultation. For long-term reproduction across software releases, archive the application release as well as its SQLite database.
+SQLite stores typed current sessions, source records, candidate/review history and version snapshots. A version contains reviewed candidate JSON and approved source grants plus the base-knowledge digest. The digest prevents executing a saved session against changed canonical CLP. Git stores historical implementations. Generated approved CLP is rebuilt deterministically under expert_system/approved/vN and loaded as the same file shown by inspection.
 
-```mermaid
-flowchart TD
-  Literature --> Extraction --> StructuredRecords --> SQLite
-  StructuredRecords --> CuratedRules --> Manifest
-  Statement --> Candidate --> Review --> Version
-  Version --> RestrictedCompiler --> Environment
-  Manifest --> Environment --> Trace
-```
-
+The one-time Alembic 0002 migration creates a raw retired_documents table, preserving pre-refactor aggregates without execution adapters. Before migration, Alembic makes a consistent SQLite backup and JSON export beside an existing database. Current startup does not migrate the owner's data during tests. See README for export/recovery instructions.

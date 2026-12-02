@@ -1,24 +1,15 @@
-# Inference engine
+# Inference engine and methodological policy
 
-```mermaid
-flowchart TD
-  Answers --> Validate --> FreshEnvironment
-  FreshEnvironment --> LoadRules --> AssertFacts --> Agenda
-  Agenda -->|first activation| SingleFiring --> DerivedFacts --> Agenda
-  Agenda -->|empty| Result
-  Agenda -->|budget exhausted| Error
-```
+ClipsEngine.environment loads one manifest and a fresh native CLIPSPy environment. It sets BREADTH, loads the canonical productions and approved candidate files, resets deffacts, and asserts provenance, referenced contextual passages and reviewed source eligibility. Consultation inputs are marshalled as investigation, technical-input, profile-query or comparison facts. No Python decision tree substitutes for inference.
 
-CLIPS matches patterns against facts and forms activations consisting of a rule and its matching fact basis. Higher salience fires first. At equal salience the BREADTH strategy favours older activations. Manifest load order, observation order and sorted extension IDs stabilize runs for a fixed release. Each step captures the native agenda, its first activation and the count returned by `env.run(1)`. A step is appended only after one firing succeeds. The fact bases in `conflict_set` distinguish two activations of the same rule. Refraction prevents a production firing repeatedly on the same unchanged basis. The adapter stops on an empty agenda or raises an error if activations remain after 128 firings. A limit failure cannot commit a partial result.
+STR-GOAL-SEED and STR-EVIDENCE-DEPENDENCY derive relevance. QST-TASK-EVIDENCE asks only selected missing evidence. A published Indigenous term follows the vocabulary-classification goal directly; an unrecognized term yields an explicit knowledge limit. Dependency priority ranks presentation questions (60 initial, 75 dependency, 90 conflict); native salience ranks firing. Neither is a probability.
 
-For reported deformation, DIA-DEFORM-001 and DIA-RECOVERY-001 cover persistent and temporary changes. QST-PERSISTENT-001 asks whether the shape remained changed after unloading. Differentiation rules assert supporting or contradicting evidence. The adapter projects the resulting state into each hypothesis and retains its evidence and rule ID. A hypothesis explanation joins the originating rule and provenance in CLIPS. A high-salience question can fire before the hypothesis it helps distinguish. Question generation records a prompt; the next external answer begins a fresh evaluation.
+Surface cover rules retain alternatives. Explicit negative evidence can contradict one. Failure deformation produces permanent/elastic candidates; persistence supports one and contradicts the other, then activates plastic-behaviour interpretation. Historical sickle classification can activate crop/size questions and a qualified kurakkan-form interpretation. These are finite cover-and-differentiate chains inspired by MOLE, not a complete MOLE implementation or universal failure diagnosis.
 
-An absent observation and an explicit unknown both represent missing evidence in CLIPS. The persisted case preserves the original answer. A negative report is a separate observation. A conflicting report generates a clarification request. A reported crack has an inspection referral even when the cause is unknown. Repairability and fitness for use remain undetermined on self-report alone.
+ClipsEngine.evaluate records the actual native agenda and prefiring working memory, runs one activation, verifies one firing, and captures new native facts and their IDs. It repeats until no activations remain, with a 128-firing bound. The trace distinguishes hypotheses, applicable activations, the selected activation and fired productions. Explanation projection uses real supporting/contradicting evidence. It never invents a causal link.
 
+Unknown reports are deferred. Revising observations recalculates the result in a new environment, preventing stale dependent findings. An empty pending queue can coexist with unavailable evidence or possible causes. STR-INSUFFICIENT-OUTCOME prevents an empty report from implying a diagnosis. No grade, repairability or fitness certification is issued.
 
+Rule Explorer derives source spans using production_span, a balanced CLP scanner that respects strings and comments. Native test coverage checks every file slice. Every finding links to its actual rule with the session and produced fact ID. Approved rules are deterministic files compiled from typed candidate JSON, so their paths and VS Code commands also refer to the code actually loaded.
 
-## Phase 2 enhancement
-
-Every new result includes its version. Finding.layer describes the representation level. Finding.premises contains the native facts matched by the firing that produced that finding. Step.basis and Step.produced contain native fact IDs. Explanation entries include questions, recommendations, classifications and evidence updates. Their references come from actual native firings.
-
-Answers explicitly set to unknown are deferred for that session. Results expose deferred_questions and question_status. Any revised definite answer clears that key's deferral. A new evaluation recalculates conclusions from current observations. Existing sessions with old versions replay the archived phase1.clp. On first startup with an old database, a new Phase 2 version is appended; old version payloads and consultation results retain their original data. test_old_database_replay checks idempotent upgrade and replay.
+Source inspection also checks the base digest. If CLP has changed, stored results remain readable but rule inspection and re-evaluation require the matching Git revision. Use a separate reviewed database for a newly changed base; no replay implementation is kept in the runtime.

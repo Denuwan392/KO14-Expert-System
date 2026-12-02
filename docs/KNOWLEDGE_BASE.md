@@ -1,21 +1,18 @@
 # Knowledge base
 
-|Module|Contents and authority|
-|---|---|
-|KB1 domain|Typed tool and observation vocabulary in contracts.py, historical names in indigenous/records.json and physical concepts in scientific/records.json.|
-|KB2 experiential|Six documented terminology and implement records. Preserve the source's spelling and time period when presenting *achari*, *acari*, or *udalu*.|
-|KB3 scientific|Elastic versus persistent shape change and the environmental basis of rust on iron. General concepts constrain possible explanations.|
-|KB4 reasoning|Diagnosis, differentiation, referral and explanation productions in expert_system/rules. The diagnosis category includes tool context and conservative inspection policies.|
-|KB5 acquisition|Completeness productions, eligibility vocabulary, conflict checks, candidate schema and restricted compiler.|
+There are 31 contextual literature/science records and 87 executable productions. The source register has 28 entries. Contextual records are returned by /knowledge; productions are returned separately by /rules. A rule's metadata is not counted as an additional scientific fact. The combined inspection inventory contains 118 entries, while the knowledge repository contains 31 contextual records.
 
-Six historical records are held separately, including site identification, a mammoty find and metallurgical studies. Three scientific records include the terminology entry for alloy. The complete baseline has 15 contextual records plus 48 executable rule records. Rule provenance facts and control vocabulary in CLIPS are implementation metadata and are excluded from the domain-fact count.
+|Domain|Executable source|Actual capability|
+|---|---|---|
+|KB1 Materials|kb1_materials.clp|Documentation/composition linkage; cast-iron morphology alternatives; surface/core requirements.|
+|KB2 Indigenous|kb2_indigenous.clp|Published terminology, historical crop/size differentiation, contextual source requirements and unverified claims.|
+|KB3 Heat treatment|kb3_heat_treatment.clp|Reported history/metallography, hardness versus toughness, alloy-dependent interpretation.|
+|KB4 Testing|kb4_testing.clp|Test identity/provenance, scale limits and arithmetic interval comparison with supplied requirements.|
+|KB5 Surface|kb5_surface.clp|Corrosion/abrasion alternatives, negative evidence, documented ferrous/damp context and roughness limits.|
+|KB6 Failure|kb6_failure.clp|Reported defects, permanent/elastic response differentiation and missing causal evidence.|
 
-Each source extraction records its locator, conclusion, scope and epistemic status. Source-verified describes a claim checked in a publication. Inferred marks an application rule designed using that context. Pending review on extracted records leaves independent review open. Approved on the baseline strategies means included in the project release. Practitioner validation has not taken place. An acquired synthetic production carries synthetic-demo scope and can fire only in a synthetic consultation.
+Paths are under backend/expert_system/rules. Project strategy is in questioning.clp and facts/domain.clp, acquisition in acquisition.clp and validation in validation.clp. EXP-EVIDENCE-001 supplies explanation events. The actual catalog includes computed file/line ranges and source IDs.
 
-To extend the baseline, add an independently paraphrased extraction, register the citation, author a commented CLIPS production and provenance fact, and update reasoning/catalog.json and the manifest where needed. Add a targeted rule test and run the export and verification commands. For live acquisition use the review workflow. The release catalog covers the static baseline. The API also exposes active extensions and versioned generated source.
+Sources support finite concepts, not a complete contemporary workshop knowledge base. No practitioner interviews or domain validation have been invented. Historical artefacts are contextual records, not manufacturing guidance. Unknown is distinct from No. Possible, supported, contradicted and insufficient evidence are qualitative states. Numeric measurement bounds are supplied evidence, not diagnostic probabilities or KO14 acceptance standards.
 
-
-
-## Phase 2 enhancement
-
-The current release contains 26 contextual records (14 indigenous, eight historical and four scientific) and 82 productions. The assembled repository has 108 records. Category counts are {'diagnosis': 28, 'questioning': 16, 'acquisition': 13, 'validation': 12, 'explanation': 1, 'classification': 12}. Rule provenance counts are {'SCI-003': 7, 'SYS-001': 57, 'SCI-002': 1, 'SL-005': 5, 'SL-001': 3, 'SL-006': 1, 'SL-004': 1, 'SL-007': 4, 'SL-008': 1, 'SL-009': 2}. See SOURCE_RULE_MATRIX.md for source locators, conditions, limitations and executable tests. Classification rules load selected records as passage facts. The historical catalogue endpoint covers de-keti, udalu, gal-torapanaya, yamanno, lokuru, yapas and yabora. A collection query demonstrates the limits of assigning material identity from association.
+The audit of every original production is research/evidence_notes/production_retirement_audit.json. It records retained knowledge, repeated checks merged into required-field facts, duplicate yamanno terminology, obsolete tool policies and removed classifier-only validation. Original research extractions remain intact. Git tag ko14-pre-simplification recovers the earlier implementation.
