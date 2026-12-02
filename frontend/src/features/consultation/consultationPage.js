@@ -402,7 +402,7 @@ export async function renderConsultationPage(container) {
         }
       };
       const left = el("section", { class: "card p-4 space-y-3 order-2 xl:order-1" }, [
-        el("h3", {}, text("Current evidence", "පවතින සාක්ෂි")),
+        el("h3", { class: "font-display text-base font-medium" }, text("Current evidence", "පවතින සාක්ෂි")),
         ...(advanced ? item.fields : Object.keys(row.request.observations)).map((key) =>
           el("label", { class: "block text-sm space-y-1" }, [
             el("span", {}, catalog.fields[key]),
@@ -427,7 +427,7 @@ export async function renderConsultationPage(container) {
             ),
           ]),
         ),
-        el("p", {}, r.limitations),
+        el("p", { class: "text-xs text-[var(--text-3)] leading-relaxed" }, r.limitations),
       ]);
       if (row.request.task === "indigenous") {
         left.append(
@@ -584,7 +584,7 @@ export async function renderConsultationPage(container) {
         )
       ) {
         left.append(
-          el("details", { class: "space-y-3" }, [
+          el("details", { class: "technical-details space-y-3" }, [
             el("summary", {}, "Advanced: existing laboratory result and requirement"),
             measurementForm,
           ]),
@@ -607,14 +607,14 @@ export async function renderConsultationPage(container) {
       const center = el("section", { class: "card p-5 space-y-4 order-1 xl:order-2" }, [
         el(
           "h3",
-          {},
+          { class: "font-display text-base font-medium" },
           q
             ? text("Guided evidence question", "සාක්ෂි ප්‍රශ්නය")
             : text("Assessment status", "විමර්ශන තත්ත්වය"),
         ),
         el(
           "p",
-          { class: "text-lg", "aria-live": "polite" },
+          { class: "text-base font-medium leading-relaxed", "aria-live": "polite" },
           q?.text ||
             r.stopping_reason ||
             "The selected goal has reached its current evidence limit.",
@@ -726,22 +726,22 @@ export async function renderConsultationPage(container) {
           ...Object.entries(r.evidence_status || {}).map(([state, keys]) =>
             el(
               "p",
-              {},
+              { class: "text-sm text-[var(--text-2)]" },
               label(state) + ": " + (keys.map((k) => label(k)).join(", ") || "None"),
             ),
           ),
         );
       if (tab === "evidence")
         panel.append(
-          el("h4", {}, "Pending"),
-          ...r.questions.map((f) => el("p", {}, f.text)),
-          el("h4", {}, "Unavailable / deferred evidence"),
+          el("h4", { class: "font-display text-sm font-medium pt-1" }, "Pending"),
+          ...r.questions.map((f) => el("p", { class: "text-sm text-[var(--text-2)]" }, f.text)),
+          el("h4", { class: "font-display text-sm font-medium pt-1" }, "Unavailable / deferred evidence"),
           el(
             "p",
-            {},
+            { class: "text-xs text-[var(--text-3)]" },
             "Unknown reports remain unresolved. Unasked fields may depend on evidence not yet established.",
           ),
-          ...r.deferred_questions.map((f) => el("p", {}, f.text)),
+          ...r.deferred_questions.map((f) => el("p", { class: "text-sm text-[var(--text-2)]" }, f.text)),
         );
       if (tab === "findings" && q)
         panel.append(
@@ -764,7 +764,7 @@ export async function renderConsultationPage(container) {
           ].map((id) =>
             el(
               "a",
-              { class: "block assessment-source", href: "#/app/sources?id=" + id },
+              { class: "block text-sm assessment-source", href: "#/app/sources?id=" + id },
               sources[id]?.title || id,
             ),
           ),
@@ -773,14 +773,14 @@ export async function renderConsultationPage(container) {
         panel.append(
           el(
             "p",
-            {},
+            { class: "text-sm text-[var(--text-2)]" },
             "Current evidence is insufficient for a substantive interpretation. Review the outstanding evidence requirements.",
           ),
         );
       center.append(panel);
       const right = el("section", { class: "card p-4 space-y-3 order-3" }, [
-        el("h3", {}, text("Investigation context", "විමර්ශන පසුබිම")),
-        el("p", {}, "Knowledge v" + row.version),
+        el("h3", { class: "font-display text-base font-medium" }, text("Investigation context", "විමර්ශන පසුබිම")),
+        el("p", { class: "meta-text" }, "Knowledge v" + row.version),
         el(
           "a",
           { class: "btn", href: "#/app/inference?consultationId=" + row.id },
@@ -790,7 +790,7 @@ export async function renderConsultationPage(container) {
         ...r.recommendations.slice(0, 2).map((f) => card(f)),
         el(
           "p",
-          {},
+          { class: "text-xs text-[var(--text-3)] leading-relaxed" },
           "A possible mechanism remains a hypothesis until differentiating evidence is available.",
         ),
         el(
