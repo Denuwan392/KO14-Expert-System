@@ -15,9 +15,12 @@ def sources() -> dict[str, Source]:
 
 
 @lru_cache
-def rules() -> dict[str, Rule]:
+def rules(release:int=2) -> dict[str, Rule]:
     catalog = {}
-    for row in json.loads((KB / "reasoning/catalog.json").read_text(encoding="utf-8")):
+    metadata=KB/"reasoning/catalog.json" if release==2 else SHELL/"releases/phase1-catalog.json"
+    for row in json.loads(metadata.read_text(encoding="utf-8")):
+        if release==1:
+            row["path"]="expert_system/releases/phase1.clp"
         content = (SHELL.parent / row["path"]).read_text(encoding="utf-8")
         match = re.search(
             r"^\(defrule " + re.escape(row["id"]) + r"\n.*?(?=^;|\Z)",
@@ -55,7 +58,7 @@ def records() -> dict[str, Record]:
                 constraints=["Bounded KO14 workflow"],
                 exceptions=[],
                 source_id=rule.source_id,
-                section=sources()[rule.source_id].section,
+                section=rule.locator or sources()[rule.source_id].section,
                 evidence=rule.explanation,
                 knowledge_type="project inference strategy",
                 evidence_status="inferred",

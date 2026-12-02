@@ -5,6 +5,8 @@ import re
 from app.schemas.contracts import Candidate
 
 ACTIONS = {
+    "identity_documented":"A material identity record is reported as available.",
+    "identity_unresolved":"The reported material identity lacks documentation.",
     "request_history": "Request a dated account of previous use and repairs.",
     "request_inspection": "Request an independent inspection of the reported condition.",
     "request_material_record": "Request documentation identifying the implement material.",
@@ -20,6 +22,11 @@ def compile_rule(identifier: str, candidate: Candidate) -> str:
         or not c.conclusion
     ):
         raise ValueError("Incomplete production")
+    if c.category=="classification":
+        expected="yes" if c.conclusion=="identity_documented" else "no"
+        if c.conditions.get("material_known")!=expected:
+            raise ValueError("Identity classification requires the matching material-record observation")
+    target="classification-result" if c.category=="classification" else "recommendation"
     rule = f"EXT-{identifier}"
     lhs = [f'(consultation (tool "{c.tool}") (scope "{c.scope}"))']
     evidence = []
@@ -32,13 +39,13 @@ def compile_rule(identifier: str, candidate: Candidate) -> str:
         lhs.append(f'(observation (key "{key}") (value "{opposite}"))')
         evidence.append(f'"{key}={opposite}"')
     return (
-        "; Purpose: request further evidence.\n"
+        f"; Purpose: reviewed {c.category}.\n"
         "; Conditions: named tool, scope and explicit predicates below.\n"
-        "; Consequence: append a recommendation.\n"
+        f"; Consequence: emit {target}.\n"
         f"; Source: canonical approved candidate {identifier}.\n"
         "; Scope: preliminary assessment only.\n"
         f"(defrule {rule}\n  (declare (salience 15))\n  "
         + "\n  ".join(lhs)
-        + f'\n  =>\n  (assert (recommendation (code "{c.conclusion}") (text "{ACTIONS[c.conclusion]}") '
+        + f'\n  =>\n  (assert ({target} (code "{c.conclusion}") (text "{ACTIONS[c.conclusion]}") '
         + f'(rule "{rule}") (evidence {" ".join(evidence)}))))'
     )
