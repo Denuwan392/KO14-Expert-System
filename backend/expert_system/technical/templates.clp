@@ -8,3 +8,7 @@
 (deftemplate test-report (slot parameter (type STRING)))
 
 (deftemplate technical-question (slot task (type STRING)) (slot key (type STRING)) (slot text (type STRING)))
+
+(deftemplate relevant (slot key (type STRING)) (slot reason (type STRING)) (slot priority (type INTEGER)))
+(deftemplate seed (slot task (type STRING)) (slot key (type STRING)))
+(deftemplate dependency (slot task (type STRING)) (slot observed (type STRING)) (slot value (type STRING)) (slot needed (type STRING)) (slot reason (type STRING)))

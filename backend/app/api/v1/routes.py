@@ -1,7 +1,7 @@
 import os
 import secrets
 from collections.abc import Iterator
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Security
 from fastapi.responses import PlainTextResponse
@@ -356,17 +356,52 @@ def technical_answer(id: str, payload: InvestigationInput, s: Svc) -> Investigat
 
         raise Conflict("Task and component scope are fixed for an investigation")
     row.request = payload
-    row.result = TechnicalEngine().consult(payload, s.version(row.version))
+    row.result = TechnicalEngine().consult(payload, s.version(row.version), row.release)
     s.store.put("investigation", id, row)
     return row
 
 
 @router.get("/technical/rules")
-def technical_rule_list() -> list[dict]:
+def technical_rule_list(
+    release: Literal["technical-1", "technical-2"] = "technical-2",
+) -> list[dict]:
     import json
 
-    from app.services.technical import ROOT
+    from app.core.config import SHELL
 
-    return json.loads((ROOT / "catalog.json").read_text()) + json.loads(
-        (ROOT / "acquisition.json").read_text()
+    root = SHELL / "releases" / release
+    rows = json.loads((root / "catalog.json").read_text()) + json.loads(
+        (root / "acquisition.json").read_text()
     )
+    return [
+        {
+            **row,
+            "path": f"expert_system/releases/{release}/"
+            + row["path"].rsplit("/", 1)[-1],
+        }
+        for row in rows
+    ]
+
+
+@router.get("/technical/examples")
+def technical_examples(s: Svc) -> list[dict]:
+    """Synthetic inputs and expectations evaluated by the released native rules."""
+    examples = []
+    for item in task_catalog()["tasks"].values():
+        payload = InvestigationInput.model_validate(
+            {**item["example"], "scope": "synthetic-demo"}
+        )
+        result = TechnicalEngine().consult(payload, s.current())
+        findings = result.hypotheses + result.classifications + result.recommendations
+        examples.append(
+            {
+                "title": item["title"],
+                "input": payload.model_dump(),
+                "findings": [f.text for f in findings],
+                "rules": [t.fired for t in result.trace],
+                "sources": sorted({f.source for f in findings}),
+                "alternatives": [f.code for f in result.hypotheses],
+                "criteria": "Match these qualitative findings and native firings. No fitness certification.",
+            }
+        )
+    return examples

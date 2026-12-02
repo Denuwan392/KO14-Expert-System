@@ -114,14 +114,21 @@ class InvestigationInput(Contract):
 class Investigation(Contract):
     id: str
     version: int
-    release: Literal["technical-1"] = "technical-1"
+    release: Literal["technical-1", "technical-2"] = "technical-2"
     request: InvestigationInput
     result: Result
 
 
 class TechnicalEngine:
-    def consult(self, payload: InvestigationInput, version: Version) -> Result:
-        release_root = SHELL / "releases/technical-1"
+    def consult(
+        self,
+        payload: InvestigationInput,
+        version: Version,
+        release: str = "technical-2",
+    ) -> Result:
+        if release not in {"technical-1", "technical-2"}:
+            raise ValueError("Unknown technical release")
+        release_root = SHELL / "releases" / release
         env = clips.Environment()
         env.strategy = clips.Strategy.BREADTH
         env.load(str(release_root / "domain.clp"))
@@ -177,6 +184,44 @@ class TechnicalEngine:
             else "deferred"
             if result.deferred_questions
             else "complete"
+        )
+        selected = {q.code for q in result.questions + result.deferred_questions}
+        fields = set(
+            json.loads((release_root / "tasks.json").read_text())["tasks"][
+                payload.task
+            ]["fields"]
+        )
+        result.evidence_status = {
+            "pending": [q.code for q in result.questions],
+            "deferred": [q.code for q in result.deferred_questions],
+            "unavailable": [
+                k for k, v in payload.observations.items() if v == "unknown"
+            ],
+            "conflicting": [
+                k for k, v in payload.observations.items() if v == "conflicting"
+            ],
+            "resolved_reports": [
+                k for k, v in payload.observations.items() if v in {"yes", "no"}
+            ],
+            "not_currently_selected": sorted(
+                fields - set(payload.observations) - selected
+            ),
+            "unresolved_interpretations": [
+                h.code for h in result.hypotheses if h.state == "possible"
+            ],
+        }
+        result.stopping_reason = (
+            "Selected evidence is still available to ask."
+            if result.questions
+            else "Further independent evidence is needed; deferred reports remain unresolved."
+            if result.deferred_questions
+            else "The available evidence is insufficient for a substantive interpretation; the technical question remains unresolved."
+            if any(f.rule == "STR-INSUFFICIENT-OUTCOME" for f in result.recommendations)
+            else (
+                "No further differentiating question is supported for this goal. Remaining interpretations require independent evidence."
+                if any(h.state == "possible" for h in result.hypotheses)
+                else "The current goal is addressed within the supplied evidence and knowledge limits."
+            )
         )
         return result
 

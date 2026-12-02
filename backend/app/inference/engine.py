@@ -265,6 +265,7 @@ class ClipsEngine:
             if len(trace) >= self.limit:
                 raise InferenceFailure("CLIPS firing limit reached")
             step = Step(
+                working_memory=[f"f-{f.index} {f}" for f in env.facts()],
                 agenda=[a.name for a in agenda],
                 fired=agenda[0].name,
                 activation=str(agenda[0]),
@@ -346,6 +347,7 @@ class ClipsEngine:
             for f in output.get(kind, [])
         )
         return Result(
+            working_memory=[f"f-{f.index} {f}" for f in env.facts()],
             version=version.id,
             classifications=output.get("classification-result", []),
             question_status="open" if output.get("question") else "complete",

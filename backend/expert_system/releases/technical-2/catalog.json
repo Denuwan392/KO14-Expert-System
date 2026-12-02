@@ -1,0 +1,664 @@
+[
+  {
+    "id": "MAT-IDENTITY-GAP",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"documentation\") (value \"no\"))"
+    ],
+    "conclusion": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "source_id": "SL-004",
+    "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "code": "(defrule MAT-IDENTITY-GAP\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (technical-input (key \"documentation\") (value \"no\"))\n  =>\n  (assert (hypothesis (code \"identity_unresolved\") (text \"Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.\") (rule \"MAT-IDENTITY-GAP\") (evidence \"(technical-input (key \\\"documentation\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-COMPOSITION-LINK",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"composition\") (value \"yes\"))",
+      "(technical-input (key \"provenance\") (value \"yes\"))"
+    ],
+    "conclusion": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.",
+    "source_id": "SL-004",
+    "explanation": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.",
+    "code": "(defrule MAT-COMPOSITION-LINK\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (technical-input (key \"composition\") (value \"yes\"))\n  (technical-input (key \"provenance\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"composition_evidence\") (text \"A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.\") (rule \"MAT-COMPOSITION-LINK\") (evidence \"(technical-input (key \\\"composition\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"provenance\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-CONFLICT",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"conflicting_records\") (value \"yes\"))"
+    ],
+    "conclusion": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.",
+    "source_id": "SYS-001",
+    "explanation": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.",
+    "code": "(defrule MAT-CONFLICT\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (technical-input (key \"conflicting_records\") (value \"yes\"))\n  =>\n  (assert (recommendation (code \"reconcile_records\") (text \"Reconcile specimen identifiers, sampling location and report dates before using conflicting records.\") (rule \"MAT-CONFLICT\") (evidence \"(technical-input (key \\\"conflicting_records\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "IND-SOURCE-GAP",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-input (key \"published_source\") (value \"no\"))"
+    ],
+    "conclusion": "The claim remains unverified. Record the statement without promoting it to executable engineering guidance.",
+    "source_id": "SYS-001",
+    "explanation": "The claim remains unverified. Record the statement without promoting it to executable engineering guidance.",
+    "code": "(defrule IND-SOURCE-GAP\n  (declare (salience 20))\n  (investigation (task \"indigenous\"))\n  (technical-input (key \"published_source\") (value \"no\"))\n  =>\n  (assert (hypothesis (code \"unverified_claim\") (text \"The claim remains unverified. Record the statement without promoting it to executable engineering guidance.\") (rule \"IND-SOURCE-GAP\") (evidence \"(technical-input (key \\\"published_source\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "IND-HISTORICAL-SCOPE",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-input (key \"published_source\") (value \"yes\"))",
+      "(technical-input (key \"historical_context\") (value \"yes\"))",
+      "(technical-input (key \"locality\") (value \"yes\"))"
+    ],
+    "conclusion": "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.",
+    "source_id": "SL-002",
+    "explanation": "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.",
+    "code": "(defrule IND-HISTORICAL-SCOPE\n  (declare (salience 20))\n  (investigation (task \"indigenous\"))\n  (technical-input (key \"published_source\") (value \"yes\"))\n  (technical-input (key \"historical_context\") (value \"yes\"))\n  (technical-input (key \"locality\") (value \"yes\"))\n  =>\n  (assert (classification-result (code \"documented_context\") (text \"The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.\") (rule \"IND-HISTORICAL-SCOPE\") (evidence \"(technical-input (key \\\"published_source\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"historical_context\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"locality\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "IND-OIL-CLAIM",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-input (key \"oil_claim\") (value \"yes\"))"
+    ],
+    "conclusion": "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.",
+    "source_id": "SYS-001",
+    "explanation": "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.",
+    "code": "(defrule IND-OIL-CLAIM\n  (declare (salience 20))\n  (investigation (task \"indigenous\"))\n  (technical-input (key \"oil_claim\") (value \"yes\"))\n  =>\n  (assert (recommendation (code \"oil_research_question\") (text \"Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.\") (rule \"IND-OIL-CLAIM\") (evidence \"(technical-input (key \\\"oil_claim\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "HT-CONTEXT",
+    "category": "thermal",
+    "path": "expert_system/technical/thermal.clp",
+    "conditions": [
+      "(investigation (task \"thermal\"))",
+      "(technical-input (key \"thermal_history\") (value \"yes\"))",
+      "(technical-input (key \"microstructure\") (value \"yes\"))"
+    ],
+    "conclusion": "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.",
+    "source_id": "SL-004",
+    "explanation": "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.",
+    "code": "(defrule HT-CONTEXT\n  (declare (salience 20))\n  (investigation (task \"thermal\"))\n  (technical-input (key \"thermal_history\") (value \"yes\"))\n  (technical-input (key \"microstructure\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"thermal_interpretation\") (text \"Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.\") (rule \"HT-CONTEXT\") (evidence \"(technical-input (key \\\"thermal_history\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"microstructure\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "HT-HARDNESS-LIMIT",
+    "category": "thermal",
+    "path": "expert_system/technical/thermal.clp",
+    "conditions": [
+      "(investigation (task \"thermal\"))",
+      "(technical-input (key \"hardness\") (value \"yes\"))",
+      "(technical-input (key \"toughness\") (value \"no\"))"
+    ],
+    "conclusion": "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.",
+    "source_id": "SL-004",
+    "explanation": "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.",
+    "code": "(defrule HT-HARDNESS-LIMIT\n  (declare (salience 20))\n  (investigation (task \"thermal\"))\n  (technical-input (key \"hardness\") (value \"yes\"))\n  (technical-input (key \"toughness\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"toughness_unmeasured\") (text \"Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.\") (rule \"HT-HARDNESS-LIMIT\") (evidence \"(technical-input (key \\\"hardness\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"toughness\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "TST-SCALE-LIMIT",
+    "category": "testing",
+    "path": "expert_system/technical/testing.clp",
+    "conditions": [
+      "(investigation (task \"testing\"))",
+      "(technical-input (key \"same_scale\") (value \"no\"))"
+    ],
+    "conclusion": "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.",
+    "source_id": "SCI-004",
+    "explanation": "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.",
+    "code": "(defrule TST-SCALE-LIMIT\n  (declare (salience 20))\n  (investigation (task \"testing\"))\n  (technical-input (key \"same_scale\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"incompatible_comparison\") (text \"Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.\") (rule \"TST-SCALE-LIMIT\") (evidence \"(technical-input (key \\\"same_scale\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "TST-HARDNESS-SCOPE",
+    "category": "testing",
+    "path": "expert_system/technical/testing.clp",
+    "conditions": [
+      "(investigation (task \"testing\"))",
+      "(technical-input (key \"hardness\") (value \"yes\"))",
+      "(technical-input (key \"method\") (value \"yes\"))",
+      "(technical-input (key \"scale\") (value \"yes\"))"
+    ],
+    "conclusion": "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.",
+    "source_id": "SCI-004",
+    "explanation": "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.",
+    "code": "(defrule TST-HARDNESS-SCOPE\n  (declare (salience 20))\n  (investigation (task \"testing\"))\n  (technical-input (key \"hardness\") (value \"yes\"))\n  (technical-input (key \"method\") (value \"yes\"))\n  (technical-input (key \"scale\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"identified_measurement\") (text \"The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.\") (rule \"TST-HARDNESS-SCOPE\") (evidence \"(technical-input (key \\\"hardness\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"method\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"scale\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "TST-PROVENANCE",
+    "category": "testing",
+    "path": "expert_system/technical/testing.clp",
+    "conditions": [
+      "(investigation (task \"testing\"))",
+      "(hypothesis (code \"identified_measurement\"))",
+      "(technical-input (key \"provenance\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.",
+    "source_id": "SCI-004",
+    "explanation": "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.",
+    "code": "(defrule TST-PROVENANCE\n  (declare (salience 20))\n  (investigation (task \"testing\"))\n  (hypothesis (code \"identified_measurement\"))\n  (technical-input (key \"provenance\") (value \"yes\"))\n  =>\n  (assert (classification-result (code \"traceable_measurement\") (text \"The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.\") (rule \"TST-PROVENANCE\") (evidence \"(hypothesis (code \\\"identified_measurement\\\"))\" \"(technical-input (key \\\"provenance\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QLT-SPEC-GAP",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(investigation (task \"quality\"))",
+      "(technical-input (key \"specification\") (value \"no\"))"
+    ],
+    "conclusion": "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.",
+    "source_id": "SYS-001",
+    "explanation": "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.",
+    "code": "(defrule QLT-SPEC-GAP\n  (declare (salience 20))\n  (investigation (task \"quality\"))\n  (technical-input (key \"specification\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"acceptance_unresolved\") (text \"No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.\") (rule \"QLT-SPEC-GAP\") (evidence \"(technical-input (key \\\"specification\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QLT-COMPARISON-READY",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(investigation (task \"quality\"))",
+      "(technical-input (key \"method\") (value \"yes\"))",
+      "(technical-input (key \"specification\") (value \"yes\"))",
+      "(technical-input (key \"same_scale\") (value \"yes\"))",
+      "(technical-input (key \"provenance\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.",
+    "source_id": "SYS-001",
+    "explanation": "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.",
+    "code": "(defrule QLT-COMPARISON-READY\n  (declare (salience 20))\n  (investigation (task \"quality\"))\n  (technical-input (key \"method\") (value \"yes\"))\n  (technical-input (key \"specification\") (value \"yes\"))\n  (technical-input (key \"same_scale\") (value \"yes\"))\n  (technical-input (key \"provenance\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"comparison_documented\") (text \"The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.\") (rule \"QLT-COMPARISON-READY\") (evidence \"(technical-input (key \\\"method\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"specification\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"same_scale\\\") (value \\\"yes\\\"))\" \"(technical-input (key \\\"provenance\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "SUR-ROUGHNESS",
+    "category": "surface",
+    "path": "expert_system/technical/surface.clp",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"roughness_parameter\") (value \"yes\"))"
+    ],
+    "conclusion": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "source_id": "SCI-005",
+    "explanation": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "code": "(defrule SUR-ROUGHNESS\n  (declare (salience 20))\n  (investigation (task \"surface\"))\n  (technical-input (key \"roughness_parameter\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"roughness_defined\") (text \"A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.\") (rule \"SUR-ROUGHNESS\") (evidence \"(technical-input (key \\\"roughness_parameter\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "SUR-CORROSION",
+    "category": "surface",
+    "path": "expert_system/technical/surface.clp",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"corrosion\") (value \"yes\"))"
+    ],
+    "conclusion": "Electrochemical surface deterioration remains possible; examine exposure and material evidence.",
+    "source_id": "SCI-002",
+    "explanation": "Electrochemical surface deterioration remains possible; examine exposure and material evidence.",
+    "code": "(defrule SUR-CORROSION\n  (declare (salience 20))\n  (investigation (task \"surface\"))\n  (technical-input (key \"corrosion\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"corrosion_possible\") (text \"Electrochemical surface deterioration remains possible; examine exposure and material evidence.\") (rule \"SUR-CORROSION\") (evidence \"(technical-input (key \\\"corrosion\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "SUR-ABRASION",
+    "category": "surface",
+    "path": "expert_system/technical/surface.clp",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"abrasion\") (value \"yes\"))"
+    ],
+    "conclusion": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.",
+    "source_id": "SYS-001",
+    "explanation": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.",
+    "code": "(defrule SUR-ABRASION\n  (declare (salience 20))\n  (investigation (task \"surface\"))\n  (technical-input (key \"abrasion\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"abrasion_possible\") (text \"Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.\") (rule \"SUR-ABRASION\") (evidence \"(technical-input (key \\\"abrasion\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "SUR-DIFFERENTIATE",
+    "category": "surface",
+    "path": "expert_system/technical/surface.clp",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(hypothesis (code \"corrosion_possible\"))",
+      "(hypothesis (code \"abrasion_possible\"))",
+      "(technical-input (key \"corrosion\") (value \"yes\"))",
+      "(technical-input (key \"abrasion\") (value \"yes\"))"
+    ],
+    "conclusion": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.",
+    "source_id": "SYS-001",
+    "explanation": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.",
+    "code": "(defrule SUR-DIFFERENTIATE\n  (declare (salience 20))\n  (investigation (task \"surface\"))\n  (hypothesis (code \"corrosion_possible\"))\n  (hypothesis (code \"abrasion_possible\"))\n  (technical-input (key \"corrosion\") (value \"yes\"))\n  (technical-input (key \"abrasion\") (value \"yes\"))\n  =>\n  (assert (recommendation (code \"surface_differentiation\") (text \"Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.\") (rule \"SUR-DIFFERENTIATE\") (evidence \"(hypothesis (code \\\"corrosion_possible\\\"))\" \"(hypothesis (code \\\"abrasion_possible\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "FAIL-CRACK",
+    "category": "failure",
+    "path": "expert_system/technical/failure.clp",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(technical-input (key \"crack\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "source_id": "SYS-001",
+    "explanation": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "code": "(defrule FAIL-CRACK\n  (declare (salience 20))\n  (investigation (task \"failure\"))\n  (technical-input (key \"crack\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"crack_symptom\") (text \"The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.\") (rule \"FAIL-CRACK\") (evidence \"(technical-input (key \\\"crack\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "FAIL-DEFORMATION",
+    "category": "failure",
+    "path": "expert_system/technical/failure.clp",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(technical-input (key \"deformation\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "source_id": "SYS-001",
+    "explanation": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "code": "(defrule FAIL-DEFORMATION\n  (declare (salience 20))\n  (investigation (task \"failure\"))\n  (technical-input (key \"deformation\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"deformation_symptom\") (text \"The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.\") (rule \"FAIL-DEFORMATION\") (evidence \"(technical-input (key \\\"deformation\\\") (value \\\"yes\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "FAIL-CAUSE-GAP",
+    "category": "failure",
+    "path": "expert_system/technical/failure.clp",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(hypothesis)",
+      "(technical-input (key \"process_records\") (value \"no\"))"
+    ],
+    "conclusion": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.",
+    "source_id": "SL-004",
+    "explanation": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.",
+    "code": "(defrule FAIL-CAUSE-GAP\n  (declare (salience 20))\n  (investigation (task \"failure\"))\n  (hypothesis)\n  (technical-input (key \"process_records\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"cause_unresolved\") (text \"A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.\") (rule \"FAIL-CAUSE-GAP\") (evidence \"(hypothesis)\" \"(technical-input (key \\\"process_records\\\") (value \\\"no\\\"))\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QLT-INTERVAL-INCOMPATIBLE",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(comparison (comparable \"no\"))"
+    ],
+    "conclusion": "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.",
+    "source_id": "SYS-001",
+    "explanation": "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.",
+    "code": "(defrule QLT-INTERVAL-INCOMPATIBLE\n  (declare (salience 10))\n  (comparison (comparable \"no\"))\n  =>\n  (assert (classification-result (code \"incompatible\") (rule \"QLT-INTERVAL-INCOMPATIBLE\") (text \"The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.\") (state \"insufficient evidence\") (priority 10))))"
+  },
+  {
+    "id": "QLT-INTERVAL-WITHIN",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (and (>= ?lo ?a) (<= ?hi ?b)))"
+    ],
+    "conclusion": "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.",
+    "source_id": "SYS-001",
+    "explanation": "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.",
+    "code": "(defrule QLT-INTERVAL-WITHIN\n  (declare (salience 10))\n  (comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (and (>= ?lo ?a) (<= ?hi ?b)))\n  =>\n  (assert (classification-result (code \"within\") (rule \"QLT-INTERVAL-WITHIN\") (text \"The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.\") (state \"supported\") (priority 10))))"
+  },
+  {
+    "id": "QLT-INTERVAL-OUTSIDE",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (or (< ?hi ?a) (> ?lo ?b)))"
+    ],
+    "conclusion": "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.",
+    "source_id": "SYS-001",
+    "explanation": "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.",
+    "code": "(defrule QLT-INTERVAL-OUTSIDE\n  (declare (salience 10))\n  (comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (or (< ?hi ?a) (> ?lo ?b)))\n  =>\n  (assert (classification-result (code \"outside\") (rule \"QLT-INTERVAL-OUTSIDE\") (text \"The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.\") (state \"supported\") (priority 10))))"
+  },
+  {
+    "id": "QLT-INTERVAL-OVERLAP",
+    "category": "quality",
+    "path": "expert_system/technical/quality.clp",
+    "conditions": [
+      "(comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (and (>= ?hi ?a) (<= ?lo ?b) (or (< ?lo ?a) (> ?hi ?b))))"
+    ],
+    "conclusion": "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.",
+    "source_id": "SYS-001",
+    "explanation": "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.",
+    "code": "(defrule QLT-INTERVAL-OVERLAP\n  (declare (salience 10))\n  (comparison (comparable \"yes\") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))\n  (test (and (>= ?hi ?a) (<= ?lo ?b) (or (< ?lo ?a) (> ?hi ?b))))\n  =>\n  (assert (classification-result (code \"overlap\") (rule \"QLT-INTERVAL-OVERLAP\") (text \"The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.\") (state \"insufficient evidence\") (priority 10))))"
+  },
+  {
+    "id": "IND-TERM-YAKEDE",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-term (value \"yakede\"))"
+    ],
+    "source_id": "SL-001",
+    "explanation": "The recorded glossary uses yakede for iron.",
+    "conclusion": "The recorded glossary uses yakede for iron.",
+    "code": "(defrule IND-TERM-YAKEDE\n  (declare (salience 25))\n  (investigation (task \"indigenous\"))\n  (technical-term (value \"yakede\"))\n  =>\n  (assert (classification-result (code \"documented_term\") (text \"The recorded glossary uses yakede for iron.\") (rule \"IND-TERM-YAKEDE\") (state \"supported\") (evidence \"SL-001 Appendix A, pp.337-338\") (priority 25))))"
+  },
+  {
+    "id": "IND-TERM-YAMANNO",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-term (value \"yamanno\"))"
+    ],
+    "source_id": "SL-001",
+    "explanation": "The recorded glossary uses yamanno for iron smelters.",
+    "conclusion": "The recorded glossary uses yamanno for iron smelters.",
+    "code": "(defrule IND-TERM-YAMANNO\n  (declare (salience 25))\n  (investigation (task \"indigenous\"))\n  (technical-term (value \"yamanno\"))\n  =>\n  (assert (classification-result (code \"documented_term\") (text \"The recorded glossary uses yamanno for iron smelters.\") (rule \"IND-TERM-YAMANNO\") (state \"supported\") (evidence \"SL-001 Appendix A, pp.337-338\") (priority 25))))"
+  },
+  {
+    "id": "IND-TERM-PANA-POVANAWA",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-term (value \"pana povanawa\"))"
+    ],
+    "source_id": "SL-001",
+    "explanation": "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.",
+    "conclusion": "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.",
+    "code": "(defrule IND-TERM-PANA-POVANAWA\n  (declare (salience 25))\n  (investigation (task \"indigenous\"))\n  (technical-term (value \"pana povanawa\"))\n  =>\n  (assert (classification-result (code \"documented_term\") (text \"The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.\") (rule \"IND-TERM-PANA-POVANAWA\") (state \"supported\") (evidence \"SL-001 Appendix A, pp.337-338\") (priority 25))))"
+  },
+  {
+    "id": "IND-TERM-THALIMANA",
+    "category": "indigenous",
+    "path": "expert_system/technical/indigenous.clp",
+    "conditions": [
+      "(investigation (task \"indigenous\"))",
+      "(technical-term (value \"thalimana\"))"
+    ],
+    "source_id": "SL-001",
+    "explanation": "The recorded glossary identifies thalimana as foot bellows used in iron production.",
+    "conclusion": "The recorded glossary identifies thalimana as foot bellows used in iron production.",
+    "code": "(defrule IND-TERM-THALIMANA\n  (declare (salience 25))\n  (investigation (task \"indigenous\"))\n  (technical-term (value \"thalimana\"))\n  =>\n  (assert (classification-result (code \"documented_term\") (text \"The recorded glossary identifies thalimana as foot bellows used in iron production.\") (rule \"IND-TERM-THALIMANA\") (state \"supported\") (evidence \"SL-001 Appendix A, pp.337-338\") (priority 25))))"
+  },
+  {
+    "id": "VAL-TECHNICAL-CONFLICT",
+    "category": "validation",
+    "path": "expert_system/technical/testing.clp",
+    "conditions": [
+      "(technical-input (key ?key) (value \"conflicting\"))"
+    ],
+    "conclusion": "Reconcile conflicting evidence.",
+    "explanation": "Inconsistent reports need clarification.",
+    "source_id": "SYS-001",
+    "code": "(defrule VAL-TECHNICAL-CONFLICT\n  (declare (salience 90))\n  (investigation)\n  (technical-input (key ?key) (value \"conflicting\"))\n  =>\n  (assert (question (code ?key) (rule \"VAL-TECHNICAL-CONFLICT\")\n    (text \"Reconcile the conflicting reports for this evidence field before interpreting it.\")\n    (evidence ?key) (priority 90))))\n"
+  },
+  {
+    "id": "MAT-PROPERTY-REQUIREMENTS",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(technical-input (key \"surface_hardness_required\") (value \"yes\"))",
+      "(technical-input (key \"core_toughness_required\") (value \"yes\"))"
+    ],
+    "source_id": "SCI-008",
+    "explanation": "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.",
+    "conclusion": "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.",
+    "code": "(defrule MAT-PROPERTY-REQUIREMENTS\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (technical-input (key \"surface_hardness_required\") (value \"yes\"))\n  (technical-input (key \"core_toughness_required\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"separate_property_requirements\") (text \"The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.\") (rule \"MAT-PROPERTY-REQUIREMENTS\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-SELECTION-EVIDENCE",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"separate_property_requirements\"))",
+      "(technical-input (key \"composition\") (value \"no\"))"
+    ],
+    "source_id": "SYS-001",
+    "explanation": "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.",
+    "conclusion": "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.",
+    "code": "(defrule MAT-SELECTION-EVIDENCE\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"separate_property_requirements\"))\n  (technical-input (key \"composition\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"mat_selection_evidence\") (text \"Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.\") (rule \"MAT-SELECTION-EVIDENCE\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "HT-MARTENSITIC-CONTEXT",
+    "category": "thermal",
+    "path": "expert_system/technical/thermal.clp",
+    "conditions": [
+      "(technical-input (key \"martensite_reported\") (value \"yes\"))"
+    ],
+    "source_id": "SCI-006",
+    "explanation": "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.",
+    "conclusion": "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.",
+    "code": "(defrule HT-MARTENSITIC-CONTEXT\n  (declare (salience 20))\n  (investigation (task \"thermal\"))\n  (technical-input (key \"martensite_reported\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"martensitic_context\") (text \"A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.\") (rule \"HT-MARTENSITIC-CONTEXT\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "HT-TEMPERING-EFFECTS",
+    "category": "thermal",
+    "path": "expert_system/technical/thermal.clp",
+    "conditions": [
+      "(hypothesis (code \"martensitic_context\"))",
+      "(technical-input (key \"tempering_recorded\") (value \"yes\"))"
+    ],
+    "source_id": "SCI-006",
+    "explanation": "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.",
+    "conclusion": "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.",
+    "code": "(defrule HT-TEMPERING-EFFECTS\n  (declare (salience 20))\n  (investigation (task \"thermal\"))\n  (hypothesis (code \"martensitic_context\"))\n  (technical-input (key \"tempering_recorded\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"tempering_context\") (text \"Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.\") (rule \"HT-TEMPERING-EFFECTS\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "HT-ALLOY-EVIDENCE",
+    "category": "thermal",
+    "path": "expert_system/technical/thermal.clp",
+    "conditions": [
+      "(hypothesis (code \"tempering_context\"))",
+      "(technical-input (key \"alloy_identity_known\") (value \"no\"))"
+    ],
+    "source_id": "SCI-006",
+    "explanation": "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.",
+    "conclusion": "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.",
+    "code": "(defrule HT-ALLOY-EVIDENCE\n  (declare (salience 20))\n  (investigation (task \"thermal\"))\n  (hypothesis (code \"tempering_context\"))\n  (technical-input (key \"alloy_identity_known\") (value \"no\"))\n  =>\n  (assert (recommendation (code \"ht_alloy_evidence\") (text \"Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.\") (rule \"HT-ALLOY-EVIDENCE\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "TST-TENSILE-DEFINITION",
+    "category": "testing",
+    "path": "expert_system/technical/testing.clp",
+    "conditions": [
+      "(test-report (parameter \"tensile_strength\"))"
+    ],
+    "source_id": "SCI-007",
+    "explanation": "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.",
+    "conclusion": "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.",
+    "code": "(defrule TST-TENSILE-DEFINITION\n  (declare (salience 20))\n  (investigation (task \"testing\"))\n  (test-report (parameter \"tensile_strength\"))\n  =>\n  (assert (classification-result (code \"tensile_quantity\") (text \"The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.\") (rule \"TST-TENSILE-DEFINITION\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-CAST-IRON-CONTEXT",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(technical-input (key \"cast_iron_documented\") (value \"yes\"))",
+      "(technical-input (key \"composition\") (value \"yes\"))",
+      "(technical-input (key \"provenance\") (value \"yes\"))"
+    ],
+    "source_id": "SCI-009",
+    "conclusion": "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.",
+    "explanation": "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.",
+    "code": "(defrule MAT-CAST-IRON-CONTEXT\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (technical-input (key \"cast_iron_documented\") (value \"yes\"))\n  (technical-input (key \"composition\") (value \"yes\"))\n  (technical-input (key \"provenance\") (value \"yes\"))\n  =>\n  (assert (hypothesis (code \"cast_iron_context\") (rule \"MAT-CAST-IRON-CONTEXT\") (text \"The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QST-GRAPHITE_FLAKES_REPORTED",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"cast_iron_context\"))",
+      "(technical-input (key \"graphite_flakes_reported\") (value \"unknown\"))"
+    ],
+    "source_id": "SYS-001",
+    "conclusion": "Graphite flakes reported in metallography?",
+    "explanation": "Graphite flakes reported in metallography?",
+    "code": "(defrule QST-GRAPHITE_FLAKES_REPORTED\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"cast_iron_context\"))\n  (technical-input (key \"graphite_flakes_reported\") (value \"unknown\"))\n  =>\n  (assert (question (code \"graphite_flakes_reported\") (rule \"QST-GRAPHITE_FLAKES_REPORTED\") (text \"Graphite flakes reported in metallography?\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QST-GRAPHITE_SPHEROIDS_REPORTED",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"cast_iron_context\"))",
+      "(technical-input (key \"graphite_spheroids_reported\") (value \"unknown\"))"
+    ],
+    "source_id": "SYS-001",
+    "conclusion": "Graphite spheroids reported in metallography?",
+    "explanation": "Graphite spheroids reported in metallography?",
+    "code": "(defrule QST-GRAPHITE_SPHEROIDS_REPORTED\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"cast_iron_context\"))\n  (technical-input (key \"graphite_spheroids_reported\") (value \"unknown\"))\n  =>\n  (assert (question (code \"graphite_spheroids_reported\") (rule \"QST-GRAPHITE_SPHEROIDS_REPORTED\") (text \"Graphite spheroids reported in metallography?\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-GREY_IRON_CANDIDATE",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"cast_iron_context\"))",
+      "(technical-input (key \"graphite_flakes_reported\") (value \"yes\"))",
+      "(technical-input (key \"graphite_spheroids_reported\") (value \"no\"))"
+    ],
+    "source_id": "SCI-009",
+    "conclusion": "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.",
+    "explanation": "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.",
+    "code": "(defrule MAT-GREY_IRON_CANDIDATE\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"cast_iron_context\"))\n  (technical-input (key \"graphite_flakes_reported\") (value \"yes\"))\n  (technical-input (key \"graphite_spheroids_reported\") (value \"no\"))\n  =>\n  (assert (hypothesis (code \"grey_iron_candidate\") (rule \"MAT-GREY_IRON_CANDIDATE\") (text \"The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-NODULAR_IRON_CANDIDATE",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"cast_iron_context\"))",
+      "(technical-input (key \"graphite_spheroids_reported\") (value \"yes\"))",
+      "(technical-input (key \"graphite_flakes_reported\") (value \"no\"))"
+    ],
+    "source_id": "SCI-009",
+    "conclusion": "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.",
+    "explanation": "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.",
+    "code": "(defrule MAT-NODULAR_IRON_CANDIDATE\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"cast_iron_context\"))\n  (technical-input (key \"graphite_spheroids_reported\") (value \"yes\"))\n  (technical-input (key \"graphite_flakes_reported\") (value \"no\"))\n  =>\n  (assert (hypothesis (code \"nodular_iron_candidate\") (rule \"MAT-NODULAR_IRON_CANDIDATE\") (text \"The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-FLAKE-TOUGHNESS",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"grey_iron_candidate\"))"
+    ],
+    "source_id": "SCI-009",
+    "conclusion": "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.",
+    "explanation": "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.",
+    "code": "(defrule MAT-FLAKE-TOUGHNESS\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"grey_iron_candidate\"))\n  =>\n  (assert (recommendation (code \"morphology_toughness_limit\") (rule \"MAT-FLAKE-TOUGHNESS\") (text \"Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "MAT-MIXED-MORPHOLOGY",
+    "category": "materials",
+    "path": "expert_system/technical/materials.clp",
+    "conditions": [
+      "(hypothesis (code \"cast_iron_context\"))",
+      "(technical-input (key \"graphite_flakes_reported\") (value \"yes\"))",
+      "(technical-input (key \"graphite_spheroids_reported\") (value \"yes\"))"
+    ],
+    "source_id": "SYS-001",
+    "conclusion": "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.",
+    "explanation": "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.",
+    "code": "(defrule MAT-MIXED-MORPHOLOGY\n  (declare (salience 20))\n  (investigation (task \"materials\"))\n  (hypothesis (code \"cast_iron_context\"))\n  (technical-input (key \"graphite_flakes_reported\") (value \"yes\"))\n  (technical-input (key \"graphite_spheroids_reported\") (value \"yes\"))\n  =>\n  (assert (recommendation (code \"morphology_review\") (rule \"MAT-MIXED-MORPHOLOGY\") (text \"Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.\") (state \"possible\") (priority 20))))"
+  },
+  {
+    "id": "QST-TASK-EVIDENCE",
+    "category": "questioning",
+    "path": "expert_system/technical/questioning.clp",
+    "conditions": [
+      "(investigation (task ?task))",
+      "(technical-question (task ?task) (key ?key) (text ?text))",
+      "(technical-input (key ?key) (value \"unknown\"))",
+      "(relevant (key ?key) (reason ?reason) (priority ?priority))",
+      "(not (and (investigation (task \"quality\")) (comparison)))"
+    ],
+    "conclusion": "Request task-relevant missing evidence from the reviewed vocabulary.",
+    "explanation": "A shared metarule selects prompts from explicit task facts.",
+    "source_id": "SYS-001",
+    "code": "(defrule QST-TASK-EVIDENCE\n  (declare (salience 50))\n  (investigation (task ?task))\n  (technical-question (task ?task) (key ?key) (text ?text))\n  (technical-input (key ?key) (value \"unknown\"))\n  (not (and (investigation (task \"quality\")) (comparison)))\n  (relevant (key ?key) (reason ?reason) (priority ?priority))\n  =>\n  (assert (question (code ?key) (rule \"QST-TASK-EVIDENCE\") (text ?text)\n    (evidence ?key ?reason) (state \"insufficient evidence\") (priority ?priority))))"
+  },
+  {
+    "id": "STR-GOAL-SEED",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "(investigation (task ?t))",
+      "(seed (task ?t) (key ?key))"
+    ],
+    "conclusion": "Establish the minimal evidence for the selected goal.",
+    "explanation": "Establish the minimal evidence for the selected goal.",
+    "source_id": "SYS-001",
+    "code": "(defrule STR-GOAL-SEED\n (declare (salience 60))\n (investigation (task ?t))\n (seed (task ?t) (key ?key))\n =>\n (assert (relevant (key ?key) (reason \"Establish the evidence needed for this consultation goal.\") (priority 60))))"
+  },
+  {
+    "id": "STR-EVIDENCE-DEPENDENCY",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "(investigation (task ?t))",
+      "(dependency (task ?t) (observed ?o) (value ?v) (needed ?key) (reason ?why))",
+      "(technical-input (key ?o) (value ?v))"
+    ],
+    "conclusion": "Select an evidence dependency activated by the current report.",
+    "explanation": "Select an evidence dependency activated by the current report.",
+    "source_id": "SYS-001",
+    "code": "(defrule STR-EVIDENCE-DEPENDENCY\n (declare (salience 60))\n (investigation (task ?t))\n (dependency (task ?t) (observed ?o) (value ?v) (needed ?key) (reason ?why))\n (technical-input (key ?o) (value ?v))\n =>\n (assert (relevant (key ?key) (reason ?why) (priority 75))))"
+  },
+  {
+    "id": "STR-INSUFFICIENT-OUTCOME",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "(not (hypothesis))",
+      "(not (classification-result))",
+      "(not (recommendation))"
+    ],
+    "conclusion": "State the current evidence limitation.",
+    "explanation": "A completed question queue cannot settle unknown technical causes.",
+    "source_id": "SYS-001",
+    "code": "(defrule STR-INSUFFICIENT-OUTCOME\n (declare (salience -100))\n (investigation)\n (not (hypothesis)) (not (classification-result)) (not (recommendation))\n =>\n (assert (recommendation (code \"evidence_limited\") (rule \"STR-INSUFFICIENT-OUTCOME\")\n (text \"The current evidence does not support a substantive interpretation. Supply the selected record if available, or defer it for independent investigation.\")\n (state \"insufficient evidence\") (priority -100))))"
+  },
+  {
+    "id": "SUR-COVER-ABRASION",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "corrosion=yes"
+    ],
+    "conclusion": "Retain possible abrasion.",
+    "explanation": "Reported surface symptoms can require differentiating evidence.",
+    "source_id": "SYS-001",
+    "code": "(defrule SUR-COVER-ABRASION\n (investigation (task \"surface\"))\n (technical-input (key \"corrosion\") (value \"yes\"))\n (not (hypothesis (code \"abrasion_possible\")))\n =>\n (assert (hypothesis (code \"abrasion_possible\") (rule \"SUR-COVER-ABRASION\") (text \"The alternative abrasion explanation remains possible until the corresponding surface evidence is reviewed.\") (state \"possible\"))))"
+  },
+  {
+    "id": "SUR-CONTRADICT-ABRASION",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "abrasion=no"
+    ],
+    "conclusion": "Contradict abrasion using explicit report.",
+    "explanation": "Unknown remains distinct from an explicit negative observation.",
+    "source_id": "SYS-001",
+    "code": "(defrule SUR-CONTRADICT-ABRASION\n (investigation (task \"surface\"))\n (hypothesis (code \"abrasion_possible\"))\n (technical-input (key \"abrasion\") (value \"no\"))\n =>\n (assert (contradicting-evidence (code \"abrasion_possible\") (rule \"SUR-CONTRADICT-ABRASION\") (text \"The reported absence of abrasion weighs against this explanation within the current observations.\") (evidence \"abrasion=no\") (state \"contradicted\"))))"
+  },
+  {
+    "id": "SUR-COVER-CORROSION",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "abrasion=yes"
+    ],
+    "conclusion": "Retain possible corrosion.",
+    "explanation": "Reported surface symptoms can require differentiating evidence.",
+    "source_id": "SYS-001",
+    "code": "(defrule SUR-COVER-CORROSION\n (investigation (task \"surface\"))\n (technical-input (key \"abrasion\") (value \"yes\"))\n (not (hypothesis (code \"corrosion_possible\")))\n =>\n (assert (hypothesis (code \"corrosion_possible\") (rule \"SUR-COVER-CORROSION\") (text \"The alternative corrosion explanation remains possible until the corresponding surface evidence is reviewed.\") (state \"possible\"))))"
+  },
+  {
+    "id": "SUR-CONTRADICT-CORROSION",
+    "category": "strategy",
+    "path": "expert_system/technical/strategy.clp",
+    "conditions": [
+      "corrosion=no"
+    ],
+    "conclusion": "Contradict corrosion using explicit report.",
+    "explanation": "Unknown remains distinct from an explicit negative observation.",
+    "source_id": "SYS-001",
+    "code": "(defrule SUR-CONTRADICT-CORROSION\n (investigation (task \"surface\"))\n (hypothesis (code \"corrosion_possible\"))\n (technical-input (key \"corrosion\") (value \"no\"))\n =>\n (assert (contradicting-evidence (code \"corrosion_possible\") (rule \"SUR-CONTRADICT-CORROSION\") (text \"The reported absence of corrosion weighs against this explanation within the current observations.\") (evidence \"corrosion=no\") (state \"contradicted\"))))"
+  }
+]

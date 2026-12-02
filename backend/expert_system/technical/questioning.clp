@@ -49,6 +49,8 @@
   (investigation (task ?task))
   (technical-question (task ?task) (key ?key) (text ?text))
   (technical-input (key ?key) (value "unknown"))
+  (not (and (investigation (task "quality")) (comparison)))
+  (relevant (key ?key) (reason ?reason) (priority ?priority))
   =>
   (assert (question (code ?key) (rule "QST-TASK-EVIDENCE") (text ?text)
-    (evidence ?key) (state "insufficient evidence") (priority 50))))
+    (evidence ?key ?reason) (state "insufficient evidence") (priority ?priority))))

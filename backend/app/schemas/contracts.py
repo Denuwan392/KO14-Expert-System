@@ -196,6 +196,7 @@ class Finding(Contract):
 
 
 class Step(Contract):
+    working_memory: list[str] = Field(default_factory=list)
     basis: list[int] = Field(default_factory=list)
     produced: list[int] = Field(default_factory=list)
     agenda: list[str]
@@ -205,6 +206,9 @@ class Step(Contract):
 
 
 class Result(Contract):
+    working_memory: list[str] = Field(default_factory=list)
+    evidence_status: dict[str, list[str]] = Field(default_factory=dict)
+    stopping_reason: str | None = None
     version: int | None = None
     classifications: list[Finding] = Field(default_factory=list)
     deferred_questions: list[Finding] = Field(default_factory=list)

@@ -1,5 +1,5 @@
 {
-  "release": "technical-1",
+  "release": "technical-2",
   "base_templates": "domain.clp",
   "task_templates": "templates.clp",
   "rule_catalog": "catalog.json",

@@ -45,5 +45,7 @@
   (investigation (task "surface"))
   (hypothesis (code "corrosion_possible"))
   (hypothesis (code "abrasion_possible"))
+  (technical-input (key "corrosion") (value "yes"))
+  (technical-input (key "abrasion") (value "yes"))
   =>
   (assert (recommendation (code "surface_differentiation") (text "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.") (rule "SUR-DIFFERENTIATE") (evidence "(hypothesis (code \"corrosion_possible\"))" "(hypothesis (code \"abrasion_possible\"))") (state "possible") (priority 20))))

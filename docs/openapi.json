@@ -3077,6 +3077,96 @@
       "get": {
         "summary": "Technical Rule List",
         "operationId": "technical_rule_list_api_v1_technical_rules_get",
+        "parameters": [
+          {
+            "name": "release",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "technical-1",
+                "technical-2"
+              ],
+              "type": "string",
+              "default": "technical-2",
+              "title": "Release"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Technical Rule List Api V1 Technical Rules Get"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/technical/examples": {
+      "get": {
+        "summary": "Technical Examples",
+        "description": "Synthetic inputs and expectations evaluated by the released native rules.",
+        "operationId": "technical_examples_api_v1_technical_examples_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3088,7 +3178,7 @@
                     "type": "object"
                   },
                   "type": "array",
-                  "title": "Response Technical Rule List Api V1 Technical Rules Get"
+                  "title": "Response Technical Examples Api V1 Technical Examples Get"
                 }
               }
             }
@@ -3846,9 +3936,12 @@
           },
           "release": {
             "type": "string",
-            "const": "technical-1",
+            "enum": [
+              "technical-1",
+              "technical-2"
+            ],
             "title": "Release",
-            "default": "technical-1"
+            "default": "technical-2"
           },
           "request": {
             "$ref": "#/components/schemas/InvestigationInput"
@@ -4297,6 +4390,34 @@
       },
       "Result": {
         "properties": {
+          "working_memory": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Working Memory"
+          },
+          "evidence_status": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Evidence Status"
+          },
+          "stopping_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stopping Reason"
+          },
           "version": {
             "anyOf": [
               {
@@ -4640,6 +4761,13 @@
       },
       "Step": {
         "properties": {
+          "working_memory": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Working Memory"
+          },
           "basis": {
             "items": {
               "type": "integer"

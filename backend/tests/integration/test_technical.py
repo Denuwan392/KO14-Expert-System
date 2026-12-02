@@ -152,6 +152,16 @@ def test_native_technical_coverage():
             )
             .trace
         )
+    for obs in [
+        {"corrosion": "yes", "abrasion": "no"},
+        {"corrosion": "no", "abrasion": "yes"},
+    ]:
+        seen.update(
+            t.fired
+            for t in TechnicalEngine()
+            .consult(InvestigationInput(task="surface", observations=obs), v)
+            .trace
+        )
     assert seen == expected
 
 
@@ -419,3 +429,119 @@ def test_reviewed_technical_extension_is_pinned_and_rollbackable(client, candida
     assert "EXT-" + identifier not in {
         step["fired"] for step in restored["result"]["trace"]
     }
+
+
+def test_adaptive_paths_revision_and_deferral(version):
+    engine = TechnicalEngine()
+    empty = engine.consult(InvestigationInput(task="materials"), version)
+    documented = engine.consult(
+        InvestigationInput(task="materials", observations={"documentation": "yes"}),
+        version,
+    )
+    assert {q.code for q in empty.questions} == {"documentation"}
+    assert {"composition", "cast_iron_documented"} <= {
+        q.code for q in documented.questions
+    }
+    incomplete = engine.consult(
+        InvestigationInput(task="surface", observations={"corrosion": "yes"}), version
+    )
+    assert {"corrosion_possible", "abrasion_possible"} <= {
+        h.code for h in incomplete.hypotheses
+    }
+    revised = engine.consult(
+        InvestigationInput(
+            task="surface", observations={"corrosion": "yes", "abrasion": "no"}
+        ),
+        version,
+    )
+    assert (
+        next(h for h in revised.hypotheses if h.code == "abrasion_possible").state
+        == "contradicted"
+    )
+    assert not any(f.code == "surface_differentiation" for f in revised.recommendations)
+    unknown = engine.consult(
+        InvestigationInput(task="materials", observations={"documentation": "unknown"}),
+        version,
+    )
+    assert not unknown.questions and unknown.deferred_questions
+    assert unknown.recommendations
+    for f in revised.hypotheses + revised.recommendations:
+        assert f.rule in {s.fired for s in revised.trace}
+    archived = engine.consult(
+        InvestigationInput(task="materials"), version, "technical-1"
+    )
+    assert len(archived.questions) > len(empty.questions)
+
+
+def test_irrelevant_evidence_and_unverified_claim_cannot_publish(client, candidate):
+    response = client.post(
+        "/api/v1/technical/consultations",
+        json={"task": "materials", "observations": {"corrosion": "yes"}},
+    )
+    assert response.status_code == 422
+    row = client.post(
+        "/api/v1/acquisitions",
+        json={
+            **candidate.model_dump(),
+            "domain_module": "indigenous",
+            "statement": "Uniquely Sri Lankan superior treatment",
+        },
+    ).json()
+    assert row["status"] == "draft" and row["result"]["findings"]
+    assert (
+        client.post("/api/v1/acquisitions/" + row["id"] + "/submit").status_code == 409
+    )
+
+
+def test_native_memory_corresponds_to_trace(version):
+    result = TechnicalEngine().consult(
+        InvestigationInput(
+            task="surface", observations={"corrosion": "yes", "abrasion": "no"}
+        ),
+        version,
+    )
+    ids = {
+        int(row.split(" ", 1)[0].removeprefix("f-")) for row in result.working_memory
+    }
+    for step in result.trace:
+        before = {
+            int(row.split(" ", 1)[0].removeprefix("f-")) for row in step.working_memory
+        }
+        assert set(step.basis) <= before
+        assert set(step.produced) <= ids
+        assert not set(step.produced) & before
+
+
+def test_archived_technical_http_replay(client, version):
+    from app.database.runtime import transaction
+    from app.services.technical import Investigation
+
+    payload = InvestigationInput(task="materials")
+    old = Investigation(
+        id="archived-technical-session",
+        version=version.id,
+        release="technical-1",
+        request=payload,
+        result=TechnicalEngine().consult(payload, version, "technical-1"),
+    )
+    with transaction() as store:
+        store.put("investigation", old.id, old)
+    response = client.post(
+        f"/api/v1/technical/consultations/{old.id}/answers", json=payload.model_dump()
+    )
+    assert response.status_code == 200
+    replay = response.json()
+    assert replay["release"] == "technical-1" and replay["version"] == old.version
+    assert replay["result"]["trace"] == [s.model_dump() for s in old.result.trace]
+    current = client.post(
+        "/api/v1/technical/consultations", json=payload.model_dump()
+    ).json()
+    assert current["release"] == "technical-2"
+    assert len(current["result"]["questions"]) < len(replay["result"]["questions"])
+    for _ in range(2):
+        current = client.post(
+            f"/api/v1/technical/consultations/{current['id']}/answers",
+            json={"task": "materials", "observations": {"documentation": "unknown"}},
+        ).json()
+        assert not current["result"]["questions"]
+        assert current["result"]["evidence_status"]["unavailable"] == ["documentation"]
