@@ -105,6 +105,15 @@ export async function renderExplanationPage(container, consultationId) {
       ]),
     );
 
+    if (Array.isArray(c.result.classifications) && c.result.classifications.length > 0) {
+      root.appendChild(
+        el("div", { class: "card p-5 space-y-3" }, [
+          el("h2", { class: "font-display text-base font-medium" }, `Classifications (${c.result.classifications.length})`),
+          el("div", { class: "space-y-2.5" }, c.result.classifications.map((cls) => renderFindingCard(cls, "Classification"))),
+        ]),
+      );
+    }
+
     const rulesBox = el("div", { class: "card p-5 space-y-3" }, [
       el("h2", { class: "font-display text-base font-medium" }, `Actual Fired Rules (${firedRules.length})`),
       ...firedRules.map((ruleId) => {

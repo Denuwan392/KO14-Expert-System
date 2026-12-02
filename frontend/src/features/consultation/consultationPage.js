@@ -190,6 +190,83 @@ export async function renderConsultationPage(container, query = {}) {
     grid.appendChild(form);
     grid.appendChild(restoreCard);
     root.appendChild(grid);
+
+    // Phase 2: Historical & Functional Catalogue Classifier (POST /api/v1/classifications)
+    const termInput = el("input", {
+      type: "text",
+      id: "clsTerm",
+      class: "input text-xs",
+      placeholder: "e.g. udalu, mammoty, sickle, kettiya",
+      required: true,
+    });
+    const cropSel = el("select", { id: "clsCrop", class: "select text-xs" }, [
+      el("option", { value: "unknown" }, "unknown"),
+      el("option", { value: "kurakkan" }, "kurakkan"),
+      el("option", { value: "other" }, "other"),
+    ]);
+    const sizeSel = el("select", { id: "clsSize", class: "select text-xs" }, [
+      el("option", { value: "unknown" }, "unknown"),
+      el("option", { value: "smaller" }, "smaller"),
+      el("option", { value: "other" }, "other"),
+    ]);
+    const clsResultSlot = el("div", { class: "space-y-2.5" });
+
+    root.appendChild(
+      el("div", { class: "card p-5 space-y-4" }, [
+        el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
+          el("div", {}, [
+            el("span", { class: "badge badge-blue mb-1" }, "PHASE 2 · CATALOGUE CLASSIFIER"),
+            el("h2", { class: "font-display text-base font-medium" }, "Historical & Functional Profile Classification"),
+          ]),
+          el("span", { class: "font-mono text-xs text-[var(--text-3)]" }, "POST /api/v1/classifications"),
+        ]),
+        el(
+          "form",
+          {
+            class: "grid sm:grid-cols-4 gap-3 items-end",
+            onsubmit: async (e) => {
+              e.preventDefault();
+              if (!termInput.value.trim()) return;
+              clsResultSlot.innerHTML = "";
+              try {
+                const res = await apiClient.classifyProfile({
+                  term: termInput.value.trim(),
+                  crop: cropSel.value,
+                  size: sizeSel.value,
+                });
+                const items = [...(res.classifications || []), ...(res.findings || []), ...(res.recommendations || [])];
+                if (items.length === 0) {
+                  clsResultSlot.appendChild(renderEmpty("No classification rule matched", res.limitations));
+                } else {
+                  items.forEach((f) => clsResultSlot.appendChild(renderFindingCard(f, "Classification")));
+                }
+                clsResultSlot.appendChild(renderNotice("Scope", res.limitations, "amber"));
+                refreshIcons(clsResultSlot);
+              } catch (err) {
+                clsResultSlot.appendChild(renderError("Classification failed", formatApiError(err)));
+              }
+            },
+          },
+          [
+            el("div", {}, [
+              el("label", { for: "clsTerm", class: "block text-xs font-mono uppercase text-[var(--text-3)] mb-1" }, "Term"),
+              termInput,
+            ]),
+            el("div", {}, [
+              el("label", { for: "clsCrop", class: "block text-xs font-mono uppercase text-[var(--text-3)] mb-1" }, "Crop"),
+              cropSel,
+            ]),
+            el("div", {}, [
+              el("label", { for: "clsSize", class: "block text-xs font-mono uppercase text-[var(--text-3)] mb-1" }, "Size"),
+              sizeSel,
+            ]),
+            el("button", { type: "submit", class: "btn btn-primary !py-2 text-xs" }, "Classify Profile"),
+          ],
+        ),
+        clsResultSlot,
+      ]),
+    );
+
     refreshIcons(root);
   };
 
@@ -261,7 +338,12 @@ export async function renderConsultationPage(container, query = {}) {
             ),
       ]),
       el("div", { class: "card p-4 space-y-2.5" }, [
-        el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]" }, `${t("consultation.missingEvidence", locale)} (${allQuestions.length})`),
+        el("div", { class: "flex items-center justify-between gap-2" }, [
+          el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]" }, `${t("consultation.missingEvidence", locale)} (${allQuestions.length})`),
+          c.result.question_status
+            ? el("span", { class: `badge ${c.result.question_status === "complete" ? "badge-emerald" : "badge-amber"}` }, c.result.question_status)
+            : null,
+        ]),
         allQuestions.length === 0
           ? el("p", { class: "text-xs text-[var(--text-3)]" }, "No pending questions.")
           : el(
@@ -274,6 +356,14 @@ export async function renderConsultationPage(container, query = {}) {
                 ]),
               ),
             ),
+        Array.isArray(c.result.deferred_questions) && c.result.deferred_questions.length > 0
+          ? el("div", { class: "pt-2 border-t border-[var(--border)] space-y-1" }, [
+              el("div", { class: "font-mono text-[10px] uppercase text-[var(--text-3)]" }, `Backend-Deferred (${c.result.deferred_questions.length})`),
+              ...c.result.deferred_questions.map((dq) =>
+                el("div", { class: "font-mono text-[11px] text-[var(--text-3)]" }, `${dq.code} (${dq.rule})`),
+              ),
+            ])
+          : null,
       ]),
     ]);
 
@@ -425,6 +515,12 @@ export async function renderConsultationPage(container, query = {}) {
         el("div", { class: "text-[var(--emerald)] font-medium" }, `Supporting: ${supporting.length}`),
         el("div", { class: "text-[var(--red)] font-medium" }, `Contradicting: ${contradicting.length}`),
       ]),
+      Array.isArray(c.result.classifications) && c.result.classifications.length > 0
+        ? el("div", { class: "card p-4 space-y-2.5" }, [
+            el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]" }, `Classifications (${c.result.classifications.length})`),
+            ...c.result.classifications.map((cls) => renderFindingCard(cls, "Classification")),
+          ])
+        : null,
       renderNotice(t("consultation.limitations", locale), c.result.limitations, "amber"),
     ]);
 
