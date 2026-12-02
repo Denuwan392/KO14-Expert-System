@@ -2322,6 +2322,440 @@
           }
         }
       }
+    },
+    "/api/v1/classifications": {
+      "post": {
+        "summary": "Classify",
+        "description": "Interpret a historical catalogue description using source-specific vocabulary.",
+        "operationId": "classify_api_v1_classifications_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/review/sources": {
+      "post": {
+        "summary": "Register Source",
+        "operationId": "register_source_api_v1_review_sources_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceProposal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceReview"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/review/sources/{id}": {
+      "get": {
+        "summary": "Source Review",
+        "operationId": "source_review_api_v1_review_sources__id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceReview"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/review/sources/{id}/approve": {
+      "post": {
+        "summary": "Approve Source",
+        "operationId": "approve_source_api_v1_review_sources__id__approve_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceReview"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/review/sources/{id}/reject": {
+      "post": {
+        "summary": "Reject Source",
+        "operationId": "reject_source_api_v1_review_sources__id__reject_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceReview"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2422,7 +2856,10 @@
         "properties": {
           "category": {
             "type": "string",
-            "const": "evidence_request",
+            "enum": [
+              "evidence_request",
+              "classification"
+            ],
             "title": "Category",
             "default": "evidence_request"
           },
@@ -2490,7 +2927,9 @@
                 "enum": [
                   "request_history",
                   "request_inspection",
-                  "request_material_record"
+                  "request_material_record",
+                  "identity_documented",
+                  "identity_unresolved"
                 ]
               },
               {
@@ -2700,6 +3139,26 @@
       },
       "Consultation": {
         "properties": {
+          "deferred": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "crack",
+                "deformation",
+                "persistent",
+                "prior_damage",
+                "corrosion",
+                "moisture",
+                "wear",
+                "material_known",
+                "ferrous",
+                "use_known",
+                "history_known"
+              ]
+            },
+            "type": "array",
+            "title": "Deferred"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -2870,6 +3329,42 @@
         ],
         "title": "Info"
       },
+      "ProfileQuery": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Term"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "kurakkan",
+              "other",
+              "unknown"
+            ],
+            "title": "Crop",
+            "default": "unknown"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "smaller",
+              "other",
+              "unknown"
+            ],
+            "title": "Size",
+            "default": "unknown"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term"
+        ],
+        "title": "ProfileQuery"
+      },
       "Record": {
         "properties": {
           "id": {
@@ -3007,6 +3502,41 @@
       },
       "Result": {
         "properties": {
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "classifications": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Classifications"
+          },
+          "deferred_questions": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Deferred Questions"
+          },
+          "question_status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "deferred",
+              "complete"
+            ],
+            "title": "Question Status",
+            "default": "complete"
+          },
           "hypotheses": {
             "items": {
               "$ref": "#/components/schemas/Finding"
@@ -3069,6 +3599,39 @@
       },
       "Rule": {
         "properties": {
+          "locator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locator"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "applicability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applicability"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -3177,6 +3740,109 @@
         ],
         "title": "Source"
       },
+      "SourceProposal": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "historical_description",
+              "indigenous_terminology",
+              "contemporary_documented_practice",
+              "scientific_principle",
+              "operational_engineering_guidance",
+              "methodological_knowledge",
+              "synthetic_demonstration"
+            ],
+            "title": "Use"
+          },
+          "passage_summary": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Passage Summary"
+          },
+          "limitation": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Limitation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "use",
+          "passage_summary",
+          "limitation"
+        ],
+        "title": "SourceProposal"
+      },
+      "SourceReview": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "historical_description",
+              "indigenous_terminology",
+              "contemporary_documented_practice",
+              "scientific_principle",
+              "operational_engineering_guidance",
+              "methodological_knowledge",
+              "synthetic_demonstration"
+            ],
+            "title": "Use"
+          },
+          "passage_summary": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Passage Summary"
+          },
+          "limitation": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Limitation"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "title": "Status",
+            "default": "pending"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "use",
+          "passage_summary",
+          "limitation"
+        ],
+        "title": "SourceReview"
+      },
       "Step": {
         "properties": {
           "agenda": {
@@ -3213,6 +3879,22 @@
       },
       "Version": {
         "properties": {
+          "release": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Release",
+            "default": 2
+          },
+          "grants": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SourceReview"
+            },
+            "type": "object",
+            "title": "Grants"
+          },
           "id": {
             "type": "integer",
             "title": "Id"

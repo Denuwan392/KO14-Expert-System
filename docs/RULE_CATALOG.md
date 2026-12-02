@@ -1,6 +1,6 @@
 # Rule catalog
 
-diagnosis: 19, questioning: 12, acquisition: 10, validation: 6, explanation: 1
+diagnosis: 20, questioning: 12, acquisition: 13, validation: 12, explanation: 1, classification: 11
 
 ## DIA-DEFORM-001
 
@@ -1035,56 +1035,6 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
       (priority 65))))
 ```
 
-## VAL-DUPLICATE
-
-File: `backend/expert_system/rules/validation/rules.clp`
-
-Source: SYS-001. docs/KADS_MODEL.md.
-
-This condition and action already occur in the active knowledge.
-
-Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
-
-```clips
-(defrule VAL-DUPLICATE
-  (declare (salience 80))
-  (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  =>
-  (assert (validation-finding
-      (code "duplicate")
-      (text "This condition and action already occur in the active knowledge.")
-      (rule "VAL-DUPLICATE")
-      (evidence ?p)
-      (state "insufficient evidence")
-      (priority 80))))
-```
-
-## VAL-CONTRADICTION
-
-File: `backend/expert_system/rules/validation/rules.clp`
-
-Source: SYS-001. docs/KADS_MODEL.md.
-
-These conditions already lead to another action. Review potential overlap.
-
-Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
-
-```clips
-(defrule VAL-CONTRADICTION
-  (declare (salience 80))
-  (knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))
-  (known-rule (tool ?t) (scope ?s) (signature ?p) (action ?b&~?a))
-  =>
-  (assert (validation-finding
-      (code "contradiction")
-      (text "These conditions already lead to another action. Review potential overlap.")
-      (rule "VAL-CONTRADICTION")
-      (evidence ?p)
-      (state "insufficient evidence")
-      (priority 80))))
-```
-
 ## EXP-EVIDENCE-001
 
 File: `backend/expert_system/rules/explanation/rules.clp`
@@ -1114,7 +1064,7 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
 
 File: `backend/expert_system/rules/diagnosis/rules.clp`
 
-Source: SL-005. Ch. XI c22.6–8.
+Source: SL-005. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
 
 The reported mammoty corresponds to udalu in Coomaraswamy’s agricultural implement account. Document the intended task for this specimen.
 
@@ -1204,4 +1154,497 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
       (rule "VAL-ABSOLUTE-CLAIM")
       (evidence "statement")
       (priority 65))))
+```
+
+## HIS-MAMMOTY
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-005. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
+
+Interpret udalu as mammoty within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-MAMMOTY
+  (declare (salience 20))
+  (profile-query (term "udalu"))
+  (passage (id "INDIGENOUS-006") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "mammoty") (rule "HIS-MAMMOTY")
+    (text ?passage)
+    (evidence "term=udalu" "INDIGENOUS-006") (state "supported") (priority 20))))
+```
+
+## HIS-SICKLE
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-005. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
+
+Interpret de-keti as sickle within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-SICKLE
+  (declare (salience 20))
+  (profile-query (term "de-keti"))
+  (passage (id "INDIGENOUS-007") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "sickle") (rule "HIS-SICKLE")
+    (text ?passage)
+    (evidence "term=de-keti" "INDIGENOUS-007") (state "supported") (priority 20))))
+```
+
+## HIS-BORING-INSTRUMENT
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-005. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
+
+Interpret gal-torapanaya as boring instrument within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-BORING-INSTRUMENT
+  (declare (salience 20))
+  (profile-query (term "gal-torapanaya"))
+  (passage (id "INDIGENOUS-009") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "boring_instrument") (rule "HIS-BORING-INSTRUMENT")
+    (text ?passage)
+    (evidence "term=gal-torapanaya" "INDIGENOUS-009") (state "supported") (priority 20))))
+```
+
+## HIS-SMELTER
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B.
+
+Interpret yamanno as smelter within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-SMELTER
+  (declare (salience 20))
+  (profile-query (term "yamanno"))
+  (passage (id "INDIGENOUS-010") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "smelter") (rule "HIS-SMELTER")
+    (text ?passage)
+    (evidence "term=yamanno" "INDIGENOUS-010") (state "supported") (priority 20))))
+```
+
+## HIS-FOUNDRY-WORKER
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-006. Opening paragraph.
+
+Interpret lokuru as foundry worker within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-FOUNDRY-WORKER
+  (declare (salience 20))
+  (profile-query (term "lokuru"))
+  (passage (id "INDIGENOUS-005") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "foundry_worker") (rule "HIS-FOUNDRY-WORKER")
+    (text ?passage)
+    (evidence "term=lokuru" "INDIGENOUS-005") (state "supported") (priority 20))))
+```
+
+## HIS-ORE
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B.
+
+Interpret yapas as ore within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-ORE
+  (declare (salience 20))
+  (profile-query (term "yapas"))
+  (passage (id "INDIGENOUS-003") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "ore") (rule "HIS-ORE")
+    (text ?passage)
+    (evidence "term=yapas" "INDIGENOUS-003") (state "supported") (priority 20))))
+```
+
+## HIS-SLAG
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B.
+
+Interpret yabora as slag within the cited vocabulary.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-SLAG
+  (declare (salience 20))
+  (profile-query (term "yabora"))
+  (passage (id "INDIGENOUS-004") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "slag") (rule "HIS-SLAG")
+    (text ?passage)
+    (evidence "term=yabora" "INDIGENOUS-004") (state "supported") (priority 20))))
+```
+
+## HIS-ASK-CROP
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Which crop is associated with the implement in the collection record?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-ASK-CROP
+  (declare (salience 35))
+  (hypothesis (code "sickle"))
+  (profile-query (crop "unknown"))
+  =>
+  (assert (question
+    (code "crop") (rule "HIS-ASK-CROP")
+    (text "Which crop is associated with the implement in the collection record?")
+    (evidence "HIS-SICKLE" "crop=unknown") (state "possible") (priority 35))))
+```
+
+## HIS-ASK-SIZE
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Does the collection record describe the smaller form?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-ASK-SIZE
+  (declare (salience 35))
+  (hypothesis (code "sickle"))
+  (profile-query (size "unknown"))
+  =>
+  (assert (question
+    (code "size") (rule "HIS-ASK-SIZE")
+    (text "Does the collection record describe the smaller form?")
+    (evidence "HIS-SICKLE" "size=unknown") (state "possible") (priority 35))))
+```
+
+## HIS-KURAKKAN-FORM
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-005. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
+
+The recorded use and relative size fit the historical kurakkan-reaping form.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-KURAKKAN-FORM
+  (declare (salience 20))
+  (hypothesis (code "sickle"))
+  (profile-query (crop "kurakkan") (size "smaller"))
+  (passage (id "INDIGENOUS-008") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "kurakkan_form") (rule "HIS-KURAKKAN-FORM")
+    (text "The recorded use and relative size fit the historical kurakkan-reaping form.")
+    (evidence "HIS-SICKLE" "crop=kurakkan" "size=smaller" "INDIGENOUS-008") (state "possible") (priority 20))))
+```
+
+## HIS-COLLECTION-MATERIAL
+
+File: `backend/expert_system/rules/classification/rules.clp`
+
+Source: SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools.
+
+A shared collection is insufficient to assign a crucible-steel identity to its tools.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule HIS-COLLECTION-MATERIAL
+  (declare (salience 20))
+  (profile-query (term "siyadoris collection"))
+  (passage (id "HISTORICAL-007") (statement ?passage))
+  =>
+  (assert (recommendation
+    (code "collection_material") (rule "HIS-COLLECTION-MATERIAL")
+    (text "A shared collection is insufficient to assign a crucible-steel identity to its tools.")
+    (evidence "term=siyadoris collection" "HISTORICAL-007") (state "possible") (priority 20))))
+```
+
+## DIA-PLASTIC-BEHAVIOUR
+
+File: `backend/expert_system/rules/diagnosis/rules.clp`
+
+Source: SCI-003. 12.4 Elasticity and Plasticity.
+
+The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule DIA-PLASTIC-BEHAVIOUR
+  (declare (salience 20))
+  (supporting-evidence (code "permanent_set") (rule ?basis))
+  =>
+  (assert (hypothesis
+    (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR")
+    (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.")
+    (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))
+```
+
+## ACQ-SAME-DIFFERENTIATOR
+
+File: `backend/expert_system/rules/acquisition/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule ACQ-SAME-DIFFERENTIATOR
+  (declare (salience 20))
+  (field (key "same_differentiator") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "same_differentiator") (rule "ACQ-SAME-DIFFERENTIATOR")
+    (text "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.")
+    (evidence "same_differentiator") (state "possible") (priority 20))))
+```
+
+## ACQ-CAUSAL-WORDING
+
+File: `backend/expert_system/rules/acquisition/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Supply independent evidence for the causal attribution or qualify the statement.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule ACQ-CAUSAL-WORDING
+  (declare (salience 20))
+  (field (key "causal_wording") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "causal_wording") (rule "ACQ-CAUSAL-WORDING")
+    (text "Supply independent evidence for the causal attribution or qualify the statement.")
+    (evidence "causal_wording") (state "possible") (priority 20))))
+```
+
+## ACQ-NARRATIVE-EXCEPTION
+
+File: `backend/expert_system/rules/acquisition/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Translate the stated exception into an observable unless predicate or narrow the proposed rule.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule ACQ-NARRATIVE-EXCEPTION
+  (declare (salience 20))
+  (field (key "narrative_exception") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "narrative_exception") (rule "ACQ-NARRATIVE-EXCEPTION")
+    (text "Translate the stated exception into an observable unless predicate or narrow the proposed rule.")
+    (evidence "narrative_exception") (state "possible") (priority 20))))
+```
+
+## VAL-DUPLICATE
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The explicit conditions, exceptions and action duplicate an active production.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-DUPLICATE
+  (declare (salience 20))
+  (relationship (extent "equal") (spelling "same") (proposed ?a) (existing ?a) (other ?id))
+  =>
+  (assert (validation-finding
+    (code "duplicate") (rule "VAL-DUPLICATE")
+    (text "The explicit conditions, exceptions and action duplicate an active production.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-EQUIVALENT
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Different predicate encodings express the same requirement and action.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-EQUIVALENT
+  (declare (salience 20))
+  (relationship (extent "equal") (spelling "different") (proposed ?a) (existing ?a) (other ?id))
+  =>
+  (assert (validation-finding
+    (code "equivalent") (rule "VAL-EQUIVALENT")
+    (text "Different predicate encodings express the same requirement and action.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-COMPATIBLE
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+The same evidence can support these complementary requests. Review their combined usefulness.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-COMPATIBLE
+  (declare (salience 20))
+  (relationship (extent "equal") (proposed ?a) (existing ?b&~?a) (other ?id))
+  (test (not (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented")))))
+  =>
+  (assert (explanation-event
+    (code "compatible") (rule "VAL-COMPATIBLE")
+    (text "The same evidence can support these complementary requests. Review their combined usefulness.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-OVERLAP
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Both productions can match some cases. Inspect the shared conditions.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-OVERLAP
+  (declare (salience 20))
+  (relationship (extent "intersection") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "overlap") (rule "VAL-OVERLAP")
+    (text "Both productions can match some cases. Inspect the shared conditions.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-SUBSUMPTION
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+One predicate set contains the other. Check whether the narrower rule adds information.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-SUBSUMPTION
+  (declare (salience 20))
+  (relationship (extent ?e&"narrower"|"broader") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "subsumption") (rule "VAL-SUBSUMPTION")
+    (text "One predicate set contains the other. Check whether the narrower rule adds information.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-CONTRADICTION
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-CONTRADICTION
+  (declare (salience 20))
+  (relationship (proposed ?a) (existing ?b) (other ?id))
+  (test (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented"))))
+  =>
+  (assert (validation-finding
+    (code "contradiction") (rule "VAL-CONTRADICTION")
+    (text "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+## VAL-IDENTITY-BASIS
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Which report establishes the claimed availability of a material record?
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-IDENTITY-BASIS
+  (declare (salience 70))
+  (field (key "identity_basis") (value "present"))
+  =>
+  (assert (validation-finding (code "identity_basis") (text "Which report establishes the claimed availability of a material record?")
+    (rule "VAL-IDENTITY-BASIS") (evidence "identity_basis") (priority 70))))
+```
+
+## VAL-PASSAGE-MISMATCH
+
+File: `backend/expert_system/rules/validation/rules.clp`
+
+Source: SYS-001. docs/KADS_MODEL.md.
+
+Cite the approved passage or register the other passage for separate review.
+
+Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
+
+```clips
+(defrule VAL-PASSAGE-MISMATCH
+  (declare (salience 70))
+  (field (key "passage_mismatch") (value "present"))
+  =>
+  (assert (validation-finding (code "passage_mismatch") (text "Cite the approved passage or register the other passage for separate review.")
+    (rule "VAL-PASSAGE-MISMATCH") (evidence "passage_mismatch") (priority 70))))
 ```

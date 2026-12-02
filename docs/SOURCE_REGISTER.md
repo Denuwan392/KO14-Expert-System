@@ -10,7 +10,7 @@ https://www.academia.edu/50004177/ANCIENT_IRON_SMELTING_TECHNOLOGY_AND_THE_SETTL
 
 ## SL-002 — In the footsteps of Ananda Coomaraswamy: Veralugasmankada and the archaeology and oral history of traditional iron smelting in Sri Lanka
 
-Gill Juleff, Paul Craddock and Tim Malim. 2009. Abstract (online posting 2021). 43(2), abstract.
+Gill Juleff, Paul Craddock and Tim Malim. 2009. Full article body inspected. p. 122, discussion of basal chamber; original issue 2009.
 
 https://hmsjournal.org/index.php/home/article/view/170
 
@@ -22,13 +22,13 @@ https://www.nature.com/articles/379060a0
 
 ## SL-004 — Crucible steelmaking in Sri Lanka
 
-M L Wayman and G Juleff. 1999. Abstract (online posting 2022). 33(1), abstract.
+M L Wayman and G Juleff. 1999. Full article body inspected. pp. 38, 41; Chisels and Wedge; Discussion of the tools.
 
 https://hmsjournal.org/index.php/home/article/view/303
 
 ## SL-005 — Mediaeval Sinhalese Art
 
-Ananda K Coomaraswamy. 1908. Digital transcription. Ch. XI c22.6–8.
+Ananda K Coomaraswamy. 1908. Digital transcription. Chapter XI, c22.6–8, c22.30, c22.35–36 and plate XLV.
 
 https://indike.org/pramana/ins.art.coomaraswamy-1908
 

@@ -132,6 +132,50 @@
     "path": null
   },
   {
+    "id": "HISTORICAL-007",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The examined tools differed in material evidence from the crucible ingot in the same collection.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "p. 41, Discussion of the tools",
+    "evidence": "The examined tools differed in material evidence from the crucible ingot in the same collection.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-008",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The authors distinguish remembered use of sand from a proposed lining for which direct evidence was lacking.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-002",
+    "section": "p. 122, discussion of the basal chamber",
+    "evidence": "The authors distinguish remembered use of sand from a proposed lining for which direct evidence was lacking.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
     "id": "INDIGENOUS-001",
     "category": "indigenous",
     "domain": "Sri Lankan hand implement assessment",
@@ -259,6 +303,94 @@
     "evidence_status": "source-verified",
     "review_status": "pending-review",
     "version": 1,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-007",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "De-keti is the term for sickles in the account of ordinary smiths.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-005",
+    "section": "XI, c22.35",
+    "evidence": "De-keti is the term for sickles in the account of ordinary smiths.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-008",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The author associates a smaller sickle form with reaping kurakkan.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-005",
+    "section": "XI, c22.36, plate XLV items 13–14",
+    "evidence": "The author associates a smaller sickle form with reaping kurakkan.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-009",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Gal-torapanaya identifies a boring instrument in the workshop inventory.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-005",
+    "section": "XI, c22.30, figure 91",
+    "evidence": "Gal-torapanaya identifies a boring instrument in the workshop inventory.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "INDIGENOUS-010",
+    "category": "indigenous",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The glossary uses yamanno for iron smelters.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-001",
+    "section": "Appendix A, Glossary I, yamanno",
+    "evidence": "The glossary uses yamanno for iron smelters.",
+    "knowledge_type": "documented experiential terminology",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null
