@@ -123,6 +123,39 @@ class Workflows:
     def regression(
         self, identifier: str, c: Candidate, old: Version, new: Version
     ) -> None:
+        if c.technical_conditions:
+            from app.services.technical import InvestigationInput, TechnicalEngine
+
+            engine = TechnicalEngine()
+            technical_case = InvestigationInput.model_validate(
+                {
+                    "task": c.technical_task,
+                    "scope": c.scope,
+                    "observations": dict(c.technical_conditions),
+                }
+            )
+            rule = "EXT-" + identifier
+            if not any(
+                f.rule == rule
+                for f in engine.consult(technical_case, new).recommendations
+            ):
+                raise Conflict("Technical activation regression failed")
+            for key in c.technical_conditions:
+                missing = technical_case.model_copy(deep=True)
+                missing.observations.pop(key)
+                if any(
+                    f.rule == rule for f in engine.consult(missing, new).recommendations
+                ):
+                    raise Conflict("Technical missing-evidence regression failed")
+            technical_case.scope = (
+                "normal" if c.scope == "synthetic-demo" else "synthetic-demo"
+            )
+            if any(
+                f.rule == rule
+                for f in engine.consult(technical_case, new).recommendations
+            ):
+                raise Conflict("Technical scope regression failed")
+            return
         if c.tool is None:
             raise Conflict("Missing implement scope")
         case = Case(tool=c.tool, scope=c.scope, observations=dict(c.conditions))

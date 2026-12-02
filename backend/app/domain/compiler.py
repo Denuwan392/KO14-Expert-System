@@ -15,6 +15,28 @@ ACTIONS = {
 
 def compile_rule(identifier: str, candidate: Candidate) -> str:
     c = Candidate.model_validate(candidate.model_dump())
+    if c.technical_conditions:
+        if not re.fullmatch(r"[a-f0-9]{32}", identifier) or c.conclusion not in {
+            "request_history",
+            "request_inspection",
+            "request_material_record",
+        }:
+            raise ValueError("Unsupported technical evidence request")
+        lhs = [f'(investigation (task "{c.technical_task}") (scope "{c.scope}"))']
+        lhs.extend(
+            f'(technical-input (key "{key}") (value "{value}"))'
+            for key, value in sorted(c.technical_conditions.items())
+        )
+        return (
+            f"; Purpose: request further technical evidence.\n"
+            "; Conditions: reviewed task, scope and finite predicates below.\n"
+            "; Consequence: evidence-request recommendation.\n"
+            "; Source: approved candidate source and review in the pinned version snapshot.\n"
+            "; Scope: existing evidence for ordinary components.\n"
+            f"(defrule EXT-{identifier}\n (declare (salience 15))\n "
+            + "\n ".join(lhs)
+            + f'\n => (assert (recommendation (code "{c.conclusion}") (rule "EXT-{identifier}") (text "{ACTIONS[c.conclusion]}") (priority 15))))'
+        )
     if (
         not re.fullmatch(r"[a-f0-9]{32}", identifier)
         or not c.tool

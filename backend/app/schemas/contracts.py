@@ -63,6 +63,39 @@ class Case(Answers):
 
 
 class Candidate(Contract):
+    technical_task: (
+        Literal[
+            "materials",
+            "indigenous",
+            "thermal",
+            "testing",
+            "quality",
+            "surface",
+            "failure",
+        ]
+        | None
+    ) = None
+    technical_conditions: dict[str, Literal["yes", "no"]] = Field(
+        default_factory=dict, max_length=12
+    )
+
+    domain_module: Literal[
+        "legacy", "materials", "indigenous", "thermal", "testing", "surface", "failure"
+    ] = "legacy"
+    technical_evidence: dict[
+        Literal[
+            "material_identity",
+            "property",
+            "method",
+            "unit",
+            "specification",
+            "period",
+            "locality",
+            "claim_evidence",
+        ],
+        Text,
+    ] = Field(default_factory=dict)
+
     category: Literal["evidence_request", "classification"] = "evidence_request"
     statement: Text
     scope: Scope = "normal"
@@ -81,6 +114,29 @@ class Candidate(Contract):
 
     @model_validator(mode="after")
     def disjoint_conditions(self):
+        if self.technical_conditions:
+            from app.services.technical import task_catalog
+
+            if (
+                not self.technical_task
+                or self.domain_module == "legacy"
+                or self.category != "evidence_request"
+                or self.conditions
+                or self.unless
+            ):
+                raise ValueError(
+                    "Technical productions need a selected task, evidence-request category and separate predicates"
+                )
+            expected = (
+                "testing" if self.technical_task == "quality" else self.technical_task
+            )
+            if self.domain_module != expected:
+                raise ValueError("Technical task and module disagree")
+            if self.technical_conditions.keys() - set(
+                task_catalog()["tasks"][self.technical_task]["fields"]
+            ):
+                raise ValueError("Unsupported technical predicate")
+
         if self.conclusion and (
             self.conclusion.startswith("identity_")
             != (self.category == "classification")

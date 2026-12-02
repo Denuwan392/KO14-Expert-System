@@ -1,0 +1,263 @@
+[
+  {
+    "id": "ACQ-MATERIALS-MATERIAL_IDENTITY",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"materials\"))",
+      "(field (key \"technical-material_identity\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented material identity for this materials knowledge claim.",
+    "explanation": "Provide documented material identity for this materials knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-MATERIALS-MATERIAL_IDENTITY\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"materials\"))\n  (field (key \"technical-material_identity\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"material_identity\") (text \"Provide documented material identity for this materials knowledge claim.\") (rule \"ACQ-MATERIALS-MATERIAL_IDENTITY\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-MATERIALS-CLAIM_EVIDENCE",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"materials\"))",
+      "(field (key \"technical-claim_evidence\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented claim evidence for this materials knowledge claim.",
+    "explanation": "Provide documented claim evidence for this materials knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-MATERIALS-CLAIM_EVIDENCE\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"materials\"))\n  (field (key \"technical-claim_evidence\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"claim_evidence\") (text \"Provide documented claim evidence for this materials knowledge claim.\") (rule \"ACQ-MATERIALS-CLAIM_EVIDENCE\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-INDIGENOUS-PERIOD",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"indigenous\"))",
+      "(field (key \"technical-period\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented period for this indigenous knowledge claim.",
+    "explanation": "Provide documented period for this indigenous knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-INDIGENOUS-PERIOD\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"indigenous\"))\n  (field (key \"technical-period\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"period\") (text \"Provide documented period for this indigenous knowledge claim.\") (rule \"ACQ-INDIGENOUS-PERIOD\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-INDIGENOUS-LOCALITY",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"indigenous\"))",
+      "(field (key \"technical-locality\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented locality for this indigenous knowledge claim.",
+    "explanation": "Provide documented locality for this indigenous knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-INDIGENOUS-LOCALITY\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"indigenous\"))\n  (field (key \"technical-locality\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"locality\") (text \"Provide documented locality for this indigenous knowledge claim.\") (rule \"ACQ-INDIGENOUS-LOCALITY\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-INDIGENOUS-CLAIM_EVIDENCE",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"indigenous\"))",
+      "(field (key \"technical-claim_evidence\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented claim evidence for this indigenous knowledge claim.",
+    "explanation": "Provide documented claim evidence for this indigenous knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-INDIGENOUS-CLAIM_EVIDENCE\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"indigenous\"))\n  (field (key \"technical-claim_evidence\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"claim_evidence\") (text \"Provide documented claim evidence for this indigenous knowledge claim.\") (rule \"ACQ-INDIGENOUS-CLAIM_EVIDENCE\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-THERMAL-MATERIAL_IDENTITY",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"thermal\"))",
+      "(field (key \"technical-material_identity\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented material identity for this thermal knowledge claim.",
+    "explanation": "Provide documented material identity for this thermal knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-THERMAL-MATERIAL_IDENTITY\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"thermal\"))\n  (field (key \"technical-material_identity\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"material_identity\") (text \"Provide documented material identity for this thermal knowledge claim.\") (rule \"ACQ-THERMAL-MATERIAL_IDENTITY\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-THERMAL-PROPERTY",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"thermal\"))",
+      "(field (key \"technical-property\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented property for this thermal knowledge claim.",
+    "explanation": "Provide documented property for this thermal knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-THERMAL-PROPERTY\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"thermal\"))\n  (field (key \"technical-property\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"property\") (text \"Provide documented property for this thermal knowledge claim.\") (rule \"ACQ-THERMAL-PROPERTY\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-THERMAL-CLAIM_EVIDENCE",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"thermal\"))",
+      "(field (key \"technical-claim_evidence\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented claim evidence for this thermal knowledge claim.",
+    "explanation": "Provide documented claim evidence for this thermal knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-THERMAL-CLAIM_EVIDENCE\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"thermal\"))\n  (field (key \"technical-claim_evidence\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"claim_evidence\") (text \"Provide documented claim evidence for this thermal knowledge claim.\") (rule \"ACQ-THERMAL-CLAIM_EVIDENCE\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-TESTING-METHOD",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"testing\"))",
+      "(field (key \"technical-method\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented method for this testing knowledge claim.",
+    "explanation": "Provide documented method for this testing knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-TESTING-METHOD\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"testing\"))\n  (field (key \"technical-method\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"method\") (text \"Provide documented method for this testing knowledge claim.\") (rule \"ACQ-TESTING-METHOD\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-TESTING-UNIT",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"testing\"))",
+      "(field (key \"technical-unit\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented unit for this testing knowledge claim.",
+    "explanation": "Provide documented unit for this testing knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-TESTING-UNIT\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"testing\"))\n  (field (key \"technical-unit\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"unit\") (text \"Provide documented unit for this testing knowledge claim.\") (rule \"ACQ-TESTING-UNIT\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-TESTING-SPECIFICATION",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"testing\"))",
+      "(field (key \"technical-specification\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented specification for this testing knowledge claim.",
+    "explanation": "Provide documented specification for this testing knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-TESTING-SPECIFICATION\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"testing\"))\n  (field (key \"technical-specification\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"specification\") (text \"Provide documented specification for this testing knowledge claim.\") (rule \"ACQ-TESTING-SPECIFICATION\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-TESTING-CLAIM_EVIDENCE",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"testing\"))",
+      "(field (key \"technical-claim_evidence\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented claim evidence for this testing knowledge claim.",
+    "explanation": "Provide documented claim evidence for this testing knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-TESTING-CLAIM_EVIDENCE\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"testing\"))\n  (field (key \"technical-claim_evidence\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"claim_evidence\") (text \"Provide documented claim evidence for this testing knowledge claim.\") (rule \"ACQ-TESTING-CLAIM_EVIDENCE\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-SURFACE-METHOD",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"surface\"))",
+      "(field (key \"technical-method\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented method for this surface knowledge claim.",
+    "explanation": "Provide documented method for this surface knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-SURFACE-METHOD\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"surface\"))\n  (field (key \"technical-method\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"method\") (text \"Provide documented method for this surface knowledge claim.\") (rule \"ACQ-SURFACE-METHOD\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-SURFACE-UNIT",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"surface\"))",
+      "(field (key \"technical-unit\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented unit for this surface knowledge claim.",
+    "explanation": "Provide documented unit for this surface knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-SURFACE-UNIT\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"surface\"))\n  (field (key \"technical-unit\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"unit\") (text \"Provide documented unit for this surface knowledge claim.\") (rule \"ACQ-SURFACE-UNIT\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-SURFACE-SPECIFICATION",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"surface\"))",
+      "(field (key \"technical-specification\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented specification for this surface knowledge claim.",
+    "explanation": "Provide documented specification for this surface knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-SURFACE-SPECIFICATION\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"surface\"))\n  (field (key \"technical-specification\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"specification\") (text \"Provide documented specification for this surface knowledge claim.\") (rule \"ACQ-SURFACE-SPECIFICATION\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-FAILURE-MATERIAL_IDENTITY",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"failure\"))",
+      "(field (key \"technical-material_identity\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented material identity for this failure knowledge claim.",
+    "explanation": "Provide documented material identity for this failure knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-FAILURE-MATERIAL_IDENTITY\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"failure\"))\n  (field (key \"technical-material_identity\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"material_identity\") (text \"Provide documented material identity for this failure knowledge claim.\") (rule \"ACQ-FAILURE-MATERIAL_IDENTITY\") (priority 45))))"
+  },
+  {
+    "id": "ACQ-FAILURE-CLAIM_EVIDENCE",
+    "category": "acquisition",
+    "conditions": [
+      "(field (key \"domain-module\") (value \"failure\"))",
+      "(field (key \"technical-claim_evidence\") (value \"missing\"))"
+    ],
+    "conclusion": "Provide documented claim evidence for this failure knowledge claim.",
+    "explanation": "Provide documented claim evidence for this failure knowledge claim.",
+    "source_id": "SYS-001",
+    "path": "expert_system/technical/acquisition.clp",
+    "code": "(defrule ACQ-FAILURE-CLAIM_EVIDENCE\n  (declare (salience 45))\n  (field (key \"domain-module\") (value \"failure\"))\n  (field (key \"technical-claim_evidence\") (value \"missing\"))\n  =>\n  (assert (validation-finding (code \"claim_evidence\") (text \"Provide documented claim evidence for this failure knowledge claim.\") (rule \"ACQ-FAILURE-CLAIM_EVIDENCE\") (priority 45))))"
+  },
+  {
+    "id": "VAL-TECH-METHOD-UNIT",
+    "category": "validation",
+    "path": "expert_system/technical/acquisition.clp",
+    "conditions": [
+      "(field (key \"technical-method\") (value ?m))",
+      "(field (key \"technical-unit\") (value ?u))",
+      "(not (method-unit (method ?m) (unit ?u)))"
+    ],
+    "conclusion": "The declared method and unit are not a supported pair. Identify the method and unit from the original report.",
+    "explanation": "The declared method and unit are not a supported pair. Identify the method and unit from the original report.",
+    "source_id": "SYS-001",
+    "code": "(defrule VAL-TECH-METHOD-UNIT\n  (declare (salience 70))\n  (field (key \"technical-method\") (value ?m))\n  (field (key \"technical-unit\") (value ?u))\n  (not (method-unit (method ?m) (unit ?u)))\n  =>\n  (assert (validation-finding (code \"val-tech-method-unit\") (rule \"VAL-TECH-METHOD-UNIT\") (text \"The declared method and unit are not a supported pair. Identify the method and unit from the original report.\") (priority 70))))"
+  },
+  {
+    "id": "VAL-TECH-HISTORICAL-SCOPE",
+    "category": "validation",
+    "path": "expert_system/technical/acquisition.clp",
+    "conditions": [
+      "(field (key \"technical-period\") (value \"historical\"))",
+      "(field (key \"domain-module\") (value ?m&~\"indigenous\"))"
+    ],
+    "conclusion": "A historical observation needs an explicit applicability review before it supports a present engineering claim.",
+    "explanation": "A historical observation needs an explicit applicability review before it supports a present engineering claim.",
+    "source_id": "SYS-001",
+    "code": "(defrule VAL-TECH-HISTORICAL-SCOPE\n  (declare (salience 70))\n  (field (key \"technical-period\") (value \"historical\"))\n  (field (key \"domain-module\") (value ?m&~\"indigenous\"))\n  =>\n  (assert (validation-finding (code \"val-tech-historical-scope\") (rule \"VAL-TECH-HISTORICAL-SCOPE\") (text \"A historical observation needs an explicit applicability review before it supports a present engineering claim.\") (priority 70))))"
+  },
+  {
+    "id": "VAL-TECH-ORIGIN-CLAIM",
+    "category": "validation",
+    "path": "expert_system/technical/acquisition.clp",
+    "conditions": [
+      "(field (key \"statement\") (value ?s))",
+      "(test (or (str-index \"uniquely sri lankan\" ?s) (str-index \"superior\" ?s)))"
+    ],
+    "conclusion": "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.",
+    "explanation": "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.",
+    "source_id": "SYS-001",
+    "code": "(defrule VAL-TECH-ORIGIN-CLAIM\n  (declare (salience 70))\n  (field (key \"statement\") (value ?s))\n  (test (or (str-index \"uniquely sri lankan\" ?s) (str-index \"superior\" ?s)))\n  =>\n  (assert (validation-finding (code \"val-tech-origin-claim\") (rule \"VAL-TECH-ORIGIN-CLAIM\") (text \"Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.\") (priority 70))))"
+  }
+]

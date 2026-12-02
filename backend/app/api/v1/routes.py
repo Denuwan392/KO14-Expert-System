@@ -8,7 +8,7 @@ from fastapi.responses import PlainTextResponse
 from fastapi.security import APIKeyHeader
 
 from app.database.runtime import transaction
-from app.domain.catalog import rules
+from app.domain.catalog import rules, technical_rules
 from app.domain.compiler import compile_rule
 from app.inference.engine import ClipsEngine
 from app.repositories.store import Missing
@@ -124,6 +124,11 @@ def extension_rules(active: Version) -> dict[str, Rule]:
             conditions=[
                 f"tool={c.tool}",
                 f"scope={c.scope}",
+                *([f"technical_task={c.technical_task}"] if c.technical_task else []),
+                *(
+                    f"{key}={value}"
+                    for key, value in sorted(c.technical_conditions.items())
+                ),
                 *(f"{a}={b}" for a, b in sorted(c.conditions.items())),
                 *(f"unless {a}={b}" for a, b in sorted(c.unless.items())),
             ],
@@ -142,10 +147,15 @@ def extensions(s: Svc) -> list[Record]:
         Record(
             id="EXT-" + k,
             category="approved",
-            domain=str(c.tool),
+            domain=c.technical_task or str(c.tool),
             conditions=[
                 f"tool={c.tool}",
                 f"scope={c.scope}",
+                *([f"technical_task={c.technical_task}"] if c.technical_task else []),
+                *(
+                    f"{key}={value}"
+                    for key, value in sorted(c.technical_conditions.items())
+                ),
                 *(f"{a}={b}" for a, b in sorted(c.conditions.items())),
                 *(f"unless {a}={b}" for a, b in sorted(c.unless.items())),
             ],
@@ -187,7 +197,7 @@ def record(id: str, s: Svc) -> Record:
 
 @router.get("/rules")
 def catalog(s: Svc, offset: Offset = 0, limit: Limit = 50) -> list[Rule]:
-    return list((rules() | extension_rules(s.current())).values())[
+    return list((rules() | technical_rules() | extension_rules(s.current())).values())[
         offset : offset + limit
     ]
 
@@ -195,7 +205,7 @@ def catalog(s: Svc, offset: Offset = 0, limit: Limit = 50) -> list[Rule]:
 @router.get("/rules/{id}")
 def rule(id: str, s: Svc, version: int | None = None) -> Rule:
     active = s.version(version) if version is not None else s.current()
-    item = (rules(active.release) | extension_rules(active)).get(id)
+    item = (rules(active.release) | technical_rules() | extension_rules(active)).get(id)
     if not item:
         raise Missing("Unknown rule identifier")
     return item
@@ -308,3 +318,55 @@ def approve_source(id: str, payload: Decision, s: Svc) -> SourceReview:
 @router.post("/review/sources/{id}/reject", dependencies=[Depends(admin)])
 def reject_source(id: str, payload: Decision, s: Svc) -> SourceReview:
     return s.review_source(id, False, payload.reason)
+
+
+from app.services.technical import (
+    Investigation,
+    InvestigationInput,
+    TechnicalEngine,
+    create_investigation,
+    task_catalog,
+)
+
+
+@router.get("/technical/tasks")
+def technical_tasks() -> dict:
+    return task_catalog()
+
+
+@router.post("/technical/consultations", status_code=201)
+def technical_start(payload: InvestigationInput, s: Svc) -> Investigation:
+    return create_investigation(payload, s)
+
+
+@router.get("/technical/consultations/{id}")
+def technical_read(id: str, s: Svc) -> Investigation:
+    return s.store.get("investigation", id, Investigation)
+
+
+@router.post("/technical/consultations/{id}/answers")
+def technical_answer(id: str, payload: InvestigationInput, s: Svc) -> Investigation:
+    row = s.store.get("investigation", id, Investigation)
+    if (payload.task, payload.component, payload.scope) != (
+        row.request.task,
+        row.request.component,
+        row.request.scope,
+    ):
+        from app.repositories.store import Conflict
+
+        raise Conflict("Task and component scope are fixed for an investigation")
+    row.request = payload
+    row.result = TechnicalEngine().consult(payload, s.version(row.version))
+    s.store.put("investigation", id, row)
+    return row
+
+
+@router.get("/technical/rules")
+def technical_rule_list() -> list[dict]:
+    import json
+
+    from app.services.technical import ROOT
+
+    return json.loads((ROOT / "catalog.json").read_text()) + json.loads(
+        (ROOT / "acquisition.json").read_text()
+    )

@@ -33,7 +33,9 @@ class Inference(Protocol):
 
 
 def predicates(c: Candidate) -> dict[str, str]:
-    required: dict[str, str] = {k: v for k, v in c.conditions.items()}
+    required: dict[str, str] = {
+        k: v for k, v in (c.technical_conditions or c.conditions).items()
+    }
     required.update(
         {key: "no" if value == "yes" else "yes" for key, value in c.unless.items()}
     )
@@ -42,8 +44,9 @@ def predicates(c: Candidate) -> dict[str, str]:
 
 def predicate_extent(candidate: Candidate, active: Candidate) -> str | None:
     if (
-        (candidate.tool, candidate.scope) != (active.tool, active.scope)
-        or not candidate.conditions
+        (candidate.tool, candidate.scope, candidate.technical_task)
+        != (active.tool, active.scope, active.technical_task)
+        or not (candidate.conditions or candidate.technical_conditions)
         or not candidate.conclusion
     ):
         return None
@@ -63,7 +66,12 @@ class ClipsEngine:
     def __init__(self, limit: int = 128):
         self.limit = limit
 
-    def environment(self, version: Version, legacy: bool = False) -> Any:
+    def environment(
+        self,
+        version: Version,
+        legacy: bool = False,
+        technical_acquisition: bool = False,
+    ) -> Any:
         env = clips.Environment()
         env.strategy = clips.Strategy.BREADTH
         paths = json.loads((SHELL / "manifest.json").read_text(encoding="utf-8"))[
@@ -72,7 +80,10 @@ class ClipsEngine:
         for path in ["releases/phase1.clp"] if legacy else paths:
             env.load(str(SHELL / path))
         for identifier, candidate in sorted(version.entries.items()):
-            env.build(compile_rule(identifier, candidate))
+            if not candidate.technical_conditions:
+                env.build(compile_rule(identifier, candidate))
+        if technical_acquisition:
+            env.load(str(SHELL / "technical/acquisition.clp"))
         env.reset()
         if not legacy:
             uses = json.loads(
@@ -155,7 +166,9 @@ class ClipsEngine:
         return result
 
     def acquire(self, c: Candidate, version: Version) -> Result:
-        env = self.environment(version)
+        env = self.environment(
+            version, technical_acquisition=c.domain_module != "legacy"
+        )
 
         env.find_template("knowledge-candidate").assert_fact(
             tool=c.tool or "", scope=c.scope, signature="", action=c.conclusion or ""
@@ -172,8 +185,35 @@ class ClipsEngine:
                     existing=active.conclusion,
                     other="EXT-" + key,
                 )
+        additional_sources = {}
+        if c.domain_module != "legacy":
+            catalog = json.loads((SHELL / "technical/acquisition.json").read_text())
+            for field_name in (
+                "material_identity",
+                "property",
+                "method",
+                "unit",
+                "specification",
+                "period",
+                "locality",
+                "claim_evidence",
+            ):
+                if not c.technical_evidence.get(field_name):
+                    env.find_template("field").assert_fact(
+                        key="technical-" + field_name, value="missing"
+                    )
+            env.find_template("field").assert_fact(
+                key="domain-module", value=c.domain_module
+            )
+            for field_name, value in c.technical_evidence.items():
+                env.find_template("field").assert_fact(
+                    key="technical-" + field_name, value=value.strip().casefold()
+                )
+            additional_sources = {r["id"]: r["source_id"] for r in catalog}
         field = env.find_template("field")
         for key, value in c.model_dump().items():
+            if c.technical_conditions and key in {"tool", "conditions"}:
+                continue
             if not value:
                 field.assert_fact(key=key, value="missing")
         if (
@@ -211,11 +251,13 @@ class ClipsEngine:
             field.assert_fact(key="passage_mismatch", value="present")
         if c.source_id:
             field.assert_fact(key="citation", value=c.source_id)
-        result = self.evaluate(env, version)
+        result = self.evaluate(env, version, additional_sources)
         result.limitations = "Structured and lexical checks only. A reviewer must inspect the cited evidence and applicability."
         return result
 
-    def evaluate(self, env: Any, version: Version) -> Result:
+    def evaluate(
+        self, env: Any, version: Version, rule_sources: dict[str, str] | None = None
+    ) -> Result:
         trace: list[Step] = []
         fact_text = {f.index: str(f) for f in env.facts()}
         premises: dict[int, list[str]] = {}
@@ -252,6 +294,7 @@ class ClipsEngine:
             "preexisting_damage": "contributing_condition",
             "iron_corrosion": "possible_mechanism",
         }
+        origins.update(rule_sources or {})
         output: dict[str, list[Finding]] = {}
         for fact in env.facts():
             kind = fact.template.name

@@ -38,13 +38,25 @@ def rules(release: int = 2) -> dict[str, Rule]:
 
 
 @lru_cache
+def technical_rules() -> dict[str, Rule]:
+    root = SHELL / "technical"
+    catalog = json.loads((root / "catalog.json").read_text()) + json.loads(
+        (root / "acquisition.json").read_text()
+    )
+    return {
+        row["id"]: Rule(**row, locator=sources()[row["source_id"]].section)
+        for row in catalog
+    }
+
+
+@lru_cache
 def records() -> dict[str, Record]:
     items = [
         Record(**r)
         for path in sorted(KB.glob("*/records.json"))
         for r in json.loads(path.read_text(encoding="utf-8"))
     ]
-    for rule in rules().values():
+    for rule in (rules() | technical_rules()).values():
         items.append(
             Record(
                 id=rule.id,
@@ -67,7 +79,7 @@ def records() -> dict[str, Record]:
                 knowledge_type="project inference strategy",
                 evidence_status="inferred",
                 review_status="approved",
-                version=1,
+                version=3 if rule.id in technical_rules() else 1,
                 explanation=rule.explanation,
                 rule_id=rule.id,
                 path=rule.path,
