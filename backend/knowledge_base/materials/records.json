@@ -1,0 +1,144 @@
+[
+  {
+    "id": "MAT-IDENTITY-GAP-RECORD",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"documentation\") (value \"no\"))"
+    ],
+    "conclusion": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "pp. 38, 41; Chisels and Wedge; Discussion of the tools",
+    "evidence": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-COMPOSITION-LINK-RECORD",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"composition\") (value \"yes\"))",
+      "(technical-input (key \"provenance\") (value \"yes\"))"
+    ],
+    "conclusion": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "pp. 38, 41; Chisels and Wedge; Discussion of the tools",
+    "evidence": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-CONFLICT-RECORD",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"materials\"))",
+      "(technical-input (key \"conflicting_records\") (value \"yes\"))"
+    ],
+    "conclusion": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SYS-001",
+    "section": "docs/KADS_MODEL.md",
+    "evidence": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-FACT-COLLECTION",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The analysed smithing tools differed from the crucible steel associated with their collection.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "Discussion of the tools, p.41",
+    "evidence": "The analysed smithing tools differed from the crucible steel associated with their collection.",
+    "knowledge_type": "documented scientific or laboratory fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-FACT-SURFACE-CORE",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Some components require a hard surface for wear resistance together with a tough core for shock resistance.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-008",
+    "section": "Surface hardening discussion, paragraph beginning There are some applications",
+    "evidence": "Some components require a hard surface for wear resistance together with a tough core for shock resistance.",
+    "knowledge_type": "scientific principle",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-FACT-GRAPHITE",
+    "category": "materials",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The source distinguishes grey iron with flake graphite from spheroidal graphite cast iron and discusses their different mechanical implications.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-009",
+    "section": "Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron",
+    "evidence": "Graphite morphology is considered alongside the matrix and composition.",
+    "knowledge_type": "scientific principle",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
+    "rule_id": null,
+    "path": null
+  }
+]

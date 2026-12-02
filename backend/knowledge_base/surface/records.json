@@ -1,0 +1,125 @@
+[
+  {
+    "id": "SUR-ROUGHNESS-RECORD",
+    "category": "surface",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"roughness_parameter\") (value \"yes\"))"
+    ],
+    "conclusion": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-005",
+    "section": "Appendix A pp.1–3, Measurement Conditions and Sources of Uncertainty; Table 1",
+    "evidence": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SUR-CORROSION-RECORD",
+    "category": "surface",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"corrosion\") (value \"yes\"))"
+    ],
+    "conclusion": "Electrochemical surface deterioration remains possible; examine exposure and material evidence.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-002",
+    "section": "17.6 Corrosion",
+    "evidence": "Electrochemical surface deterioration remains possible; examine exposure and material evidence.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Electrochemical surface deterioration remains possible; examine exposure and material evidence.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SUR-ABRASION-RECORD",
+    "category": "surface",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(technical-input (key \"abrasion\") (value \"yes\"))"
+    ],
+    "conclusion": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SYS-001",
+    "section": "docs/KADS_MODEL.md",
+    "evidence": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SUR-DIFFERENTIATE-RECORD",
+    "category": "surface",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"surface\"))",
+      "(hypothesis (code \"corrosion_possible\"))",
+      "(hypothesis (code \"abrasion_possible\"))"
+    ],
+    "conclusion": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SYS-001",
+    "section": "docs/KADS_MODEL.md",
+    "evidence": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "SUR-FACT-CONDITIONS",
+    "category": "surface",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "Surface roughness measurement depends on filtering, stylus geometry and measurement uncertainty.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-005",
+    "section": "Appendix A pp.1–3",
+    "evidence": "Surface roughness measurement depends on filtering, stylus geometry and measurement uncertainty.",
+    "knowledge_type": "documented scientific or laboratory fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.",
+    "rule_id": null,
+    "path": null
+  }
+]

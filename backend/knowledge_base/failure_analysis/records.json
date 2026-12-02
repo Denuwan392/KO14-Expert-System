@@ -1,0 +1,78 @@
+[
+  {
+    "id": "FAIL-CRACK-RECORD",
+    "category": "failure_analysis",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(technical-input (key \"crack\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SYS-001",
+    "section": "docs/KADS_MODEL.md",
+    "evidence": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "FAIL-DEFORMATION-RECORD",
+    "category": "failure_analysis",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(technical-input (key \"deformation\") (value \"yes\"))"
+    ],
+    "conclusion": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SYS-001",
+    "section": "docs/KADS_MODEL.md",
+    "evidence": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "FAIL-CAUSE-GAP-RECORD",
+    "category": "failure_analysis",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [
+      "(investigation (task \"failure\"))",
+      "(hypothesis)",
+      "(technical-input (key \"process_records\") (value \"no\"))"
+    ],
+    "conclusion": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.",
+    "alternatives": [],
+    "constraints": [
+      "Interpretation of existing evidence for ordinary components"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "pp. 38, 41; Chisels and Wedge; Discussion of the tools",
+    "evidence": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.",
+    "knowledge_type": "inferred knowledge",
+    "evidence_status": "inferred",
+    "review_status": "pending-review",
+    "version": 3,
+    "explanation": "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.",
+    "rule_id": null,
+    "path": null
+  }
+]

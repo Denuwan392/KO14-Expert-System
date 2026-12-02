@@ -160,5 +160,95 @@
     "url": "https://dspace.lib.seu.ac.lk/server/api/core/bitstreams/41c8d140-c2d7-4570-8b77-ba03540243e9/content",
     "access": "Full article/report body inspected",
     "section": "Description of different hoe types used in the study, Table 1, pp. 205–206"
+  },
+  {
+    "id": "SCI-004",
+    "title": "Rockwell Hardness Measurement of Metallic Materials",
+    "author": "Samuel R. Low",
+    "year": 2001,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-5.pdf",
+    "access": "Full guide inspected",
+    "section": "§2.3–2.4; §3.4.11, printed p.36"
+  },
+  {
+    "id": "SCI-005",
+    "title": "Surface Roughness and Step Height Calibrations",
+    "author": "T. V. Vorburger and colleagues",
+    "year": 2014,
+    "url": "https://www.nist.gov/system/files/documents/pml/div683/grp02/nistsurfcalib.pdf",
+    "access": "Full nine-page calibration appendix inspected",
+    "section": "Appendix A pp.1–3, Measurement Conditions and Sources of Uncertainty; Table 1"
+  },
+  {
+    "id": "SL-010",
+    "title": "Cultural Materials Analysis Laboratory",
+    "author": "PGIAR University of Kelaniya",
+    "year": null,
+    "url": "https://pgiar.kln.ac.lk/uniits-laboratory/cultural-materials-analysis-laboratory",
+    "access": "Institutional services content inspected",
+    "section": "Structural and Morphological Analysis; Compositional Characterization"
+  },
+  {
+    "id": "SL-011",
+    "title": "Iron Technology in Sri Lanka",
+    "author": "Sudharshan Seneviratne",
+    "year": 1985,
+    "url": "https://ir.lib.pdn.ac.lk/items/a28ff2c7-56c2-4f31-9c11-d045d039a952",
+    "access": "Metadata inspected; PDF inaccessible",
+    "section": "No operational extraction"
+  },
+  {
+    "id": "SL-012",
+    "title": "Reading the archaeometallurgical findings of Yodhawewa site",
+    "author": "W.M.T.B. Wijepala, S.M. Young and H. Ishiga",
+    "year": 2022,
+    "url": "https://archive.cmb.ac.lk/bitstreams/c2cea67c-f490-48fa-a521-6a265ff620ad/download",
+    "access": "Full text inspected",
+    "section": "§3 Methods; discussion of artefact comparison"
+  },
+  {
+    "id": "SL-013",
+    "title": "National Instrument Database: Metal",
+    "author": "National Science Foundation Sri Lanka",
+    "year": null,
+    "url": "https://nid.nsf.gov.lk/eproduct_metal",
+    "access": "Directory entries inspected",
+    "section": "University of Peradeniya CROC Lab entry"
+  },
+  {
+    "id": "SCI-006",
+    "title": "Tempered Martensite",
+    "author": "H.K.D.H. Bhadeshia",
+    "year": null,
+    "url": "https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html",
+    "section": "Introduction; secondary hardening and temper embrittlement discussions",
+    "access": "Accessible technical content inspected; no full standards or handbook access claimed"
+  },
+  {
+    "id": "SCI-007",
+    "title": "Tensile Testing and Stress Strain Properties of Steel",
+    "author": "J.T. Germaine, MIT",
+    "year": 2004,
+    "url": "https://ocw.mit.edu/courses/1-103-civil-engineering-materials-laboratory-spring-2004/e9253657127a6630f10b61b392b1d2d9_lab_2.pdf",
+    "section": "Overview p.1; definitions pp.3–4",
+    "access": "Accessible technical content inspected; no full standards or handbook access claimed"
+  },
+  {
+    "id": "SCI-008",
+    "title": "Subject Guide: Heat Treating",
+    "author": "ASM International",
+    "year": null,
+    "url": "https://www.asminternational.org/wp-content/uploads/files_main/pdf/ASM%20Subject%20Guide_HeatTreating.pdf",
+    "section": "Surface hardening discussion, paragraph beginning There are some applications",
+    "access": "Accessible technical content inspected; no full standards or handbook access claimed"
+  },
+  {
+    "id": "SCI-009",
+    "title": "Cast Irons",
+    "author": "Miguel Angel Yescas-Gonzalez and H.K.D.H. Bhadeshia",
+    "year": null,
+    "url": "https://www.phase-trans.msm.cam.ac.uk/2001/adi/cast.iron.html",
+    "access": "Technical article body inspected",
+    "section": "Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron"
   }
 ]
