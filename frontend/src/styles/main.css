@@ -128,13 +128,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.15rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.1rem;
   font-family: "Inter", "Noto Sans Sinhala", sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--radius-sm, 3px);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -222,10 +223,11 @@ body {
 .select,
 .textarea {
   width: 100%;
-  padding: 0.55rem 0.8rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--radius-sm, 3px);
   color: var(--text);
   font-family: "Inter", "Noto Sans Sinhala", sans-serif;
   font-size: 0.875rem;
@@ -551,6 +553,89 @@ body {
 }
 @media (max-width: 600px) {
   .domain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Standardized form, segmented control, tab-bar and setup layout primitives */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: var(--space-1, 4px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 4px);
+}
+.segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 3px);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.segmented-btn:hover {
+  color: var(--text);
+}
+.segmented-btn[aria-pressed="true"],
+.segmented-btn.active {
+  background: var(--bronze);
+  color: #101215;
+  border-color: var(--bronze);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.form-hint {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.meta-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  border-bottom: 1px solid var(--border);
+}
+.tab-bar .tab {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-6, 24px);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .setup-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

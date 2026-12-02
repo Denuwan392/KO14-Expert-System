@@ -6,7 +6,7 @@ export function modeControl(expert, change, locale = getLocale()) {
   return el(
     "div",
     {
-      class: "no-print inline-flex rounded border border-[var(--border)] p-1",
+      class: "no-print segmented",
       role: "group",
       "aria-label": label("report", locale),
     },
@@ -14,7 +14,8 @@ export function modeControl(expert, change, locale = getLocale()) {
       el(
         "button",
         {
-          class: `btn !py-1 ${expert === value ? "btn-primary" : "btn-ghost"}`,
+          type: "button",
+          class: `segmented-btn ${expert === value ? "active" : ""}`,
           "aria-pressed": String(expert === value),
           onclick: () => change(value),
         },

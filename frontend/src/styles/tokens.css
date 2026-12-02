@@ -1,4 +1,11 @@
 :root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
   --bg: #101215;
   --surface: #171B20;
   --surface-2: #20242A;
