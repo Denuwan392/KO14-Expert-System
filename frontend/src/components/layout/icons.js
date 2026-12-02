@@ -1,0 +1,125 @@
+import {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookMarked,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Circle,
+  ClipboardCheck,
+  Copy,
+  Cpu,
+  Database,
+  Download,
+  ExternalLink,
+  FileCode,
+  FileCode2,
+  FileText,
+  Flame,
+  FlaskConical,
+  GitBranch,
+  HelpCircle,
+  KeyRound,
+  Languages,
+  LayoutDashboard,
+  Maximize2,
+  Menu,
+  Microscope,
+  Moon,
+  Mountain,
+  Network,
+  Pause,
+  Play,
+  Plus,
+  Presentation,
+  Printer,
+  RotateCcw,
+  Search,
+  Send,
+  SkipBack,
+  SkipForward,
+  Stethoscope,
+  Sun,
+  X,
+  createIcons,
+} from "lucide";
+
+const ICON_SET = {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookMarked,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Circle,
+  ClipboardCheck,
+  Copy,
+  Cpu,
+  Database,
+  Download,
+  ExternalLink,
+  FileCode,
+  FileCode2,
+  FileText,
+  Flame,
+  FlaskConical,
+  GitBranch,
+  HelpCircle,
+  KeyRound,
+  Languages,
+  LayoutDashboard,
+  Maximize2,
+  Menu,
+  Microscope,
+  Moon,
+  Mountain,
+  Network,
+  Pause,
+  Play,
+  Plus,
+  Presentation,
+  Printer,
+  RotateCcw,
+  Search,
+  Send,
+  SkipBack,
+  SkipForward,
+  Stethoscope,
+  Sun,
+  X,
+};
+
+export function refreshIcons(root = document) {
+  createIcons({ icons: ICON_SET, nameAttr: "data-lucide", attrs: {}, root });
+}
+
+export function ko14LogoSvg(size = 24) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("viewBox", "0 0 64 64");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `
+    <path d="M14 52 L32 10 L50 52 Z" stroke="var(--bronze)" stroke-width="2.2" fill="none"/>
+    <path d="M22 52 L32 26 L42 52" stroke="var(--bronze-light)" stroke-width="1.8" fill="none"/>
+    <circle cx="32" cy="38" r="2.8" fill="var(--bronze)"/>
+  `;
+  return svg;
+}

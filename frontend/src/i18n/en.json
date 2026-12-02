@@ -1,0 +1,134 @@
+{
+  "app": {
+    "name": "KO14",
+    "subtitle": "Indigenous Engineering Intelligence",
+    "tagline": "Ancient roots. Living knowledge. Modern reasoning.",
+    "academicTitle": "KO14: An Explainable Expert System for Tacit Knowledge Acquisition and Representation — A Case Study of Sri Lankan Traditional Blacksmithing",
+    "disclaimer": "Preliminary evidence assessment for ordinary hand implements only. Material grade, repairability, and fitness for use require independent professional inspection."
+  },
+  "landing": {
+    "navOrigin": "Origin",
+    "navProblem": "Problem",
+    "navSolution": "Solution",
+    "navMethod": "Method",
+    "navTech": "Technology",
+    "enterWorkspace": "Enter Workspace",
+    "heroLine1": "Ancient roots.",
+    "heroLine2": "Living knowledge.",
+    "heroLine3": "Modern reasoning.",
+    "heroSub": "An explainable Expert System inspired by Sri Lanka's metallurgical heritage, representing documented indigenous terminology and materials-science principles in inspectable CLIPS reasoning.",
+    "startConsult": "Start Expert Consultation",
+    "exploreArch": "Explore Knowledge Architecture",
+    "readOrigin": "Read the origin",
+    "exitToLanding": "Exit to landing"
+  },
+  "nav": {
+    "groupWorkspace": "Workspace",
+    "groupKnowledge": "Knowledge",
+    "groupResearch": "Research",
+    "dashboard": "Overview",
+    "consultation": "Expert Consultation",
+    "acquisition": "Knowledge Acquisition",
+    "inference": "Inference Laboratory",
+    "knowledge": "Knowledge Repository",
+    "rules": "Rule Explorer",
+    "sources": "Sources & Evidence",
+    "review": "Knowledge Review",
+    "evaluation": "Evaluation & Demo",
+    "methodology": "Project Methodology"
+  },
+  "common": {
+    "loading": "Loading from backend...",
+    "error": "Error",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "exportJson": "Export JSON",
+    "printReport": "Print Report",
+    "theme": "Theme",
+    "language": "Language",
+    "searchPlaceholder": "Search rules, knowledge, sources...",
+    "backendConnected": "Live CLIPS",
+    "backendOffline": "Offline",
+    "version": "Version",
+    "scope": "Scope",
+    "source": "Source",
+    "rule": "Rule",
+    "noData": "No records available."
+  },
+  "dashboard": {
+    "title": "Engineering Intelligence Workspace",
+    "subtitle": "Connected to the FastAPI + CLIPS symbolic reasoning core. All statistics reflect live backend records.",
+    "loadedRules": "Production Rules",
+    "knowledgeRecords": "Knowledge Records",
+    "registeredSources": "Registered Sources",
+    "activeVersion": "Active Knowledge Version",
+    "recentConsultations": "Recent Consultation Sessions",
+    "noSessions": "No consultation sessions recorded in this browser yet."
+  },
+  "consultation": {
+    "title": "Technical Expert Consultation",
+    "subtitle": "Interactive CLIPS-driven evidence gathering for ordinary hand implements (mammoty, hoe, trowel).",
+    "newSession": "New Session",
+    "startBtn": "Start Consultation",
+    "implement": "Implement",
+    "intendedUse": "Intended Use",
+    "observations": "Known Observations",
+    "missingEvidence": "Pending Questions / Missing Evidence",
+    "activeQuestion": "Next Backend-Selected Question",
+    "whyAsked": "Rule & Evidence Basis",
+    "hypotheses": "Candidate Hypotheses",
+    "recommendations": "Recommendations & Referrals",
+    "limitations": "Assessment Limitations",
+    "explanationReport": "Explanation Report",
+    "inspectLab": "Inspect in Inference Lab",
+    "deferQuestion": "Defer Question",
+    "noQuestions": "All non-deferred CLIPS questions for the current observations have been answered."
+  },
+  "inference": {
+    "title": "Inference Laboratory",
+    "subtitle": "Inspect recorded CLIPS working memory, agenda conflict sets, salience ordering, and single-step rule firings.",
+    "workingMemory": "Working Memory Inputs",
+    "conflictSet": "Conflict Set / Agenda (Before Firing)",
+    "firedRule": "Executed Rule Firing",
+    "reasoningGraph": "Reasoning Graph (Actual Trace)",
+    "traceTable": "Chronological Reasoning Trace"
+  },
+  "knowledge": {
+    "title": "Knowledge Repository",
+    "subtitle": "Searchable catalog of domain, indigenous, historical, scientific, reasoning, and approved extension records.",
+    "epistemicNote": "Literature-derived and historical records provide vocabulary and context; they are not practitioner-validated."
+  },
+  "rules": {
+    "title": "Rule Explorer",
+    "subtitle": "Inspect actual CLIPS production rules, relative implementation paths, conditions, consequences, and source provenance."
+  },
+  "acquisition": {
+    "title": "Knowledge Acquisition Studio",
+    "subtitle": "Transform informal statements into structured, CLIPS-validated evidence-request candidate rules.",
+    "analyzeBtn": "Analyze Statement in CLIPS",
+    "saveDraft": "Save Draft & Check Completeness",
+    "submitReview": "Submit for Review"
+  },
+  "review": {
+    "title": "Knowledge Review & Version Control",
+    "subtitle": "Authorized candidate approval, rejection, and append-only version rollback.",
+    "adminKeyLabel": "Local Administrator Key (X-Admin-Key)",
+    "approve": "Approve & Activate",
+    "reject": "Reject",
+    "rollback": "Rollback"
+  },
+  "sources": {
+    "title": "Sources & Evidence",
+    "subtitle": "Registered provenance records, access limitations, and linked knowledge & rules."
+  },
+  "evaluation": {
+    "title": "Evaluation & Demonstration",
+    "subtitle": "Run documented synthetic scenarios directly against the live CLIPS backend."
+  },
+  "methodology": {
+    "title": "Project Methodology & Heritage",
+    "subtitle": "KO14 / SIT 01 origin, KADS 4-layer modelling, MOLE cover-and-differentiate, and controlled acquisition."
+  }
+}

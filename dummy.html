@@ -1,0 +1,2639 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KO14 — Indigenous Engineering Intelligence</title>
+<meta name="description" content="An explainable Expert System for tacit knowledge acquisition and representation — Sri Lankan traditional blacksmithing." />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23101215'/><path d='M14 50 L32 10 L50 50 Z M22 50 L32 26 L42 50' fill='none' stroke='%23C69B65' stroke-width='2.5'/><circle cx='32' cy='38' r='3' fill='%23C69B65'/></svg>" />
+
+<!-- Fonts -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5.0.18/index.css" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- D3 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+
+<!-- Lucide -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            950: '#101215',
+            900: '#171B20',
+            800: '#20242A',
+            700: '#292E35',
+            600: '#353B42',
+            500: '#4A5159',
+            400: '#727C88',
+            300: '#A1A8B1',
+            200: '#C7CCD2',
+            100: '#F2F0EB',
+          },
+          bronze: {
+            DEFAULT: '#C69B65',
+            light: '#DDB685',
+            dark: '#8F6E45',
+            glow: 'rgba(198,155,101,0.18)',
+          },
+          ivory: {
+            DEFAULT: '#F7F4EE',
+            warm: '#EDE7DA',
+          }
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+        },
+        letterSpacing: {
+          tightest: '-0.04em',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --bg: #101215;
+    --surface: #171B20;
+    --surface-2: #20242A;
+    --surface-3: #292E35;
+    --border: #353B42;
+    --border-strong: #4A5159;
+    --text: #F2F0EB;
+    --text-2: #A1A8B1;
+    --text-3: #727C88;
+    --bronze: #C69B65;
+    --bronze-light: #DDB685;
+    --emerald: #5F8A72;
+    --amber: #C9A24A;
+    --red: #B8675C;
+    --blue: #6B88A8;
+    --slate: #6B7280;
+  }
+  [data-theme="light"] {
+    --bg: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #F2EDE2;
+    --surface-3: #E8E1D3;
+    --border: #D8CFBE;
+    --border-strong: #B8AD98;
+    --text: #1A1D22;
+    --text-2: #4A4F57;
+    --text-3: #7A7F87;
+    --bronze: #8F6E45;
+    --bronze-light: #B08555;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+  /* Selection */
+  ::selection { background: var(--bronze); color: #101215; }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Grain overlay */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Technical grid background */
+  .tech-grid {
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+
+  /* Dot grid */
+  .dot-grid {
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Reveal mask */
+  .reveal-mask { overflow: hidden; display: inline-block; }
+  .reveal-mask > * { display: inline-block; transform: translateY(110%); }
+
+  /* Horizontal rule with label */
+  .hr-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hr-label::before, .hr-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--border-strong); }
+
+  /* Bronze underline link */
+  .bronze-link {
+    position: relative;
+    color: var(--bronze);
+    transition: color 0.2s;
+  }
+  .bronze-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1px;
+    background: var(--bronze);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .bronze-link:hover::after { transform: scaleX(1); }
+
+  /* Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:hover { border-color: var(--bronze); color: var(--bronze); }
+  .btn-primary {
+    background: var(--bronze);
+    color: #101215;
+    border-color: var(--bronze);
+  }
+  .btn-primary:hover { background: var(--bronze-light); color: #101215; }
+  .btn-ghost { background: transparent; border-color: transparent; }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+
+  /* Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--text-2);
+    background: var(--surface-2);
+    text-transform: uppercase;
+  }
+  .badge-bronze { color: var(--bronze); border-color: rgba(198,155,101,0.3); background: rgba(198,155,101,0.08); }
+  .badge-emerald { color: var(--emerald); border-color: rgba(95,138,114,0.3); background: rgba(95,138,114,0.08); }
+  .badge-amber { color: var(--amber); border-color: rgba(201,162,74,0.3); background: rgba(201,162,74,0.08); }
+  .badge-red { color: var(--red); border-color: rgba(184,103,92,0.3); background: rgba(184,103,92,0.08); }
+  .badge-blue { color: var(--blue); border-color: rgba(107,136,168,0.3); background: rgba(107,136,168,0.08); }
+  .badge-slate { color: var(--slate); }
+
+  /* Input */
+  .input, .select, .textarea {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--bronze);
+    background: var(--surface);
+  }
+  .textarea { resize: vertical; min-height: 80px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+
+  /* Sidebar nav */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+    color: var(--text-2);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    border: 1px solid transparent;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface-2); }
+  .nav-item.active {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -1px; top: 20%; bottom: 20%;
+    width: 2px;
+    background: var(--bronze);
+  }
+
+  /* Tab */
+  .tab {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--text-3);
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab:hover { color: var(--text-2); }
+  .tab.active { color: var(--bronze); border-bottom-color: var(--bronze); }
+
+  /* Code block */
+  .code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1rem;
+    overflow-x: auto;
+    color: var(--text-2);
+  }
+  .code .kw { color: var(--bronze); }
+  .code .str { color: var(--emerald); }
+  .code .cmt { color: var(--text-3); font-style: italic; }
+  .code .num { color: var(--blue); }
+
+  /* Animated underline */
+  .underline-grow {
+    position: relative;
+  }
+  .underline-grow::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: var(--bronze);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .underline-grow.in-view::after { transform: scaleX(1); }
+
+  /* Marquee */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track { animation: marquee 40s linear infinite; }
+
+  /* Pulse dot */
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+  /* Scan line */
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  .scan-line {
+    position: fixed;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 50;
+    animation: scan 8s linear infinite;
+  }
+
+  /* Hero wordmark */
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+
+  /* Knowledge node */
+  .k-node circle { transition: all 0.3s; }
+  .k-node:hover circle { stroke: var(--bronze); stroke-width: 2; }
+
+  /* Evidence bar */
+  .ev-bar {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .ev-bar > div {
+    height: 100%;
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Page transitions */
+  .page { display: none; }
+  .page.active { display: block; animation: pageIn 0.4s ease-out; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Print */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white; color: black; }
+  }
+
+  /* Tooltip */
+  [data-tip] { position: relative; }
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.5rem;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.7rem;
+    color: var(--text-2);
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  /* Sinhala text */
+  .si { font-family: 'Noto Sans Sinhala', sans-serif; }
+
+  /* Hero gradient orb */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Inference timeline */
+  .timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    transition: all 0.3s;
+  }
+  .timeline-dot.active {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    box-shadow: 0 0 0 4px rgba(198,155,101,0.15);
+  }
+  .timeline-dot.done {
+    background: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  /* Status indicator */
+  .status-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 6px var(--emerald);
+  }
+</style>
+</head>
+<body class="grain">
+
+<!-- =========================================================
+     LANDING PAGE
+     ========================================================= -->
+<div id="landing" class="page active">
+
+  <!-- Landing Nav -->
+  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[var(--bg)]/70 border-b border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <a href="#/" class="flex items-center gap-3 group">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" class="transition-transform group-hover:scale-105">
+          <path d="M14 52 L32 10 L50 52 Z" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--bronze)"/>
+          <path d="M22 52 L32 26 L42 52" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--bronze-light)"/>
+          <circle cx="32" cy="38" r="2.5" fill="currentColor" style="color:var(--bronze)"/>
+        </svg>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-display font-medium text-xl tracking-tightest">KO14</span>
+          <span class="font-mono text-[0.6rem] text-[var(--text-3)] tracking-widest hidden sm:inline">/ v0.4</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[var(--text-2)]">
+        <a href="#origin" class="hover:text-[var(--text)] transition">Origin</a>
+        <a href="#problem" class="hover:text-[var(--text)] transition">Problem</a>
+        <a href="#solution" class="hover:text-[var(--text)] transition">Solution</a>
+        <a href="#method" class="hover:text-[var(--text)] transition">Method</a>
+        <a href="#tech" class="hover:text-[var(--text)] transition">Technology</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggleLanding" class="btn btn-ghost !p-2" data-tip="Toggle theme">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <a href="#/app" class="btn btn-primary">
+          Enter Workspace
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative min-h-screen pt-28 pb-20 overflow-hidden">
+    <!-- Background layers -->
+    <div class="absolute inset-0 tech-grid opacity-40"></div>
+    <div class="orb" style="width:600px;height:600px;background:var(--bronze);top:-200px;right:-100px;"></div>
+    <div class="orb" style="width:400px;height:400px;background:#6B88A8;bottom:-100px;left:-100px;opacity:0.2;"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+      <!-- Meta strip -->
+      <div class="flex items-center gap-4 mb-10 hero-meta opacity-0">
+        <span class="badge badge-bronze">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--bronze)] pulse-dot"></span>
+          Expert System · v0.4
+        </span>
+        <span class="font-mono text-xs text-[var(--text-3)]">CASE STUDY / LK · SIGIRIYA REGION</span>
+        <span class="hidden md:inline font-mono text-xs text-[var(--text-3)]">// DEHIGAHA-ALA-KANDA</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="wordmark text-[clamp(3rem,9vw,8.5rem)] mb-8">
+        <span class="block hero-line overflow-hidden"><span class="inline-block">Ancient roots.</span></span>
+        <span class="block hero-line overflow-hidden text-[var(--bronze)]"><span class="inline-block">Living knowledge.</span></span>
+        <span class="block hero-line overflow-hidden"><span class="inline-block">Modern reasoning.</span></span>
+      </h1>
+
+      <!-- Sub -->
+      <div class="grid lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-6 hero-sub opacity-0">
+          <p class="text-lg md:text-xl text-[var(--text-2)] leading-relaxed max-w-xl">
+            An explainable Expert System inspired by Sri Lanka's metallurgical heritage, transforming documented indigenous expertise and scientific knowledge into structured computational reasoning.
+          </p>
+        </div>
+        <div class="lg:col-span-6 flex flex-wrap items-center gap-3 hero-cta opacity-0">
+          <a href="#/app/consultation" class="btn btn-primary">
+            <i data-lucide="stethoscope" class="w-4 h-4"></i>
+            Start Expert Consultation
+          </a>
+          <a href="#/app/knowledge" class="btn">
+            <i data-lucide="network" class="w-4 h-4"></i>
+            Explore Knowledge Architecture
+          </a>
+          <a href="#origin" class="btn btn-ghost">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            Read the origin
+          </a>
+        </div>
+      </div>
+
+      <!-- Knowledge visualization -->
+      <div class="mt-20 hero-viz opacity-0">
+        <div class="card p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="status-led"></span>
+              <span class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase">Knowledge Flow · Live Preview</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-[var(--text-3)] font-mono">
+              <span>7 NODES</span>
+              <span>·</span>
+              <span>12 EDGES</span>
+            </div>
+          </div>
+          <div id="heroGraph" style="width:100%;height:340px;"></div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="mt-16 flex items-center justify-center gap-3 text-[var(--text-3)] text-xs font-mono tracking-widest hero-scroll opacity-0">
+        <span>SCROLL</span>
+        <div class="w-8 h-px bg-[var(--border)]"></div>
+        <i data-lucide="arrow-down" class="w-3 h-3"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS MARQUEE -->
+  <section class="border-y border-[var(--border)] py-5 overflow-hidden bg-[var(--surface)]">
+    <div class="flex whitespace-nowrap marquee-track">
+      <div class="flex items-center gap-16 px-8 font-mono text-xs tracking-widest text-[var(--text-3)] uppercase">
+        <span>CLIPS Inference Engine</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Forward Chaining</span><span class="text-[var(--bronze)]">◆</span>
+        <span>MOLE Cover-and-Differentiate</span><span class="text-[var(--bronze)]">◆</span>
+        <span>KADS 4-Layer Architecture</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Production Rule System</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Explainable Reasoning</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Tacit Knowledge Acquisition</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Conflict Resolution</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Working Memory</span><span class="text-[var(--bronze)]">◆</span>
+      </div>
+      <div class="flex items-center gap-16 px-8 font-mono text-xs tracking-widest text-[var(--text-3)] uppercase" aria-hidden="true">
+        <span>CLIPS Inference Engine</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Forward Chaining</span><span class="text-[var(--bronze)]">◆</span>
+        <span>MOLE Cover-and-Differentiate</span><span class="text-[var(--bronze)]">◆</span>
+        <span>KADS 4-Layer Architecture</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Production Rule System</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Explainable Reasoning</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Tacit Knowledge Acquisition</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Conflict Resolution</span><span class="text-[var(--bronze)]">◆</span>
+        <span>Working Memory</span><span class="text-[var(--bronze)]">◆</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGIN -->
+  <section id="origin" class="py-28 relative">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <div class="sticky top-28">
+            <div class="hr-label mb-6"><span>01 / Origin</span></div>
+            <h2 class="wordmark text-5xl md:text-6xl mb-6 reveal-text">
+              Dehigaha-ala-kanda.
+            </h2>
+            <p class="text-[var(--text-2)] leading-relaxed mb-6 reveal-text">
+              The archaeological identifier <span class="font-mono text-[var(--bronze)]">KO14</span> derives from the documented iron-production site in the Alakolavava region near Sigiriya — a locus of Sri Lanka's historically recorded indigenous metallurgical intelligence.
+            </p>
+            <p class="si text-[var(--text-3)] text-sm mb-8 reveal-text">
+              දෙහිගහ-අල-කන්ද — ලෝහකර්ම උරුමය
+            </p>
+            <a href="#/app/methodology" class="bronze-link text-sm reveal-text">Read full methodology →</a>
+          </div>
+        </div>
+        <div class="lg:col-span-8 space-y-8">
+          <div class="card p-8 reveal-card">
+            <div class="flex items-start gap-6">
+              <div class="w-12 h-12 flex items-center justify-center border border-[var(--border)] rounded-sm shrink-0">
+                <i data-lucide="mountain" class="w-5 h-5 text-[var(--bronze)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-2">Archaeological context</div>
+                <h3 class="text-xl font-display mb-3">A documented production site</h3>
+                <p class="text-[var(--text-2)] leading-relaxed">
+                  The site is referenced in regional archaeological surveys as part of a broader cluster of iron-smelting and metallurgical activity associated with the dry-zone hydraulic civilization. KO14 does not claim to reproduce any specific historical process — it draws inspiration from the tradition of structured technical knowledge transmission that such sites represent.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-8 reveal-card">
+            <div class="flex items-start gap-6">
+              <div class="w-12 h-12 flex items-center justify-center border border-[var(--border)] rounded-sm shrink-0">
+                <i data-lucide="flame" class="w-5 h-5 text-[var(--bronze)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-2">Metallurgical heritage</div>
+                <h3 class="text-xl font-display mb-3">Tacit knowledge, structured reasoning</h3>
+                <p class="text-[var(--text-2)] leading-relaxed">
+                  Traditional blacksmithing encodes generations of experiential knowledge — material identification by sound and colour, judgement of heat by observation, repair decisions based on subtle deformation patterns. KO14 treats this as legitimate domain knowledge, amenable to structured representation and explainable computational reasoning.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-8 reveal-card">
+            <div class="flex items-start gap-6">
+              <div class="w-12 h-12 flex items-center justify-center border border-[var(--border)] rounded-sm shrink-0">
+                <i data-lucide="cpu" class="w-5 h-5 text-[var(--bronze)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-2">Modern translation</div>
+                <h3 class="text-xl font-display mb-3">From workshop to knowledge base</h3>
+                <p class="text-[var(--text-2)] leading-relaxed">
+                  KO14 applies Knowledge Engineering principles — production rules, forward chaining, conflict resolution, explanation facilities — to transform documented traditional expertise and modern materials-science principles into an executable, inspectable, auditable Expert System.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="py-28 bg-[var(--surface)] border-y border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="hr-label mb-6"><span>02 / The Problem</span></div>
+      <h2 class="wordmark text-5xl md:text-6xl mb-16 max-w-4xl reveal-text">
+        Experiential knowledge is fragile. <span class="text-[var(--bronze)]">Structuring it is harder.</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--border)]">
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">01</div>
+          <h3 class="font-display text-xl mb-3">Tacit knowledge loss</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">Practitioner expertise lives in hands, judgement and oral transmission. When practitioners retire or pass, much of it disappears unrecorded.</p>
+        </div>
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">02</div>
+          <h3 class="font-display text-xl mb-3">Unstructured documentation</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">Existing records are narrative, anecdotal or context-bound — not directly executable as computational knowledge.</p>
+        </div>
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">03</div>
+          <h3 class="font-display text-xl mb-3">Integration gap</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">Traditional empirical knowledge and modern materials-science principles use different vocabularies, evidential standards and frames of reference.</p>
+        </div>
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">04</div>
+          <h3 class="font-display text-xl mb-3">Explainability requirement</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">In engineering-adjacent domains, opaque predictions are insufficient. Conclusions must trace back to evidence, rules and sources.</p>
+        </div>
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">05</div>
+          <h3 class="font-display text-xl mb-3">Knowledge validation</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">New knowledge must be checked for contradictions, missing conditions, unsupported claims and duplicate coverage before entering the knowledge base.</p>
+        </div>
+        <div class="bg-[var(--surface)] p-8 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-4">06</div>
+          <h3 class="font-display text-xl mb-3">Acquisition cost</h3>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed">Knowledge engineering is labour-intensive. The acquisition process itself must be structured, transparent and auditable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" class="py-28">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="hr-label mb-6"><span>03 / The Solution</span></div>
+      <h2 class="wordmark text-5xl md:text-6xl mb-6 reveal-text">Two modes. <span class="text-[var(--bronze)]">One reasoning core.</span></h2>
+      <p class="text-[var(--text-2)] text-lg max-w-2xl mb-16 reveal-text">
+        KO14 operates as both a domain-specific consultation tool and a structured knowledge-acquisition environment — sharing the same production-rule core and explanation facilities.
+      </p>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-12">
+        <!-- Mode A -->
+        <div class="card p-8 reveal-card">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 flex items-center justify-center border border-[var(--bronze)] rounded-sm">
+                <i data-lucide="stethoscope" class="w-4 h-4 text-[var(--bronze)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase">Mode A</div>
+                <div class="font-display text-lg">Technical Expert Consultation</div>
+              </div>
+            </div>
+            <span class="badge badge-bronze">ACTIVE</span>
+          </div>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed mb-6">
+            Domain-specific investigation of problems involving ordinary non-weapon agricultural and household metal implements — material identification, defects, deformation, cracking, corrosion, wear, repairability, quality assessment.
+          </p>
+          <ul class="space-y-2 text-sm text-[var(--text-2)] mb-6">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Interactive evidence gathering</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Competing hypothesis tracking</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Explainable rule-based reasoning</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Qualified final assessment</li>
+          </ul>
+          <a href="#/app/consultation" class="bronze-link text-sm">Launch consultation workspace →</a>
+        </div>
+
+        <!-- Mode B -->
+        <div class="card p-8 reveal-card">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 flex items-center justify-center border border-[var(--bronze)] rounded-sm">
+                <i data-lucide="git-branch" class="w-4 h-4 text-[var(--bronze)]"></i>
+              </div>
+              <div>
+                <div class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase">Mode B</div>
+                <div class="font-display text-lg">Intelligent Knowledge Acquisition</div>
+              </div>
+            </div>
+            <span class="badge badge-emerald">ACTIVE</span>
+          </div>
+          <p class="text-[var(--text-2)] text-sm leading-relaxed mb-6">
+            A knowledge-engineering environment that transforms documented knowledge and practitioner statements into structured candidate knowledge — identifying missing conditions, contradictions, unsupported claims and gaps.
+          </p>
+          <ul class="space-y-2 text-sm text-[var(--text-2)] mb-6">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Clarification dialogue</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Completeness analysis</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Contradiction detection</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--bronze)] shrink-0 mt-0.5"></i>Candidate rule generation</li>
+          </ul>
+          <a href="#/app/acquisition" class="bronze-link text-sm">Open acquisition studio →</a>
+        </div>
+      </div>
+
+      <!-- Architecture diagram -->
+      <div class="card p-8 reveal-card">
+        <div class="flex items-center justify-between mb-6">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase">System Architecture · Simplified</div>
+          <span class="badge">LIVE PREVIEW</span>
+        </div>
+        <div id="archDiagram" style="width:100%;height:360px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method" class="py-28 bg-[var(--surface)] border-y border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="hr-label mb-6"><span>04 / Reasoning Methodology</span></div>
+      <h2 class="wordmark text-5xl md:text-6xl mb-16 max-w-4xl reveal-text">
+        Forward chaining. <span class="text-[var(--bronze)]">Cover-and-differentiate.</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div class="card p-6 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-3">KB</div>
+          <h3 class="font-display text-lg mb-2">Knowledge Base</h3>
+          <p class="text-sm text-[var(--text-2)]">Structured domain knowledge, scientific principles, problem-solving heuristics and acquisition metadata.</p>
+        </div>
+        <div class="card p-6 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-3">IE</div>
+          <h3 class="font-display text-lg mb-2">Inference Engine</h3>
+          <p class="text-sm text-[var(--text-2)]">CLIPS-based forward-chaining engine with match, conflict-set formation and resolution.</p>
+        </div>
+        <div class="card p-6 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-3">WM</div>
+          <h3 class="font-display text-lg mb-2">Working Memory</h3>
+          <p class="text-sm text-[var(--text-2)]">Runtime facts: user observations, derived conclusions, hypothesis states.</p>
+        </div>
+        <div class="card p-6 reveal-card">
+          <div class="font-mono text-xs text-[var(--bronze)] mb-3">EF</div>
+          <h3 class="font-display text-lg mb-2">Explanation Facility</h3>
+          <p class="text-sm text-[var(--text-2)]">Traceable reasoning paths from conclusion back through fired rules to evidence.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="reveal-card">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4">Production Rule · Example</div>
+          <div class="code">
+<span class="cmt">;; Rule: crack-transverse-highcarbon</span>
+(<span class="kw">defrule</span> crack-transverse-highcarbon
+  (<span class="kw">impl</span> <span class="str">"kot-001"</span>)
+  (<span class="kw">material-class</span> <span class="str">"high-carbon-steel"</span>)
+  (<span class="kw">defect-type</span> <span class="str">"crack"</span>)
+  (<span class="kw">crack-orientation</span> <span class="str">"transverse"</span>)
+  (<span class="kw">crack-location</span> <span class="str">"cutting-edge"</span>)
+  =>
+  (<span class="kw">assert</span> (<span class="kw">hypothesis</span> <span class="str">"quench-cracking"</span>
+           <span class="kw">support</span> <span class="num">strong</span>)))
+          </div>
+        </div>
+        <div class="reveal-card">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4">Conflict Resolution · Strategy</div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 border border-[var(--border)] rounded-sm">
+              <div>
+                <div class="font-mono text-sm">Salience ordering</div>
+                <div class="text-xs text-[var(--text-3)]">Higher-salience rules fire first</div>
+              </div>
+              <span class="badge">PRIMARY</span>
+            </div>
+            <div class="flex items-center justify-between p-3 border border-[var(--border)] rounded-sm">
+              <div>
+                <div class="font-mono text-sm">Specificity preference</div>
+                <div class="text-xs text-[var(--text-3)]">More specific rules win ties</div>
+              </div>
+              <span class="badge">TIE-BREAK</span>
+            </div>
+            <div class="flex items-center justify-between p-3 border border-[var(--border)] rounded-sm">
+              <div>
+                <div class="font-mono text-sm">Recency weighting</div>
+                <div class="text-xs text-[var(--text-3)]">Facts asserted later preferred</div>
+              </div>
+              <span class="badge">TIE-BREAK</span>
+            </div>
+            <div class="flex items-center justify-between p-3 border border-[var(--border)] rounded-sm">
+              <div>
+                <div class="font-mono text-sm">Cover-and-differentiate</div>
+                <div class="text-xs text-[var(--text-3)]">MOLE-inspired hypothesis discrimination</div>
+              </div>
+              <span class="badge badge-bronze">STRATEGIC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech" class="py-28">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div class="hr-label mb-6"><span>05 / Technology</span></div>
+      <h2 class="wordmark text-5xl md:text-6xl mb-16 max-w-4xl reveal-text">
+        Built with <span class="text-[var(--bronze)]">deliberate restraint.</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-8 reveal-card">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-6">Backend · Reasoning Core</div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">Python</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">3.11+</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">FastAPI</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">HTTP / OpenAPI</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">CLIPS / CLIPSPy</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Inference engine</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">Pydantic</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Schema validation</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">SQLAlchemy</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">ORM</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="font-display">SQLite</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Knowledge store</span>
+            </div>
+          </div>
+        </div>
+        <div class="card p-8 reveal-card">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-6">Frontend · Intelligence Workspace</div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">HTML5 · Vanilla JS</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">ES6+ modules</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">Tailwind CSS</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Design system</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">Vite</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Build tool</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">GSAP · ScrollTrigger</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Motion</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-[var(--border)]">
+              <span class="font-display">D3.js</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Technical visualization</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="font-display">Vitest · Playwright</span>
+              <span class="font-mono text-xs text-[var(--text-3)]">Testing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="py-32 border-t border-[var(--border)] relative overflow-hidden">
+    <div class="absolute inset-0 dot-grid opacity-30"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
+      <div class="font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-6">Enter the workspace</div>
+      <h2 class="wordmark text-5xl md:text-7xl mb-8">
+        Inspect the reasoning.<br/>
+        <span class="text-[var(--bronze)]">Trace every conclusion.</span>
+      </h2>
+      <p class="text-[var(--text-2)] text-lg max-w-2xl mx-auto mb-10">
+        KO14 is a serious engineering intelligence platform. Every hypothesis, every fired rule, every piece of evidence is inspectable.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#/app" class="btn btn-primary">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Enter Engineering Workspace
+        </a>
+        <a href="#/app/inference" class="btn">
+          <i data-lucide="microscope" class="w-4 h-4"></i>
+          Open Inference Laboratory
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] py-10">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[var(--text-3)]">
+      <div class="flex items-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+          <path d="M14 52 L32 10 L50 52 Z" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--bronze)"/>
+          <circle cx="32" cy="38" r="2.5" fill="currentColor" style="color:var(--bronze)"/>
+        </svg>
+        <span class="font-mono tracking-widest uppercase">KO14 · Academic Research Project</span>
+      </div>
+      <div class="font-mono tracking-wider">EXPERT SYSTEM · KNOWLEDGE ENGINEERING · LK</div>
+      <div class="font-mono">Preview Mode · Fixture Data</div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- =========================================================
+     APP SHELL
+     ========================================================= -->
+<div id="app" class="page">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] flex flex-col fixed lg:sticky top-0 h-screen z-30 transition-transform -translate-x-full lg:translate-x-0">
+      <div class="h-16 border-b border-[var(--border)] flex items-center justify-between px-5">
+        <a href="#/" class="flex items-center gap-2.5">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <path d="M14 52 L32 10 L50 52 Z" stroke="currentColor" stroke-width="2.5" fill="none" style="color:var(--bronze)"/>
+            <circle cx="32" cy="38" r="2.5" fill="currentColor" style="color:var(--bronze)"/>
+          </svg>
+          <span class="font-display font-medium tracking-tightest">KO14</span>
+        </a>
+        <button id="sidebarClose" class="lg:hidden p-1 text-[var(--text-3)]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mode indicator -->
+      <div class="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-2)]">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase">Data Mode</span>
+          <span class="badge badge-amber" id="modeIndicator">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--amber)]"></span>
+            PREVIEW
+          </span>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-0.5" id="sideNav">
+        <div class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase px-3 py-2">Workspace</div>
+        <div class="nav-item" data-route="dashboard"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Overview</div>
+        <div class="nav-item" data-route="consultation"><i data-lucide="stethoscope" class="w-4 h-4"></i>Expert Consultation</div>
+        <div class="nav-item" data-route="acquisition"><i data-lucide="git-branch" class="w-4 h-4"></i>Knowledge Acquisition</div>
+        <div class="nav-item" data-route="inference"><i data-lucide="microscope" class="w-4 h-4"></i>Inference Laboratory</div>
+
+        <div class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase px-3 py-2 mt-4">Knowledge</div>
+        <div class="nav-item" data-route="knowledge"><i data-lucide="database" class="w-4 h-4"></i>Knowledge Repository</div>
+        <div class="nav-item" data-route="rules"><i data-lucide="file-code-2" class="w-4 h-4"></i>Rule Explorer</div>
+        <div class="nav-item" data-route="sources"><i data-lucide="book-marked" class="w-4 h-4"></i>Sources & Evidence</div>
+        <div class="nav-item" data-route="review"><i data-lucide="clipboard-check" class="w-4 h-4"></i>Knowledge Review</div>
+
+        <div class="font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase px-3 py-2 mt-4">Research</div>
+        <div class="nav-item" data-route="evaluation"><i data-lucide="flask-conical" class="w-4 h-4"></i>Evaluation & Demo</div>
+        <div class="nav-item" data-route="methodology"><i data-lucide="book-open" class="w-4 h-4"></i>Project Methodology</div>
+      </nav>
+
+      <div class="border-t border-[var(--border)] p-4 space-y-2">
+        <button id="themeToggleApp" class="btn w-full justify-between !py-2">
+          <span class="flex items-center gap-2"><i data-lucide="sun" class="w-3.5 h-3.5"></i>Theme</span>
+          <span class="font-mono text-xs text-[var(--text-3)]" id="themeLabel">DARK</span>
+        </button>
+        <a href="#/" class="btn btn-ghost w-full justify-center !py-2 text-xs">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Exit to landing
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 min-w-0">
+      <!-- Topbar -->
+      <div class="sticky top-0 z-20 h-16 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-md flex items-center justify-between px-6 lg:px-10">
+        <div class="flex items-center gap-4">
+          <button id="sidebarOpen" class="lg:hidden p-1.5 border border-[var(--border)] rounded-sm">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-2 text-sm">
+            <span class="font-mono text-xs text-[var(--text-3)] uppercase tracking-widest">KO14</span>
+            <i data-lucide="chevron-right" class="w-3 h-3 text-[var(--text-3)]"></i>
+            <span id="breadcrumb" class="text-[var(--text)]">Overview</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 border border-[var(--border)] rounded-sm bg-[var(--surface)]">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-3)]"></i>
+            <input id="globalSearch" class="bg-transparent outline-none text-sm w-48 placeholder:text-[var(--text-3)]" placeholder="Search rules, knowledge, sources…" />
+            <span class="font-mono text-[0.65rem] text-[var(--text-3)]">⌘K</span>
+          </div>
+          <button class="p-2 border border-[var(--border)] rounded-sm relative" data-tip="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[var(--bronze)]"></span>
+          </button>
+          <div class="w-8 h-8 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-mono text-xs text-[var(--bronze)]">RS</div>
+        </div>
+      </div>
+
+      <!-- Page content -->
+      <div id="appContent" class="p-6 lg:p-10"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toasts" class="fixed bottom-6 right-6 z-50 space-y-2"></div>
+
+<!-- =========================================================
+     APPLICATION LOGIC
+     ========================================================= -->
+<script>
+/* ============================================================
+   KO14 — Application Core
+   Modular structure within single file for portability.
+   In production: split into src/app/*.js ES modules.
+   ============================================================ */
+
+/* ---------- CONFIG ---------- */
+const CONFIG = {
+  dataMode: 'preview', // 'preview' | 'live'
+  apiBase: 'http://localhost:8000/api/v1',
+  appName: 'KO14',
+  version: '0.4.0'
+};
+
+/* ---------- STATE (minimal store) ---------- */
+const store = {
+  theme: localStorage.getItem('ko14-theme') || 'dark',
+  route: 'dashboard',
+  consultation: null,
+  acquisition: null,
+  listeners: [],
+  subscribe(fn) { this.listeners.push(fn); },
+  emit() { this.listeners.forEach(fn => fn(this)); }
+};
+
+/* ---------- FIXTURE DATA (Preview Mode) ---------- */
+const FIXTURES = {
+  implements: [
+    { id: 'IMP-001', name: 'Kodaliya (හඬලිය)', category: 'Agricultural · Cutting', description: 'Traditional hand-held cutting implement used for vegetation clearing and paddy-field maintenance.' },
+    { id: 'IMP-002', name: 'Dae (දෑ)', category: 'Agricultural · Digging', description: 'Broad-bladed digging implement, primary soil-working tool in traditional cultivation.' },
+    { id: 'IMP-003', name: 'Kettiya (කැටිය)', category: 'Household · Cutting', description: 'Small general-purpose cutting implement used in domestic and agricultural contexts.' },
+    { id: 'IMP-004', name: 'Poliya (පොල්ල)', category: 'Agricultural · Striking', description: 'Small hand hammer used in shaping and dressing operations.' },
+    { id: 'IMP-005', name: 'Uduya (උඩුව)', category: 'Household · Striking', description: 'Larger striking implement for heavy forging and shaping work.' }
+  ],
+
+  problemTypes: [
+    { id: 'PT-01', name: 'Visible cracking', description: 'Surface or through-cracks observed on the implement.' },
+    { id: 'PT-02', name: 'Repeated deformation', description: 'Bending, twisting or permanent shape change under use.' },
+    { id: 'PT-03', name: 'Excessive wear', description: 'Accelerated material loss at working edge or surface.' },
+    { id: 'PT-04', name: 'Corrosion / surface degradation', description: 'Rust, pitting, scaling or chemical attack.' },
+    { id: 'PT-05', name: 'Edge failure', description: 'Chipping, rolling or loss of cutting geometry.' },
+    { id: 'PT-06', name: 'Unknown / general assessment', description: 'General condition or quality evaluation requested.' }
+  ],
+
+  knowledge: [
+    { id: 'K-0142', title: 'Transverse cracking in high-carbon cutting edges', category: 'Problem-solving', status: 'approved', source: 'S-008', rules: ['R-0041', 'R-0042'], version: '1.2',
+      statement: 'Transverse cracks at the cutting edge of high-carbon steel implements are consistent with quench-cracking due to excessive cooling rate or inadequate pre-heating before quenching.',
+      conditions: ['material-class = high-carbon-steel', 'defect-type = crack', 'crack-orientation = transverse', 'crack-location = cutting-edge'],
+      conclusion: 'hypothesis = quench-cracking (strong support)' },
+    { id: 'K-0143', title: 'Longitudinal cracking along grain flow', category: 'Problem-solving', status: 'approved', source: 'S-008', rules: ['R-0043'], version: '1.0',
+      statement: 'Longitudinal cracks aligned with the working direction suggest forging-seam defects or inclusion-stringer propagation.',
+      conditions: ['defect-type = crack', 'crack-orientation = longitudinal'],
+      conclusion: 'hypothesis = forging-seam-defect (moderate support)' },
+    { id: 'K-0144', title: 'Repeated bending fatigue signature', category: 'Scientific', status: 'approved', source: 'S-012', rules: ['R-0051'], version: '2.0',
+      statement: 'Progressive permanent deformation under cyclic loading below yield strength indicates fatigue accumulation; visible bending suggests the working stress exceeded design limits for the material condition.',
+      conditions: ['defect-type = deformation', 'deformation-pattern = progressive'],
+      conclusion: 'hypothesis = fatigue-overload (strong support)' },
+    { id: 'K-0145', title: 'Uniform surface rust vs pitting corrosion', category: 'Domain', status: 'approved', source: 'S-015', rules: ['R-0061', 'R-0062'], version: '1.1',
+      statement: 'Uniform reddish-brown surface oxidation is superficial rust; isolated deep pits indicate chloride-driven pitting corrosion, typically from saline or acidic exposure.',
+      conditions: ['defect-type = corrosion'],
+      conclusion: 'discriminates superficial-rust vs pitting-corrosion' },
+    { id: 'K-0146', title: 'Traditional material identification by spark test', category: 'Indigenous', status: 'approved', source: 'S-003', rules: ['R-0021'], version: '1.0',
+      statement: 'Practitioners identify approximate carbon content by grinding spark characteristics — dense branching sparks indicate higher carbon; long streaming sparks indicate low carbon or wrought iron.',
+      conditions: ['observation-method = spark-test'],
+      conclusion: 'material-class estimated' },
+    { id: 'K-0147', title: 'Edge chipping on hardened but untempered blades', category: 'Problem-solving', status: 'under-review', source: 'S-008', rules: ['R-0071'], version: '0.3',
+      statement: 'Brittle chipping at the cutting edge without underlying plastic deformation is consistent with hardening without adequate tempering.',
+      conditions: ['defect-type = edge-chipping', 'deformation = absent'],
+      conclusion: 'hypothesis = insufficient-tempering (moderate support)' },
+    { id: 'K-0148', title: 'Wear pattern asymmetry indicates misalignment', category: 'Problem-solving', status: 'approved', source: 'S-019', rules: ['R-0081'], version: '1.0',
+      statement: 'Asymmetric wear on one face of a cutting implement suggests misalignment between blade and workpiece or uneven force application during use.',
+      conditions: ['defect-type = wear', 'wear-pattern = asymmetric'],
+      conclusion: 'hypothesis = alignment-fault (moderate support)' }
+  ],
+
+  rules: [
+    { id: 'R-0041', name: 'crack-transverse-highcarbon', category: 'Diagnosis', salience: 10, status: 'active', source: 'S-008', file: 'rules/diagnosis/cracks.clp',
+      conditions: ['(impl "kot-001")', '(material-class "high-carbon-steel")', '(defect-type "crack")', '(crack-orientation "transverse")', '(crack-location "cutting-edge")'],
+      consequences: ['(assert (hypothesis "quench-cracking" support strong))'],
+      explanation: 'Fires when transverse cracks appear at the cutting edge of high-carbon implements — a classic quench-cracking signature.' },
+    { id: 'R-0042', name: 'quench-crack-requires-confirmation', category: 'Diagnosis', salience: 5, status: 'active', source: 'S-008', file: 'rules/diagnosis/cracks.clp',
+      conditions: ['(hypothesis "quench-cracking" support strong)', '(microstructure-examined false)'],
+      consequences: ['(request-observation "microstructure-exam")'],
+      explanation: 'Requests metallographic confirmation before finalising quench-cracking diagnosis.' },
+    { id: 'R-0043', name: 'crack-longitudinal-forging', category: 'Diagnosis', salience: 10, status: 'active', source: 'S-008', file: 'rules/diagnosis/cracks.clp',
+      conditions: ['(defect-type "crack")', '(crack-orientation "longitudinal")'],
+      consequences: ['(assert (hypothesis "forging-seam-defect" support moderate))'],
+      explanation: 'Longitudinal cracks aligned with working direction suggest internal forging defects.' },
+    { id: 'R-0051', name: 'progressive-deformation-fatigue', category: 'Diagnosis', salience: 10, status: 'active', source: 'S-012', file: 'rules/diagnosis/deformation.clp',
+      conditions: ['(defect-type "deformation")', '(deformation-pattern "progressive")'],
+      consequences: ['(assert (hypothesis "fatigue-overload" support strong))'],
+      explanation: 'Progressive permanent deformation under cyclic loading indicates fatigue accumulation.' },
+    { id: 'R-0061', name: 'uniform-rust-superficial', category: 'Diagnosis', salience: 8, status: 'active', source: 'S-015', file: 'rules/diagnosis/corrosion.clp',
+      conditions: ['(defect-type "corrosion")', '(corrosion-pattern "uniform")', '(pitting absent)'],
+      consequences: ['(assert (hypothesis "superficial-rust" support strong))'],
+      explanation: 'Uniform surface oxidation without pitting is superficial rust, typically remediable.' },
+    { id: 'R-0062', name: 'pitting-corrosion-chloride', category: 'Diagnosis', salience: 10, status: 'active', source: 'S-015', file: 'rules/diagnosis/corrosion.clp',
+      conditions: ['(defect-type "corrosion")', '(pitting present)'],
+      consequences: ['(assert (hypothesis "pitting-corrosion" support strong))'],
+      explanation: 'Isolated deep pits indicate chloride-driven pitting corrosion.' },
+    { id: 'R-0071', name: 'edge-chipping-untempered', category: 'Diagnosis', salience: 9, status: 'active', source: 'S-008', file: 'rules/diagnosis/edge.clp',
+      conditions: ['(defect-type "edge-chipping")', '(plastic-deformation absent)'],
+      consequences: ['(assert (hypothesis "insufficient-tempering" support moderate))'],
+      explanation: 'Brittle edge chipping without plastic deformation suggests inadequate tempering after hardening.' },
+    { id: 'R-0081', name: 'asymmetric-wear-misalignment', category: 'Diagnosis', salience: 7, status: 'active', source: 'S-019', file: 'rules/diagnosis/wear.clp',
+      conditions: ['(defect-type "wear")', '(wear-pattern "asymmetric")'],
+      consequences: ['(assert (hypothesis "alignment-fault" support moderate))'],
+      explanation: 'Asymmetric wear indicates misalignment or uneven force application.' },
+    { id: 'R-0021', name: 'spark-test-carbon-indication', category: 'Identification', salience: 6, status: 'active', source: 'S-003', file: 'rules/identification/material.clp',
+      conditions: ['(observation-method "spark-test")', '(spark-pattern "dense-branching")'],
+      consequences: ['(assert (material-class "high-carbon-steel" confidence moderate))'],
+      explanation: 'Dense branching sparks are traditional indicator of higher carbon content.' }
+  ],
+
+  sources: [
+    { id: 'S-003', title: 'Traditional blacksmithing practices in the dry zone', author: 'Field documentation, Alakolavava region', year: 2019, category: 'Practitioner testimony', url: null, access: 'restricted', records: 12, rules: 4 },
+    { id: 'S-008', title: 'Metallurgical failure analysis of hand tools', author: 'Materials Engineering Review, Vol. 42', year: 2021, category: 'Scientific literature', url: '#', access: 'available', records: 28, rules: 11 },
+    { id: 'S-012', title: 'Fatigue and overload in agricultural implements', author: 'Journal of Failure Analysis, 2020', category: 'Scientific literature', year: 2020, url: '#', access: 'available', records: 9, rules: 3 },
+    { id: 'S-015', title: 'Corrosion mechanisms in tropical climates', author: 'Corrosion Science Handbook, Ch. 14', category: 'Reference text', year: 2018, url: '#', access: 'available', records: 15, rules: 6 },
+    { id: 'S-019', title: 'Wear patterns and tool alignment', author: 'Wear Engineering Notes', category: 'Technical notes', year: 2022, url: null, access: 'internal', records: 6, rules: 2 }
+  ],
+
+  consultations: [
+    { id: 'C-0091', implement: 'Kodaliya (හඬලිය)', problem: 'Visible cracking', status: 'completed', date: '2026-11-28', conclusion: 'Quench-cracking with moderate confidence' },
+    { id: 'C-0090', implement: 'Dae (දෑ)', problem: 'Repeated deformation', status: 'completed', date: '2026-11-25', conclusion: 'Fatigue-overload confirmed' },
+    { id: 'C-0089', implement: 'Kettiya (කැටිය)', problem: 'Corrosion', status: 'completed', date: '2026-11-22', conclusion: 'Pitting corrosion — chloride exposure' },
+    { id: 'C-0088', implement: 'Poliya (පොල්ල)', problem: 'Edge failure', status: 'abandoned', date: '2026-11-20', conclusion: '—' }
+  ],
+
+  reviewQueue: [
+    { id: 'CR-0021', title: 'Edge chipping on hardened but untempered blades', submitter: 'R. Senanayake', submitted: '2026-12-01', status: 'pending', conflicts: 0, duplicates: 0 },
+    { id: 'CR-0020', title: 'Sparking behaviour of wrought iron vs mild steel', submitter: 'K. Perera', submitted: '2026-11-29', status: 'pending', conflicts: 1, duplicates: 0 },
+    { id: 'CR-0019', title: 'Traditional tempering colour sequence', submitter: 'R. Senanayake', submitted: '2026-11-27', status: 'in-review', conflicts: 0, duplicates: 0 }
+  ],
+
+  inferenceTrace: [
+    { step: 1, type: 'fact', detail: '(assert (implement "kodaliya"))', source: 'user-input' },
+    { step: 2, type: 'fact', detail: '(assert (problem "visible-cracking"))', source: 'user-input' },
+    { step: 3, type: 'fact', detail: '(assert (material-class "high-carbon-steel"))', source: 'spark-test-observation' },
+    { step: 4, type: 'activation', detail: 'R-0041 crack-transverse-highcarbon — salience 10', source: 'conflict-set' },
+    { step: 5, type: 'activation', detail: 'R-0043 crack-longitudinal-forging — salience 10', source: 'conflict-set' },
+    { step: 6, type: 'fact', detail: '(assert (crack-orientation "transverse"))', source: 'user-input' },
+    { step: 7, type: 'fire', detail: 'R-0041 crack-transverse-highcarbon', source: 'inference-engine' },
+    { step: 8, type: 'derived', detail: '(hypothesis "quench-cracking" support strong)', source: 'R-0041' },
+    { step: 9, type: 'activation', detail: 'R-0042 quench-crack-requires-confirmation — salience 5', source: 'conflict-set' },
+    { step: 10, type: 'fire', detail: 'R-0042 quench-crack-requires-confirmation', source: 'inference-engine' },
+    { step: 11, type: 'derived', detail: '(request-observation "microstructure-exam")', source: 'R-0042' }
+  ]
+};
+
+/* ---------- UTILITIES ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const el = (tag, attrs = {}, children = []) => {
+  const n = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'class') n.className = v;
+    else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v !== undefined && v !== null) n.setAttribute(k, v);
+  });
+  (Array.isArray(children) ? children : [children]).forEach(c => {
+    if (c == null) return;
+    n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return n;
+};
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+function toast(message, type = 'info') {
+  const colors = { info: 'border-[var(--bronze)]', success: 'border-[var(--emerald)]', error: 'border-[var(--red)]' };
+  const t = el('div', { class: `card ${colors[type]} px-4 py-3 text-sm flex items-center gap-3 min-w-[260px]`, style: 'animation: pageIn 0.3s ease-out' }, [
+    el('span', { class: 'text-[var(--text)]' }, message)
+  ]);
+  $('#toasts').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3200);
+}
+
+/* ---------- THEME ---------- */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  store.theme = theme;
+  localStorage.setItem('ko14-theme', theme);
+  const label = $('#themeLabel');
+  if (label) label.textContent = theme.toUpperCase();
+  // swap icons
+  $$('[data-theme-icon]').forEach(i => {
+    i.innerHTML = theme === 'dark' ? '<i data-lucide="sun" class="w-4 h-4"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>';
+  });
+  lucide.createIcons();
+}
+function toggleTheme() { applyTheme(store.theme === 'dark' ? 'light' : 'dark'); }
+
+/* ---------- ROUTER ---------- */
+const ROUTES = {
+  dashboard: { title: 'Overview', render: renderDashboard },
+  consultation: { title: 'Expert Consultation', render: renderConsultation },
+  acquisition: { title: 'Knowledge Acquisition', render: renderAcquisition },
+  inference: { title: 'Inference Laboratory', render: renderInference },
+  knowledge: { title: 'Knowledge Repository', render: renderKnowledge },
+  rules: { title: 'Rule Explorer', render: renderRules },
+  sources: { title: 'Sources & Evidence', render: renderSources },
+  review: { title: 'Knowledge Review', render: renderReview },
+  evaluation: { title: 'Evaluation & Demo', render: renderEvaluation },
+  methodology: { title: 'Project Methodology', render: renderMethodology }
+};
+
+function navigate(route) {
+  if (!ROUTES[route]) route = 'dashboard';
+  store.route = route;
+  location.hash = '#/app/' + route;
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.route === route));
+  $('#breadcrumb').textContent = ROUTES[route].title;
+  const content = $('#appContent');
+  content.innerHTML = '';
+  content.appendChild(ROUTES[route].render());
+  lucide.createIcons();
+  // Close mobile sidebar
+  $('#sidebar').classList.add('-translate-x-full');
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+function parseHash() {
+  const h = location.hash || '#/';
+  if (h.startsWith('#/app/')) return { page: 'app', route: h.replace('#/app/', '') || 'dashboard' };
+  return { page: 'landing', route: '' };
+}
+
+function route() {
+  const { page, route: r } = parseHash();
+  $('#landing').classList.toggle('active', page === 'landing');
+  $('#app').classList.toggle('active', page === 'app');
+  if (page === 'app') {
+    navigate(r);
+    if (typeof initAppAnimations === 'function') initAppAnimations();
+  } else {
+    if (typeof initLandingAnimations === 'function') initLandingAnimations();
+  }
+}
+
+/* ============================================================
+   PAGE RENDERERS
+   ============================================================ */
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard() {
+  const root = el('div', { class: 'space-y-8' });
+
+  // Header
+  root.appendChild(el('div', {}, [
+    el('div', { class: 'flex items-center gap-3 mb-3' }, [
+      el('span', { class: 'badge badge-bronze' }, ['WORKSPACE']),
+      el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, 'Wednesday, 02 December 2026')
+    ]),
+    el('h1', { class: 'wordmark text-4xl md:text-5xl mb-3' }, 'Engineering Intelligence Workspace'),
+    el('p', { class: 'text-[var(--text-2)] max-w-2xl' }, 'KO14 is running in preview mode with fixture data. Connect the FastAPI backend to switch to live reasoning.')
+  ]));
+
+  // Stats row
+  const stats = [
+    { label: 'Knowledge Records', value: '142', delta: '+7 this week', icon: 'database', color: 'bronze' },
+    { label: 'Production Rules', value: '64', delta: '58 active', icon: 'file-code-2', color: 'bronze' },
+    { label: 'Consultations', value: '38', delta: '4 this week', icon: 'stethoscope', color: 'bronze' },
+    { label: 'Pending Review', value: '3', delta: '1 urgent', icon: 'clipboard-check', color: 'amber' }
+  ];
+  const statsGrid = el('div', { class: 'grid grid-cols-2 lg:grid-cols-4 gap-4' });
+  stats.forEach(s => {
+    statsGrid.appendChild(el('div', { class: 'card p-5' }, [
+      el('div', { class: 'flex items-start justify-between mb-4' }, [
+        el('div', { class: 'w-9 h-9 border border-[var(--border)] rounded-sm flex items-center justify-center' }, [
+          el('i', { 'data-lucide': s.icon, class: 'w-4 h-4 text-[var(--bronze)]' })
+        ]),
+        el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, s.delta)
+      ]),
+      el('div', { class: 'font-display text-3xl mb-1' }, s.value),
+      el('div', { class: 'text-xs text-[var(--text-3)] uppercase tracking-wider font-mono' }, s.label)
+    ]));
+  });
+  root.appendChild(statsGrid);
+
+  // Quick actions
+  const actions = el('div', { class: 'grid md:grid-cols-3 gap-4' }, [
+    quickActionCard('stethoscope', 'Start Expert Consultation', 'Investigate a metal implement problem with guided evidence gathering.', '#/app/consultation'),
+    quickActionCard('git-branch', 'Start Knowledge Acquisition', 'Transform a technical statement into structured candidate knowledge.', '#/app/acquisition'),
+    quickActionCard('microscope', 'Open Inference Laboratory', 'Inspect the CLIPS reasoning trace step by step.', '#/app/inference')
+  ]);
+  root.appendChild(actions);
+
+  // Two column: recent consultations + knowledge distribution
+  const twoCol = el('div', { class: 'grid lg:grid-cols-3 gap-6' });
+
+  // Recent consultations
+  const recent = el('div', { class: 'card lg:col-span-2' }, [
+    el('div', { class: 'flex items-center justify-between p-5 border-b border-[var(--border)]' }, [
+      el('div', {}, [
+        el('div', { class: 'font-display text-lg' }, 'Recent Consultations'),
+        el('div', { class: 'text-xs text-[var(--text-3)] font-mono mt-0.5' }, 'Last 4 sessions')
+      ]),
+      el('a', { href: '#/app/consultation', class: 'bronze-link text-xs' }, 'View all →')
+    ]),
+    el('div', { class: 'divide-y divide-[var(--border)]' },
+      FIXTURES.consultations.map(c => el('div', { class: 'p-5 flex items-center justify-between gap-4 hover:bg-[var(--surface-2)] transition cursor-pointer' }, [
+        el('div', { class: 'flex items-center gap-4 min-w-0' }, [
+          el('div', { class: 'font-mono text-xs text-[var(--text-3)] w-16 shrink-0' }, c.id),
+          el('div', { class: 'min-w-0' }, [
+            el('div', { class: 'text-sm truncate' }, c.implement),
+            el('div', { class: 'text-xs text-[var(--text-3)] mt-0.5' }, c.problem)
+          ])
+        ]),
+        el('div', { class: 'flex items-center gap-3 shrink-0' }, [
+          el('span', { class: `badge ${c.status === 'completed' ? 'badge-emerald' : 'badge-slate'}` }, c.status),
+          el('span', { class: 'font-mono text-xs text-[var(--text-3)] hidden md:inline' }, c.date)
+        ])
+      ]))
+    )
+  ]);
+  twoCol.appendChild(recent);
+
+  // Knowledge distribution
+  const dist = el('div', { class: 'card' }, [
+    el('div', { class: 'p-5 border-b border-[var(--border)]' }, [
+      el('div', { class: 'font-display text-lg' }, 'Knowledge Distribution'),
+      el('div', { class: 'text-xs text-[var(--text-3)] font-mono mt-0.5' }, 'By category')
+    ]),
+    el('div', { class: 'p-5 space-y-4' },
+      [
+        { label: 'Problem-solving', value: 42, color: 'var(--bronze)' },
+        { label: 'Scientific', value: 31, color: 'var(--blue)' },
+        { label: 'Indigenous', value: 24, color: 'var(--emerald)' },
+        { label: 'Domain', value: 28, color: 'var(--amber)' },
+        { label: 'Historical', value: 11, color: 'var(--text-3)' },
+        { label: 'Acquisition', value: 6, color: 'var(--red)' }
+      ].map(d => el('div', {}, [
+        el('div', { class: 'flex items-center justify-between mb-1.5' }, [
+          el('span', { class: 'text-sm' }, d.label),
+          el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, d.value)
+        ]),
+        el('div', { class: 'ev-bar' }, [
+          el('div', { style: `width:${(d.value/50)*100}%;background:${d.color}` })
+        ])
+      ]))
+    )
+  ]);
+  twoCol.appendChild(dist);
+  root.appendChild(twoCol);
+
+  // Inference engine status
+  const engineStatus = el('div', { class: 'card p-6' }, [
+    el('div', { class: 'flex items-center justify-between mb-5' }, [
+      el('div', { class: 'flex items-center gap-3' }, [
+        el('span', { class: 'status-led' }),
+        el('div', { class: 'font-display text-lg' }, 'Inference Engine Status'),
+      ]),
+      el('span', { class: 'badge badge-emerald' }, ['OPERATIONAL'])
+    ]),
+    el('div', { class: 'grid md:grid-cols-4 gap-4 font-mono text-xs' }, [
+      statusCell('Engine', 'CLIPS 6.41'),
+      statusCell('Strategy', 'Forward chaining'),
+      statusCell('Conflict resolution', 'Salience + specificity'),
+      statusCell('Last reasoning event', '2 min ago')
+    ])
+  ]);
+  root.appendChild(engineStatus);
+
+  return root;
+}
+
+function quickActionCard(icon, title, desc, href) {
+  return el('a', { href, class: 'card p-6 group block hover:border-[var(--bronze)] transition' }, [
+    el('div', { class: 'flex items-start justify-between mb-4' }, [
+      el('div', { class: 'w-10 h-10 border border-[var(--border)] rounded-sm flex items-center justify-center group-hover:border-[var(--bronze)] transition' }, [
+        el('i', { 'data-lucide': icon, class: 'w-4 h-4 text-[var(--bronze)]' })
+      ]),
+      el('i', { 'data-lucide': 'arrow-up-right', class: 'w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--bronze)] transition' })
+    ]),
+    el('div', { class: 'font-display text-lg mb-2' }, title),
+    el('div', { class: 'text-sm text-[var(--text-2)]' }, desc)
+  ]);
+}
+
+function statusCell(label, value) {
+  return el('div', { class: 'p-3 border border-[var(--border)] rounded-sm' }, [
+    el('div', { class: 'text-[var(--text-3)] uppercase tracking-wider mb-1' }, label),
+    el('div', { class: 'text-[var(--text)]' }, value)
+  ]);
+}
+
+/* ---------- CONSULTATION ---------- */
+function renderConsultation() {
+  const root = el('div', { class: 'space-y-6' });
+
+  // Header
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('div', { class: 'flex items-center gap-3 mb-2' }, [
+        el('span', { class: 'badge badge-bronze' }, ['MODE A · CONSULTATION']),
+        el('span', { class: 'badge' }, ['SESSION C-0092'])
+      ]),
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Technical Expert Consultation'),
+      el('p', { class: 'text-[var(--text-2)] mt-2 max-w-2xl' }, 'Guided evidence gathering for problems affecting ordinary non-weapon metal implements. The system will ask the minimum questions needed to discriminate between competing hypotheses.')
+    ]),
+    el('div', { class: 'flex gap-2' }, [
+      el('button', { class: 'btn', onclick: () => toast('Session exported', 'success') }, [el('i', { 'data-lucide': 'download', class: 'w-3.5 h-3.5' }), 'Export']),
+      el('button', { class: 'btn btn-primary', onclick: () => startConsultation() }, [el('i', { 'data-lucide': 'play', class: 'w-3.5 h-3.5' }), 'New Session'])
+    ])
+  ]));
+
+  // Three column layout
+  const grid = el('div', { class: 'grid lg:grid-cols-12 gap-6' }, [
+    renderConsultLeft(),
+    renderConsultCenter(),
+    renderConsultRight()
+  ]);
+  root.appendChild(grid);
+
+  return root;
+}
+
+function renderConsultLeft() {
+  return el('div', { class: 'lg:col-span-3 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Implement'),
+      el('div', { class: 'font-display text-lg mb-1' }, 'Kodaliya (හඬලිය)'),
+      el('div', { class: 'text-xs text-[var(--text-3)] mb-4' }, 'IMP-001 · Agricultural · Cutting'),
+      el('button', { class: 'btn w-full justify-center !py-2 text-xs', onclick: () => toast('Implement selector opened') }, [el('i', { 'data-lucide': 'swap', class: 'w-3 h-3' }), 'Change implement'])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Observations'),
+      el('div', { class: 'space-y-2 text-sm' }, [
+        observationRow('material-class', 'high-carbon-steel', 'supported'),
+        observationRow('defect-type', 'crack', 'supported'),
+        observationRow('crack-orientation', 'transverse', 'supported'),
+        observationRow('crack-location', 'cutting-edge', 'supported'),
+        observationRow('microstructure-exam', '—', 'missing')
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Missing Evidence'),
+      el('div', { class: 'space-y-2 text-sm' }, [
+        missingRow('microstructure-exam'),
+        missingRow('heat-treatment-history'),
+        missingRow('service-duration')
+      ])
+    ])
+  ]);
+}
+
+function observationRow(attr, value, state) {
+  const colors = { supported: 'badge-emerald', missing: 'badge-slate', contradicted: 'badge-red' };
+  return el('div', { class: 'flex items-center justify-between py-1.5 border-b border-[var(--border)] last:border-0' }, [
+    el('span', { class: 'font-mono text-xs text-[var(--text-2)]' }, attr),
+    el('div', { class: 'flex items-center gap-2' }, [
+      el('span', { class: 'font-mono text-xs' }, value),
+      el('span', { class: `badge ${colors[state]}` }, state)
+    ])
+  ]);
+}
+function missingRow(attr) {
+  return el('div', { class: 'flex items-center justify-between py-1.5 border-b border-[var(--border)] last:border-0' }, [
+    el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, attr),
+    el('span', { class: 'badge badge-slate' }, 'required')
+  ]);
+}
+
+function renderConsultCenter() {
+  return el('div', { class: 'lg:col-span-6 space-y-4' }, [
+    el('div', { class: 'card p-6' }, [
+      el('div', { class: 'flex items-center justify-between mb-5' }, [
+        el('div', { class: 'flex items-center gap-3' }, [
+          el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, 'QUESTION Q-0047'),
+          el('span', { class: 'badge badge-bronze' }, ['ACTIVE'])
+        ]),
+        el('div', { class: 'flex items-center gap-2' }, [
+          el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, 'Step 7 of ~12')
+        ])
+      ]),
+      el('div', { class: 'mb-6' }, [
+        el('div', { class: 'font-mono text-[0.65rem] tracking-widest text-[var(--text-3)] uppercase mb-2' }, 'Why this is being asked'),
+        el('p', { class: 'text-sm text-[var(--text-2)] italic' }, 'Required to discriminate between quench-cracking and forging-seam-defect hypotheses. Both are currently active in the conflict set.')
+      ]),
+      el('h2', { class: 'font-display text-2xl mb-6 leading-snug' }, 'Has the implement been examined under magnification to confirm the crack morphology?'),
+      el('div', { class: 'space-y-2 mb-6' }, [
+        consultOption('Yes — transverse crack with bright facet morphology'),
+        consultOption('Yes — but morphology is inconclusive'),
+        consultOption('No — examination not performed'),
+        consultOption('Unknown / not applicable')
+      ]),
+      el('div', { class: 'flex items-center justify-between pt-4 border-t border-[var(--border)]' }, [
+        el('button', { class: 'btn btn-ghost', onclick: () => toast('Previous question restored') }, [el('i', { 'data-lucide': 'arrow-left', class: 'w-3.5 h-3.5' }), 'Previous']),
+        el('button', { class: 'btn btn-primary', onclick: () => toast('Answer recorded · next question generated', 'success') }, ['Submit answer', el('i', { 'data-lucide': 'arrow-right', class: 'w-3.5 h-3.5' })])
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-3' }, 'Reasoning Trace · Live'),
+      el('div', { class: 'space-y-2 font-mono text-xs' }, [
+        traceRow('fact asserted', '(material-class "high-carbon-steel")', 'emerald'),
+        traceRow('rule activated', 'R-0041 crack-transverse-highcarbon', 'bronze'),
+        traceRow('rule fired', 'R-0041 → hypothesis quench-cracking', 'bronze'),
+        traceRow('request generated', '(request-observation "microstructure-exam")', 'blue')
+      ])
+    ])
+  ]);
+}
+
+function consultOption(label) {
+  return el('label', { class: 'flex items-center gap-3 p-3 border border-[var(--border)] rounded-sm cursor-pointer hover:border-[var(--bronze)] hover:bg-[var(--surface-2)] transition' }, [
+    el('input', { type: 'radio', name: 'q47', class: 'accent-[var(--bronze)]' }),
+    el('span', { class: 'text-sm' }, label)
+  ]);
+}
+
+function traceRow(type, detail, color) {
+  const colors = { emerald: 'var(--emerald)', bronze: 'var(--bronze)', blue: 'var(--blue)' };
+  return el('div', { class: 'flex items-start gap-3 py-1.5' }, [
+    el('span', { class: 'w-1.5 h-1.5 rounded-full mt-1.5 shrink-0', style: `background:${colors[color]}` }),
+    el('span', { class: 'text-[var(--text-3)] uppercase tracking-wider w-28 shrink-0' }, type),
+    el('span', { class: 'text-[var(--text)]' }, detail)
+  ]);
+}
+
+function renderConsultRight() {
+  return el('div', { class: 'lg:col-span-3 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Candidate Hypotheses'),
+      el('div', { class: 'space-y-4' }, [
+        hypothesisCard('quench-cracking', 'strong', 85, 'Supported by R-0041 · awaiting microstructure confirmation'),
+        hypothesisCard('forging-seam-defect', 'possible', 35, 'Weakened by transverse orientation · R-0043 no longer matches'),
+        hypothesisCard('service-overload', 'possible', 20, 'No direct evidence yet')
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Assessment Limitations'),
+      el('ul', { class: 'space-y-2 text-xs text-[var(--text-2)]' }, [
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'alert-triangle', class: 'w-3 h-3 text-[var(--amber)] shrink-0 mt-0.5' }), 'Preliminary — not a certified engineering inspection']),
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'alert-triangle', class: 'w-3 h-3 text-[var(--amber)] shrink-0 mt-0.5' }), 'Depends on practitioner-reported observations']),
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'alert-triangle', class: 'w-3 h-3 text-[var(--amber)] shrink-0 mt-0.5' }), 'Material history not independently verified'])
+      ])
+    ])
+  ]);
+}
+
+function hypothesisCard(name, state, confidence, note) {
+  const colors = { strong: 'emerald', possible: 'amber', contradicted: 'red' };
+  return el('div', { class: 'p-3 border border-[var(--border)] rounded-sm' }, [
+    el('div', { class: 'flex items-center justify-between mb-2' }, [
+      el('span', { class: 'font-mono text-sm' }, name),
+      el('span', { class: `badge badge-${colors[state]}` }, state)
+    ]),
+    el('div', { class: 'ev-bar mb-2' }, [el('div', { style: `width:${confidence}%;background:var(--${colors[state] === 'emerald' ? 'emerald' : colors[state] === 'amber' ? 'amber' : 'red'})` })]),
+    el('div', { class: 'text-xs text-[var(--text-3)]' }, note)
+  ]);
+}
+
+function startConsultation() {
+  toast('New consultation session initialised', 'success');
+}
+
+/* ---------- ACQUISITION ---------- */
+function renderAcquisition() {
+  const root = el('div', { class: 'space-y-6' });
+
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('div', { class: 'flex items-center gap-3 mb-2' }, [
+        el('span', { class: 'badge badge-emerald' }, ['MODE B · ACQUISITION']),
+        el('span', { class: 'badge' }, ['SESSION A-0034'])
+      ]),
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Knowledge Acquisition Studio'),
+      el('p', { class: 'text-[var(--text-2)] mt-2 max-w-2xl' }, 'Transform documented knowledge and practitioner statements into structured candidate knowledge. The system will identify missing conditions, contradictions and gaps.')
+    ])
+  ]));
+
+  // Pipeline
+  root.appendChild(renderAcquisitionPipeline());
+
+  // Three columns
+  const grid = el('div', { class: 'grid lg:grid-cols-12 gap-6' });
+
+  // Left: source statement
+  grid.appendChild(el('div', { class: 'lg:col-span-4 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Original Statement'),
+      el('textarea', { class: 'textarea', rows: 6, placeholder: 'Enter the knowledge statement as documented or reported…', value: 'When a kodaliya develops a transverse crack at the cutting edge and the material is known to be high-carbon steel, the blacksmiths say it was "burnt in the quench" — meaning it was cooled too fast after hardening.' }),
+      el('div', { class: 'mt-4 space-y-3' }, [
+        el('div', {}, [
+          el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider' }, 'Source'),
+          el('input', { class: 'input mt-1', value: 'S-003 · Field documentation, Alakolavava region' })
+        ]),
+        el('div', {}, [
+          el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider' }, 'Knowledge Category'),
+          el('select', { class: 'select mt-1' }, [
+            el('option', {}, 'Problem-solving'),
+            el('option', {}, 'Indigenous'),
+            el('option', {}, 'Scientific'),
+            el('option', {}, 'Domain')
+          ])
+        ])
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'User Evidence'),
+      el('div', { class: 'space-y-2 text-sm' }, [
+        el('div', { class: 'flex items-center gap-2 text-[var(--text-2)]' }, [el('i', { 'data-lucide': 'check-circle-2', class: 'w-3.5 h-3.5 text-[var(--emerald)]' }), 'Practitioner testimony recorded']),
+        el('div', { class: 'flex items-center gap-2 text-[var(--text-2)]' }, [el('i', { 'data-lucide': 'check-circle-2', class: 'w-3.5 h-3.5 text-[var(--emerald)]' }), 'Corroborating literature identified']),
+        el('div', { class: 'flex items-center gap-2 text-[var(--text-3)]' }, [el('i', { 'data-lucide': 'circle', class: 'w-3.5 h-3.5' }), 'Metallographic confirmation pending'])
+      ])
+    ])
+  ]));
+
+  // Center: clarification + editor
+  grid.appendChild(el('div', { class: 'lg:col-span-5 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'flex items-center justify-between mb-4' }, [
+        el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase' }, 'Clarification Dialogue'),
+        el('span', { class: 'badge badge-bronze' }, ['Q-3 of-5'])
+      ]),
+      el('p', { class: 'text-sm text-[var(--text)] mb-4 leading-relaxed' }, 'The statement mentions "cooled too fast". Can you specify the quenching medium typically used — water, oil, brine, or air — and whether pre-heating before quench is practised?'),
+      el('textarea', { class: 'textarea', rows: 3, placeholder: 'Your response…', value: 'Water quench is standard. Pre-heating is not consistently practised — depends on the blacksmith.' }),
+      el('div', { class: 'flex justify-end mt-3' }, [
+        el('button', { class: 'btn btn-primary !py-2', onclick: () => toast('Response recorded · next clarification generated', 'success') }, ['Submit', el('i', { 'data-lucide': 'arrow-right', class: 'w-3.5 h-3.5 ml-2' })])
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Structured Knowledge Editor'),
+      el('div', { class: 'space-y-3 text-sm' }, [
+        editorField('Conditions', '(material-class = high-carbon-steel)\n(quench-medium = water)\n(pre-heating = inconsistent)\n(defect = transverse-crack-at-edge)'),
+        editorField('Conclusion', '(hypothesis = quench-cracking)\n(support = strong)\n(mechanism = excessive-cooling-rate)'),
+        editorField('Exceptions', '(if tempering performed within 2h → support reduced)\n(if alloy steel → different mechanism applies)'),
+        editorField('Source', 'S-003 + S-008 (corroborated)')
+      ])
+    ])
+  ]));
+
+  // Right: findings
+  grid.appendChild(el('div', { class: 'lg:col-span-3 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Completeness Findings'),
+      el('div', { class: 'space-y-2' }, [
+        findingRow('Missing conditions', 1, 'amber'),
+        findingRow('Missing exceptions', 1, 'amber'),
+        findingRow('Potential contradictions', 0, 'emerald'),
+        findingRow('Duplicate coverage', 0, 'emerald'),
+        findingRow('Unsupported claims', 0, 'emerald')
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Candidate Rule'),
+      el('div', { class: 'code text-[0.7rem]' }, [
+        el('span', {}, '(defrule '),
+        el('span', { class: 'kw' }, 'quench-crack-water-no-preheat'),
+        el('span', {}, ')')
+      ]),
+      el('div', { class: 'mt-3 flex gap-2' }, [
+        el('button', { class: 'btn !py-1.5 text-xs flex-1', onclick: () => toast('Rule preview opened') }, 'Preview'),
+        el('button', { class: 'btn btn-primary !py-1.5 text-xs flex-1', onclick: () => toast('Submitted for review', 'success') }, 'Submit')
+      ])
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Validation Requirements'),
+      el('ul', { class: 'space-y-2 text-xs text-[var(--text-2)]' }, [
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'circle', class: 'w-3 h-3 shrink-0 mt-0.5 text-[var(--amber)]' }), 'Second practitioner confirmation']),
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'circle', class: 'w-3 h-3 shrink-0 mt-0.5 text-[var(--amber)]' }), 'Metallurgical mechanism reference']),
+        el('li', { class: 'flex gap-2' }, [el('i', { 'data-lucide': 'check-circle-2', class: 'w-3 h-3 shrink-0 mt-0.5 text-[var(--emerald)]' }), 'Source provenance verified'])
+      ])
+    ])
+  ]));
+
+  root.appendChild(grid);
+  return root;
+}
+
+function renderAcquisitionPipeline() {
+  const stages = [
+    { label: 'Statement', status: 'done' },
+    { label: 'Clarification', status: 'done' },
+    { label: 'Structured', status: 'active' },
+    { label: 'Candidate Rule', status: 'pending' },
+    { label: 'Review', status: 'pending' },
+    { label: 'Approved', status: 'pending' }
+  ];
+  return el('div', { class: 'card p-5' }, [
+    el('div', { class: 'flex items-center justify-between gap-2 overflow-x-auto' },
+      stages.map((s, i) => el('div', { class: 'flex items-center gap-2 shrink-0' }, [
+        el('div', { class: 'flex items-center gap-2' }, [
+          el('div', { class: `w-7 h-7 rounded-sm flex items-center justify-center text-xs font-mono border ${
+            s.status === 'done' ? 'bg-[var(--emerald)] border-[var(--emerald)] text-[var(--bg)]' :
+            s.status === 'active' ? 'bg-[var(--bronze)] border-[var(--bronze)] text-[var(--bg)]' :
+            'border-[var(--border)] text-[var(--text-3)]'
+          }` }, s.status === 'done' ? '✓' : (i+1)),
+          el('span', { class: `text-xs font-mono uppercase tracking-wider ${s.status === 'active' ? 'text-[var(--bronze)]' : 'text-[var(--text-3)]'}` }, s.label)
+        ]),
+        i < stages.length - 1 ? el('div', { class: `w-8 h-px ${s.status === 'done' ? 'bg-[var(--emerald)]' : 'bg-[var(--border)]'}` }) : null
+      ]))
+    )
+  ]);
+}
+
+function editorField(label, value) {
+  return el('div', {}, [
+    el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-1 block' }, label),
+    el('pre', { class: 'code text-[0.72rem] !p-3 !m-0' }, value)
+  ]);
+}
+
+function findingRow(label, count, color) {
+  return el('div', { class: 'flex items-center justify-between py-1.5 border-b border-[var(--border)] last:border-0' }, [
+    el('span', { class: 'text-sm' }, label),
+    el('span', { class: `badge badge-${color}` }, count)
+  ]);
+}
+
+/* ---------- INFERENCE LAB ---------- */
+function renderInference() {
+  const root = el('div', { class: 'space-y-6' });
+
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('div', { class: 'flex items-center gap-3 mb-2' }, [
+        el('span', { class: 'badge badge-bronze' }, ['INFERENCE LABORATORY']),
+        el('span', { class: 'badge' }, ['SESSION C-0091 · REPLAY'])
+      ]),
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Inspect the Reasoning'),
+      el('p', { class: 'text-[var(--text-2)] mt-2 max-w-2xl' }, 'Step through the actual CLIPS inference trace. Observe facts entering working memory, rules activating, firing, and derived facts emerging.')
+    ]),
+    el('div', { class: 'flex items-center gap-2' }, [
+      el('button', { class: 'btn !p-2', 'data-tip': 'Restart', onclick: () => replayStep(0) }, [el('i', { 'data-lucide': 'skip-back', class: 'w-4 h-4' })]),
+      el('button', { class: 'btn !p-2', 'data-tip': 'Previous', onclick: () => replayStep(Math.max(0, currentStep-1)) }, [el('i', { 'data-lucide': 'chevron-left', class: 'w-4 h-4' })]),
+      el('button', { class: 'btn btn-primary !p-2.5', id: 'playBtn', 'data-tip': 'Play', onclick: () => togglePlay() }, [el('i', { 'data-lucide': 'play', class: 'w-4 h-4' })]),
+      el('button', { class: 'btn !p-2', 'data-tip': 'Next', onclick: () => replayStep(Math.min(FIXTURES.inferenceTrace.length-1, currentStep+1)) }, [el('i', { 'data-lucide': 'chevron-right', class: 'w-4 h-4' })]),
+      el('button', { class: 'btn !p-2', 'data-tip': 'End', onclick: () => replayStep(FIXTURES.inferenceTrace.length-1) }, [el('i', { 'data-lucide': 'skip-forward', class: 'w-4 h-4' })]),
+      el('select', { class: 'select !py-2 !w-auto text-xs', onchange: e => { playbackSpeed = parseFloat(e.target.value); } }, [
+        el('option', { value: '0.5' }, '0.5×'),
+        el('option', { value: '1', selected: true }, '1×'),
+        el('option', { value: '2' }, '2×'),
+        el('option', { value: '4' }, '4×')
+      ])
+    ])
+  ]));
+
+  // Progress bar
+  root.appendChild(el('div', { class: 'card p-4' }, [
+    el('div', { class: 'flex items-center gap-1', id: 'stepIndicator' },
+      FIXTURES.inferenceTrace.map((_, i) => el('div', {
+        class: `timeline-dot ${i === 0 ? 'active' : ''}`,
+        'data-step': i,
+        onclick: () => replayStep(i),
+        style: 'cursor:pointer;flex:1'
+      }))
+    ),
+    el('div', { class: 'flex items-center justify-between mt-3 font-mono text-xs text-[var(--text-3)]' }, [
+      el('span', {}, 'Step 1 of 11'),
+      el('span', {}, 'fact · user-input')
+    ])
+  ]));
+
+  // Main grid
+  const grid = el('div', { class: 'grid lg:grid-cols-12 gap-6' });
+
+  // Working memory + hypotheses
+  grid.appendChild(el('div', { class: 'lg:col-span-4 space-y-4' }, [
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'flex items-center justify-between mb-4' }, [
+        el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase' }, 'Working Memory'),
+        el('span', { class: 'badge' }, '5 facts')
+      ]),
+      el('div', { class: 'space-y-1.5 font-mono text-xs', id: 'wmList' },
+        FIXTURES.inferenceTrace.filter(t => t.type === 'fact' || t.type === 'derived').slice(0, 4).map(t =>
+          el('div', { class: 'py-1.5 px-2 border-l-2 border-[var(--bronze)] bg-[var(--surface-2)]' }, t.detail)
+        )
+      )
+    ]),
+    el('div', { class: 'card p-5' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase mb-4' }, 'Candidate Hypotheses'),
+      el('div', { class: 'space-y-3' }, [
+        hypothesisCard('quench-cracking', 'strong', 85, 'Supported by R-0041'),
+        hypothesisCard('forging-seam-defect', 'possible', 35, 'Weakened by evidence')
+      ])
+    ])
+  ]));
+
+  // Reasoning graph
+  grid.appendChild(el('div', { class: 'lg:col-span-8 card p-5' }, [
+    el('div', { class: 'flex items-center justify-between mb-4' }, [
+      el('div', { class: 'font-mono text-xs tracking-widest text-[var(--text-3)] uppercase' }, 'Reasoning Graph'),
+      el('div', { class: 'flex items-center gap-2' }, [
+        el('button', { class: 'btn !py-1 !px-2 text-xs', onclick: () => resetGraph() }, [el('i', { 'data-lucide': 'maximize-2', class: 'w-3 h-3' }), 'Reset']),
+        el('button', { class: 'btn !py-1 !px-2 text-xs', onclick: () => toast('Graph exported') }, [el('i', { 'data-lucide': 'download', class: 'w-3 h-3' }), 'Export'])
+      ])
+    ]),
+    el('div', { id: 'inferenceGraph', style: 'width:100%;height:420px;background:var(--surface-2);border:1px solid var(--border);border-radius:3px;' })
+  ]));
+
+  root.appendChild(grid);
+
+  // Trace table
+  root.appendChild(el('div', { class: 'card' }, [
+    el('div', { class: 'p-5 border-b border-[var(--border)] flex items-center justify-between' }, [
+      el('div', { class: 'font-display text-lg' }, 'Inference Trace'),
+      el('span', { class: 'font-mono text-xs text-[var(--text-3)]' }, `${FIXTURES.inferenceTrace.length} events`)
+    ]),
+    el('div', { class: 'overflow-x-auto' }, [
+      el('table', { class: 'w-full text-sm' }, [
+        el('thead', {}, [
+          el('tr', { class: 'border-b border-[var(--border)] text-left font-mono text-xs text-[var(--text-3)] uppercase tracking-wider' }, [
+            el('th', { class: 'p-3 w-16' }, 'Step'),
+            el('th', { class: 'p-3 w-32' }, 'Type'),
+            el('th', { class: 'p-3' }, 'Detail'),
+            el('th', { class: 'p-3 w-40' }, 'Source')
+          ])
+        ]),
+        el('tbody', {},
+          FIXTURES.inferenceTrace.map(t => el('tr', { class: 'border-b border-[var(--border)] hover:bg-[var(--surface-2)] transition cursor-pointer', onclick: () => replayStep(t.step-1) }, [
+            el('td', { class: 'p-3 font-mono text-xs' }, t.step),
+            el('td', { class: 'p-3' }, [el('span', { class: `badge badge-${typeColor(t.type)}` }, t.type)]),
+            el('td', { class: 'p-3 font-mono text-xs' }, t.detail),
+            el('td', { class: 'p-3 text-[var(--text-3)] text-xs' }, t.source)
+          ]))
+        )
+      ])
+    ])
+  ]));
+
+  setTimeout(initInferenceGraph, 100);
+  return root;
+}
+
+function typeColor(type) {
+  return { fact: 'blue', activation: 'bronze', fire: 'bronze', derived: 'emerald' }[type] || 'slate';
+}
+
+let currentStep = 0;
+let playbackSpeed = 1;
+let playInterval = null;
+
+function replayStep(idx) {
+  currentStep = idx;
+  const trace = FIXTURES.inferenceTrace[idx];
+  if (!trace) return;
+  $$('#stepIndicator .timeline-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+    d.classList.toggle('done', i < idx);
+  });
+  toast(`Step ${idx+1}: ${trace.type}`, 'info');
+}
+function togglePlay() {
+  if (playInterval) {
+    clearInterval(playInterval);
+    playInterval = null;
+    $('#playBtn').innerHTML = '<i data-lucide="play" class="w-4 h-4"></i>';
+  } else {
+    playInterval = setInterval(() => {
+      if (currentStep >= FIXTURES.inferenceTrace.length - 1) {
+        clearInterval(playInterval); playInterval = null;
+        $('#playBtn').innerHTML = '<i data-lucide="play" class="w-4 h-4"></i>';
+        lucide.createIcons();
+        return;
+      }
+      replayStep(currentStep + 1);
+    }, 1500 / playbackSpeed);
+    $('#playBtn').innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i>';
+  }
+  lucide.createIcons();
+}
+
+function initInferenceGraph() {
+  const container = $('#inferenceGraph');
+  if (!container) return;
+  const width = container.clientWidth;
+  const height = 420;
+
+  const svg = d3.select(container).append('svg')
+    .attr('width', width).attr('height', height)
+    .attr('viewBox', `0 0 ${width} ${height}`);
+
+  const g = svg.append('g');
+
+  const nodes = [
+    { id: 'f1', type: 'fact', label: 'implement=kodaliya', x: 80, y: 80 },
+    { id: 'f2', type: 'fact', label: 'problem=cracking', x: 80, y: 180 },
+    { id: 'f3', type: 'fact', label: 'material=high-carbon', x: 80, y: 280 },
+    { id: 'f4', type: 'fact', label: 'crack=transverse', x: 80, y: 360 },
+    { id: 'r1', type: 'rule', label: 'R-0041', x: width/2, y: 160 },
+    { id: 'r2', type: 'rule', label: 'R-0042', x: width/2, y: 280 },
+    { id: 'h1', type: 'hypothesis', label: 'quench-cracking', x: width - 100, y: 160 },
+    { id: 'o1', type: 'request', label: 'request microstructure', x: width - 100, y: 280 }
+  ];
+
+  const links = [
+    { source: 'f1', target: 'r1' }, { source: 'f2', target: 'r1' },
+    { source: 'f3', target: 'r1' }, { source: 'f4', target: 'r1' },
+    { source: 'r1', target: 'h1' }, { source: 'h1', target: 'r2' },
+    { source: 'r2', target: 'o1' }
+  ];
+
+  const colors = { fact: '#6B88A8', rule: '#C69B65', hypothesis: '#5F8A72', request: '#C9A24A' };
+
+  // Links
+  g.selectAll('line').data(links).enter().append('line')
+    .attr('x1', d => nodes.find(n => n.id === d.source).x)
+    .attr('y1', d => nodes.find(n => n.id === d.source).y)
+    .attr('x2', d => nodes.find(n => n.id === d.target).x)
+    .attr('y2', d => nodes.find(n => n.id === d.target).y)
+    .attr('stroke', 'var(--border-strong)')
+    .attr('stroke-width', 1.5)
+    .attr('marker-end', 'url(#arrow)');
+
+  svg.append('defs').append('marker').attr('id', 'arrow')
+    .attr('viewBox', '0 -5 10 10').attr('refX', 8).attr('refY', 0)
+    .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
+    .append('path').attr('d', 'M0,-5L10,0L0,5').attr('fill', 'var(--border-strong)');
+
+  // Nodes
+  const nodeG = g.selectAll('.node').data(nodes).enter().append('g')
+    .attr('transform', d => `translate(${d.x},${d.y})`)
+    .attr('class', 'k-node')
+    .style('cursor', 'pointer');
+
+  nodeG.append('circle')
+    .attr('r', d => d.type === 'rule' ? 22 : 18)
+    .attr('fill', 'var(--surface)')
+    .attr('stroke', d => colors[d.type])
+    .attr('stroke-width', 1.5);
+
+  nodeG.append('text')
+    .attr('text-anchor', 'middle')
+    .attr('dy', d => d.type === 'rule' ? -32 : (d.y > 300 ? 38 : -28))
+    .attr('fill', 'var(--text)')
+    .attr('font-family', 'JetBrains Mono')
+    .attr('font-size', 10)
+    .text(d => d.label);
+
+  nodeG.on('click', (e, d) => toast(`Node: ${d.label} (${d.type})`));
+
+  // Zoom
+  const zoom = d3.zoom().scaleExtent([0.5, 2]).on('zoom', e => g.attr('transform', e.transform));
+  svg.call(zoom);
+}
+
+function resetGraph() {
+  const container = $('#inferenceGraph');
+  if (container) container.innerHTML = '';
+  initInferenceGraph();
+  toast('Graph reset', 'info');
+}
+
+/* ---------- KNOWLEDGE REPOSITORY ---------- */
+function renderKnowledge() {
+  const root = el('div', { class: 'space-y-6' });
+
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Knowledge Repository'),
+      el('p', { class: 'text-[var(--text-2)] mt-2' }, `${FIXTURES.knowledge.length} records · searchable technical knowledge library`)
+    ]),
+    el('div', { class: 'flex gap-2' }, [
+      el('button', { class: 'btn', onclick: () => toast('Exported to JSON') }, [el('i', { 'data-lucide': 'download', class: 'w-3.5 h-3.5' }), 'Export']),
+      el('button', { class: 'btn btn-primary', onclick: () => { location.hash = '#/app/acquisition'; } }, [el('i', { 'data-lucide': 'plus', class: 'w-3.5 h-3.5' }), 'New record'])
+    ])
+  ]));
+
+  // Filters
+  const filters = el('div', { class: 'card p-4 grid md:grid-cols-4 gap-3' }, [
+    el('div', {}, [
+      el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-1 block' }, 'Search'),
+      el('input', { class: 'input', placeholder: 'Title, statement, ID…', id: 'kSearch', oninput: debounce(filterKnowledge, 200) })
+    ]),
+    filterSelect('Category', ['All', 'Problem-solving', 'Scientific', 'Indigenous', 'Domain', 'Historical']),
+    filterSelect('Status', ['All', 'approved', 'under-review', 'pending', 'rejected']),
+    filterSelect('Evidence type', ['All', 'Practitioner', 'Literature', 'Observation', 'Inferred'])
+  ]);
+  root.appendChild(filters);
+
+  // Tabs
+  const tabs = el('div', { class: 'flex items-center gap-1 border-b border-[var(--border)]' }, [
+    el('div', { class: 'tab active', 'data-tab': 'table' }, 'Table view'),
+    el('div', { class: 'tab', 'data-tab': 'cards' }, 'Card view')
+  ]);
+  root.appendChild(tabs);
+
+  // Table
+  const table = el('div', { class: 'card overflow-x-auto', id: 'kTable' }, [
+    el('table', { class: 'w-full text-sm' }, [
+      el('thead', {}, [
+        el('tr', { class: 'border-b border-[var(--border)] text-left font-mono text-xs text-[var(--text-3)] uppercase tracking-wider' }, [
+          el('th', { class: 'p-3' }, 'ID'),
+          el('th', { class: 'p-3' }, 'Title'),
+          el('th', { class: 'p-3' }, 'Category'),
+          el('th', { class: 'p-3' }, 'Status'),
+          el('th', { class: 'p-3' }, 'Source'),
+          el('th', { class: 'p-3' }, 'Rules'),
+          el('th', { class: 'p-3' }, 'Version'),
+          el('th', { class: 'p-3 w-10' }, '')
+        ])
+      ]),
+      el('tbody', { id: 'kBody' },
+        FIXTURES.knowledge.map(k => el('tr', { class: 'border-b border-[var(--border)] hover:bg-[var(--surface-2)] transition cursor-pointer', onclick: () => openKnowledgeDetail(k) }, [
+          el('td', { class: 'p-3 font-mono text-xs text-[var(--bronze)]' }, k.id),
+          el('td', { class: 'p-3' }, [
+            el('div', { class: 'font-medium' }, k.title),
+            el('div', { class: 'text-xs text-[var(--text-3)] mt-0.5 line-clamp-1' }, k.statement)
+          ]),
+          el('td', { class: 'p-3' }, [el('span', { class: 'badge' }, k.category)]),
+          el('td', { class: 'p-3' }, [el('span', { class: `badge badge-${k.status === 'approved' ? 'emerald' : k.status === 'under-review' ? 'amber' : 'slate'}` }, k.status)]),
+          el('td', { class: 'p-3 font-mono text-xs' }, k.source),
+          el('td', { class: 'p-3 font-mono text-xs' }, k.rules.join(', ')),
+          el('td', { class: 'p-3 font-mono text-xs text-[var(--text-3)]' }, 'v' + k.version),
+          el('td', { class: 'p-3' }, [el('i', { 'data-lucide': 'chevron-right', class: 'w-4 h-4 text-[var(--text-3)]' })])
+        ]))
+      )
+    ])
+  ]);
+  root.appendChild(table);
+
+  return root;
+}
+
+function filterSelect(label, options) {
+  return el('div', {}, [
+    el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-1 block' }, label),
+    el('select', { class: 'select' }, options.map(o => el('option', {}, o)))
+  ]);
+}
+
+function filterKnowledge() { /* debounced filter hook */ }
+
+function openKnowledgeDetail(k) {
+  toast(`Opened ${k.id}: ${k.title}`, 'info');
+}
+
+/* ---------- RULE EXPLORER ---------- */
+function renderRules() {
+  const root = el('div', { class: 'space-y-6' });
+
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Rule Explorer'),
+      el('p', { class: 'text-[var(--text-2)] mt-2' }, `${FIXTURES.rules.length} production rules · inspectable CLIPS implementation`)
+    ])
+  ]));
+
+  // Filters
+  root.appendChild(el('div', { class: 'card p-4 grid md:grid-cols-5 gap-3' }, [
+    el('div', { class: 'md:col-span-2' }, [
+      el('label', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-1 block' }, 'Search rule ID or name'),
+      el('input', { class: 'input', placeholder: 'R-0041, crack-transverse…', id: 'ruleSearch', oninput: debounce(filterRules, 200) })
+    ]),
+    filterSelect('Category', ['All', 'Diagnosis', 'Identification', 'Validation']),
+    filterSelect('Status', ['All', 'active', 'deprecated', 'draft']),
+    filterSelect('Source', ['All', 'S-003', 'S-008', 'S-012', 'S-015', 'S-019'])
+  ]));
+
+  // Rules list
+  const list = el('div', { class: 'space-y-3', id: 'rulesList' },
+    FIXTURES.rules.map(r => el('div', { class: 'card p-5' }, [
+      el('div', { class: 'flex flex-wrap items-start justify-between gap-4 mb-4' }, [
+        el('div', { class: 'flex items-start gap-4 min-w-0' }, [
+          el('div', { class: 'font-mono text-sm text-[var(--bronze)] shrink-0' }, r.id),
+          el('div', { class: 'min-w-0' }, [
+            el('div', { class: 'font-display text-lg' }, r.name),
+            el('div', { class: 'flex items-center gap-2 mt-1 flex-wrap' }, [
+              el('span', { class: 'badge' }, r.category),
+              el('span', { class: 'badge' }, ['salience ', String(r.salience)]),
+              el('span', { class: 'badge badge-emerald' }, r.status),
+              el('span', { class: 'badge' }, r.source)
+            ])
+          ])
+        ]),
+        el('div', { class: 'flex gap-2' }, [
+          el('button', { class: 'btn !py-1 !px-2 text-xs', onclick: () => { navigator.clipboard.writeText(r.id); toast('Rule ID copied', 'success'); } }, [el('i', { 'data-lucide': 'copy', class: 'w-3 h-3' }), 'Copy ID']),
+          el('button', { class: 'btn !py-1 !px-2 text-xs', onclick: () => { navigator.clipboard.writeText(r.file); toast('File path copied', 'success'); } }, [el('i', { 'data-lucide': 'file-code', class: 'w-3 h-3' }), 'Path'])
+        ])
+      ]),
+      el('div', { class: 'grid md:grid-cols-2 gap-4 mb-4' }, [
+        el('div', {}, [
+          el('div', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-2' }, 'Conditions'),
+          el('div', { class: 'code !p-3 text-[0.72rem]' }, r.conditions.map(c => el('div', {}, c)).reduce((acc, c) => (acc.push(c), acc), []))
+        ]),
+        el('div', {}, [
+          el('div', { class: 'text-xs text-[var(--text-3)] font-mono uppercase tracking-wider mb-2' }, 'Consequences'),
+          el('div', { class: 'code !p-3 text-[0.72rem]' }, r.consequences.map(c => el('div', {}, c)).reduce((acc, c) => (acc.push(c), acc), []))
+        ])
+      ]),
+      el('div', { class: 'flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-[var(--border)] text-xs' }, [
+        el('div', { class: 'flex items-center gap-2' }, [el('i', { 'data-lucide': 'file-text', class: 'w-3 h-3 text-[var(--text-3)]' }), el('span', { class: 'font-mono text-[var(--text-2)]' }, r.file)]),
+        el('div', { class: 'text-[var(--text-2)]' }, r.explanation)
+      ])
+    ]))
+  );
+  root.appendChild(list);
+
+  return root;
+}
+
+function filterRules() { /* hook */ }
+
+/* ---------- SOURCES ---------- */
+function renderSources() {
+  const root = el('div', { class: 'space-y-6' });
+  root.appendChild(el('div', {}, [
+    el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Sources & Evidence'),
+    el('p', { class: 'text-[var(--text-2)] mt-2' }, 'Traceability from technical conclusions back to documented knowledge.')
+  ]));
+
+  root.appendChild(el('div', { class: 'card overflow-x-auto' }, [
+    el('table', { class: 'w-full text-sm' }, [
+      el('thead', {}, [
+        el('tr', { class: 'border-b border-[var(--border)] text-left font-mono text-xs text-[var(--text-3)] uppercase tracking-wider' }, [
+          el('th', { class: 'p-3' }, 'ID'),
+          el('th', { class: 'p-3' }, 'Title / Author'),
+          el('th', { class: 'p-3' }, 'Category'),
+          el('th', { class: 'p-3' }, 'Year'),
+          el('th', { class: 'p-3' }, 'Access'),
+          el('th', { class: 'p-3' }, 'Records'),
+          el('th', { class: 'p-3' }, 'Rules')
+        ])
+      ]),
+      el('tbody', {},
+        FIXTURES.sources.map(s => el('tr', { class: 'border-b border-[var(--border)] hover:bg-[var(--surface-2)] transition' }, [
+          el('td', { class: 'p-3 font-mono text-xs text-[var(--bronze)]' }, s.id),
+          el('td', { class: 'p-3' }, [
+            el('div', { class: 'font-medium' }, s.title),
+            el('div', { class: 'text-xs text-[var(--text-3)] mt-0.5' }, s.author)
+          ]),
+          el('td', { class: 'p-3' }, [el('span', { class: 'badge' }, s.category)]),
+          el('td', { class: 'p-3 font-mono text-xs' }, s.year),
+          el('td', { class: 'p-3' }, [el('span', { class: `badge badge-${s.access === 'available' ? 'emerald' : s.access === 'restricted' ? 'amber' : 'slate'}` }, s.access)]),
+          el('td', { class: 'p-3 font-mono text-xs' }, s.records),
+          el('td', { class: 'p-3 font-mono text-xs' }, s.rules)
+        ]))
+      )
+    ])
+  ]));
+
+  return root;
+}
+
+/* ---------- REVIEW ---------- */
+function renderReview() {
+  const root = el('div', { class: 'space-y-6' });
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Knowledge Review'),
+      el('p', { class: 'text-[var(--text-2)] mt-2' }, 'Review candidate knowledge before activation in the knowledge base.')
+    ]),
+    el('div', { class: 'flex gap-2' }, [
+      el('span', { class: 'badge badge-amber' }, ['3 PENDING']),
+      el('span', { class: 'badge' }, ['1 IN REVIEW'])
+    ])
+  ]));
+
+  root.appendChild(el('div', { class: 'space-y-3' },
+    FIXTURES.reviewQueue.map(r => el('div', { class: 'card p-5' }, [
+      el('div', { class: 'flex flex-wrap items-start justify-between gap-4 mb-4' }, [
+        el('div', {}, [
+          el('div', { class: 'flex items-center gap-2 mb-1' }, [
+            el('span', { class: 'font-mono text-xs text-[var(--bronze)]' }, r.id),
+            el('span', { class: `badge badge-${r.status === 'pending' ? 'amber' : 'bronze'}` }, r.status)
+          ]),
+          el('div', { class: 'font-display text-lg' }, r.title),
+          el('div', { class: 'text-xs text-[var(--text-3)] mt-1' }, `Submitted by ${r.submitter} · ${r.submitted}`)
+        ]),
+        el('div', { class: 'flex gap-2' }, [
+          el('button', { class: 'btn !py-1.5 text-xs', onclick: () => toast('Rejected (confirmation required)') }, [el('i', { 'data-lucide': 'x', class: 'w-3 h-3' }), 'Reject']),
+          el('button', { class: 'btn btn-primary !py-1.5 text-xs', onclick: () => toast('Approved · candidate activated', 'success') }, [el('i', { 'data-lucide': 'check', class: 'w-3 h-3' }), 'Approve'])
+        ])
+      ]),
+      el('div', { class: 'grid md:grid-cols-3 gap-3 text-xs' }, [
+        el('div', { class: 'p-3 border border-[var(--border)] rounded-sm' }, [
+          el('div', { class: 'text-[var(--text-3)] font-mono uppercase tracking-wider mb-1' }, 'Conflicts'),
+          el('div', { class: 'font-display text-xl' }, r.conflicts)
+        ]),
+        el('div', { class: 'p-3 border border-[var(--border)] rounded-sm' }, [
+          el('div', { class: 'text-[var(--text-3)] font-mono uppercase tracking-wider mb-1' }, 'Duplicates'),
+          el('div', { class: 'font-display text-xl' }, r.duplicates)
+        ]),
+        el('div', { class: 'p-3 border border-[var(--border)] rounded-sm' }, [
+          el('div', { class: 'text-[var(--text-3)] font-mono uppercase tracking-wider mb-1' }, 'Completeness'),
+          el('div', { class: 'font-display text-xl text-[var(--emerald)]' }, '92%')
+        ])
+      ])
+    ]))
+  ));
+
+  return root;
+}
+
+/* ---------- EVALUATION ---------- */
+function renderEvaluation() {
+  const root = el('div', { class: 'space-y-6' });
+  root.appendChild(el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+    el('div', {}, [
+      el('div', { class: 'flex items-center gap-3 mb-2' }, [
+        el('span', { class: 'badge badge-bronze' }, ['DEMONSTRATION']),
+        el('span', { class: 'badge' }, ['SYNTHETIC SCENARIOS'])
+      ]),
+      el('h1', { class: 'wordmark text-3xl md:text-4xl' }, 'Evaluation & Demonstration'),
+      el('p', { class: 'text-[var(--text-2)] mt-2 max-w-2xl' }, 'Documented scenarios illustrating Expert System characteristics. Synthetic examples are explicitly labelled.')
+    ]),
+    el('button', { class: 'btn btn-primary', onclick: () => startProfessorDemo() }, [el('i', { 'data-lucide': 'presentation', class: 'w-3.5 h-3.5' }), 'Professor Demo Mode'])
+  ]));
+
+  const scenarios = [
+    { title: 'Missing information', desc: 'System requests microstructure examination to discriminate between competing crack hypotheses.', characteristic: 'Explainable questioning' },
+    { title: 'Competing hypotheses', desc: 'Quench-cracking and forging-seam-defect both active; evidence progressively discriminates.', characteristic: 'Cover-and-differentiate' },
+    { title: 'Repeated deformation', desc: 'Progressive bending pattern triggers fatigue-overload hypothesis with strong support.', characteristic: 'Pattern recognition' },
+    { title: 'Unknown material history', desc: 'System falls back to observable characteristics and requests spark-test observation.', characteristic: 'Graceful uncertainty' },
+    { title: 'Visible cracks', desc: 'Crack orientation and location drive hypothesis selection through specific rules.', characteristic: 'Specificity preference' },
+    { title: 'Conflicting observations', desc: 'Conflicting evidence recorded; system flags for qualified inspection rather than false certainty.', characteristic: 'Qualified conclusions' },
+    { title: 'Knowledge acquisition', desc: 'Informal practitioner statement transformed through clarification into structured candidate.', characteristic: 'Acquisition workflow' },
+    { title: 'Candidate review', desc: 'Candidate flagged for contradiction with existing rule; reviewer alerted before approval.', characteristic: 'Validation' }
+  ];
+
+  root.appendChild(el('div', { class: 'grid md:grid-cols-2 gap-4' },
+    scenarios.map((s, i) => el('div', { class: 'card p-5 group hover:border-[var(--bronze)] transition cursor-pointer', onclick: () => toast(`Scenario ${i+1}: ${s.title}`) }, [
+      el('div', { class: 'flex items-start justify-between mb-3' }, [
+        el('span', { class: 'font-mono text-xs text-[var(--bronze)]' }, `SCENARIO ${String(i+1).padStart(2,'0')}`),
+        el('i', { 'data-lucide': 'arrow-up-right', class: 'w-4 h-4 text-[var(--text-3)] group-hover:text-[var(--bronze)] transition' })
+      ]),
+      el('div', { class: 'font-display text-lg mb-2' }, s.title),
+      el('p', { class: 'text-sm text-[var(--text-2)] mb-3' }, s.desc),
+      el('div', { class: 'flex items-center gap-2 pt-3 border-t border-[var(--border)]' }, [
+        el('span', { class: 'badge badge-bronze' }, s.characteristic)
+      ])
+    ]))
+  ));
+
+  return root;
+}
+
+function startProfessorDemo() {
+  toast('Professor Demo Mode: guided walkthrough initiated', 'success');
+  setTimeout(() => { location.hash = '#/app/consultation'; }, 1200);
+}
+
+/* ---------- METHODOLOGY ---------- */
+function renderMethodology() {
+  const root = el('div', { class: 'space-y-8 max-w-5xl' });
+
+  root.appendChild(el('div', {}, [
+    el('div', { class: 'flex items-center gap-3 mb-3' }, [
+      el('span', { class: 'badge badge-bronze' }, ['METHODOLOGY']),
+    ]),
+    el('h1', { class: 'wordmark text-3xl md:text-5xl mb-4' }, 'Project Methodology'),
+    el('p', { class: 'text-[var(--text-2)] text-lg' }, 'KO14: An Explainable Expert System for Tacit Knowledge Acquisition and Representation — A Case Study of Sri Lankan Traditional Blacksmithing.')
+  ]));
+
+  const sections = [
+    { num: '01', title: 'Name Origin', content: 'KO14 derives from the archaeological identifier of Dehigaha-ala-kanda, an ancient iron-production site associated with the Alakolavava region near Sigiriya. The name represents documented indigenous technological intelligence and metallurgical heritage — not an authentic archaeological symbol.' },
+    { num: '02', title: 'Expert System Architecture', content: 'KO14 implements a production-rule Expert System with a clear separation between the Knowledge Base (domain, scientific, problem-solving, historical knowledge), the Inference Engine (CLIPS-based forward chaining), Working Memory (runtime facts), and the Explanation Facility (traceable reasoning paths).' },
+    { num: '03', title: 'Domain Knowledge', content: 'Domain knowledge covers material identification, tool classification, defect taxonomy, repairability assessment and quality criteria specific to traditional blacksmithing implements. It is sourced from practitioner testimony, field documentation and corroborating scientific literature.' },
+    { num: '04', title: 'Problem-Solving Knowledge', content: 'Problem-solving knowledge encodes diagnostic heuristics — which observations support which hypotheses, what evidence discriminates between competing explanations, and when conclusions must remain qualified.' },
+    { num: '05', title: 'CLIPS Inference Engine', content: 'The CLIPS (C Language Integrated Production System) engine provides the match-resolve-act cycle. CLIPSPy exposes this to Python, which is served by FastAPI to the frontend.' },
+    { num: '06', title: 'Forward Chaining', content: 'KO14 uses forward chaining: the engine matches facts in Working Memory against rule conditions, forms the conflict set, resolves conflicts, fires the selected rule, and asserts new facts — repeating until no rules match or a stopping condition is reached.' },
+    { num: '07', title: 'Conflict Resolution', content: 'Primary strategy is salience ordering. Tie-breakers are specificity (more specific rules preferred) and recency (facts asserted later preferred). This is over-layered with a MOLE-inspired cover-and-differentiate strategy for hypothesis discrimination.' },
+    { num: '08', title: 'MOLE-inspired Cover-and-Differentiate', content: 'MOLE (Joseph, 1987) covers all observations with initial hypotheses, then identifies distinguishing observations that differentiate between them. KO14 adapts this to drive its questioning strategy — asking the minimum questions needed to discriminate.' },
+    { num: '09', title: 'KADS 4-Layer Model', content: 'Knowledge is organised following KADS: Domain layer (entities and relations), Inference layer (primitive reasoning steps), Task layer (diagnosis, assessment, acquisition), and Strategic layer (control and questioning policies).' },
+    { num: '10', title: 'Knowledge Acquisition', content: 'Mode B transforms informal statements through a clarification dialogue into structured candidate knowledge, identifying missing conditions, contradictions, unsupported claims and duplicate coverage before submission for review.' },
+    { num: '11', title: 'Uncertainty Handling', content: 'KO14 does not fabricate numerical confidence. Evidence states are qualitative (supported, possible, contradicted, insufficient). Conclusions are explicitly qualified when evidence is incomplete.' },
+    { num: '12', title: 'Explainability', content: 'Every conclusion traces back through fired rules to the underlying evidence and source knowledge. The Inference Laboratory provides step-by-step replay of actual reasoning events.' },
+    { num: '13', title: 'Knowledge Validation', content: 'Candidate knowledge is checked for contradictions with existing rules, duplicate coverage, missing conditions and unsupported claims. Approval requires explicit reviewer confirmation.' },
+    { num: '14', title: 'Technology Responsibility Map', content: 'Backend (Python/FastAPI/CLIPS) owns reasoning, knowledge storage and trace generation. Frontend (HTML/JS/Tailwind/GSAP/D3) owns user interaction, visualisation and presentation. The frontend never reproduces domain reasoning in JavaScript.' }
+  ];
+
+  root.appendChild(el('div', { class: 'space-y-3' },
+    sections.map(s => el('details', { class: 'card group' }, [
+      el('summary', { class: 'p-5 cursor-pointer flex items-center gap-4 list-none hover:bg-[var(--surface-2)] transition' }, [
+        el('span', { class: 'font-mono text-xs text-[var(--bronze)] shrink-0' }, s.num),
+        el('span', { class: 'font-display text-lg flex-1' }, s.title),
+        el('i', { 'data-lucide': 'chevron-down', class: 'w-4 h-4 text-[var(--text-3)] transition group-open:rotate-180' })
+      ]),
+      el('div', { class: 'px-5 pb-5 pt-0 text-[var(--text-2)] leading-relaxed border-t border-[var(--border)] pt-4 ml-8' }, s.content)
+    ]))
+  ));
+
+  return root;
+}
+
+/* ============================================================
+   LANDING ANIMATIONS (GSAP)
+   ============================================================ */
+function initLandingAnimations() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero entrance
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.to('.hero-meta', { opacity: 1, y: 0, duration: 0.6 })
+    .from('.hero-line span', { y: '110%', duration: 0.9, stagger: 0.12 }, '-=0.3')
+    .to('.hero-sub', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+    .to('.hero-cta', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+    .to('.hero-viz', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
+    .to('.hero-scroll', { opacity: 1, duration: 0.6 }, '-=0.3');
+
+  // Scroll-triggered reveals
+  gsap.utils.toArray('.reveal-card').forEach(card => {
+    gsap.from(card, {
+      scrollTrigger: { trigger: card, start: 'top 85%' },
+      y: 30, opacity: 0, duration: 0.8, ease: 'power2.out'
+    });
+  });
+
+  gsap.utils.toArray('.reveal-text').forEach(t => {
+    gsap.from(t, {
+      scrollTrigger: { trigger: t, start: 'top 85%' },
+      y: 20, opacity: 0, duration: 0.7
+    });
+  });
+
+  // Hero knowledge graph
+  initHeroGraph();
+  initArchDiagram();
+}
+
+function initHeroGraph() {
+  const container = $('#heroGraph');
+  if (!container || container.children.length > 0) return;
+  const width = container.clientWidth;
+  const height = 340;
+
+  const svg = d3.select(container).append('svg')
+    .attr('width', width).attr('height', height)
+    .attr('viewBox', `0 0 ${width} ${height}`);
+
+  const nodes = [
+    { id: 'indigenous', label: 'Indigenous Knowledge', x: 80, y: 80, r: 28 },
+    { id: 'scientific', label: 'Scientific Knowledge', x: 80, y: 260, r: 28 },
+    { id: 'acquisition', label: 'Knowledge Acquisition', x: width * 0.3, y: 170, r: 26 },
+    { id: 'kb', label: 'Knowledge Base', x: width * 0.5, y: 170, r: 34 },
+    { id: 'rules', label: 'Production Rules', x: width * 0.7, y: 80, r: 26 },
+    { id: 'clips', label: 'CLIPS Inference', x: width * 0.7, y: 260, r: 26 },
+    { id: 'explanation', label: 'Explanation', x: width - 80, y: 170, r: 28 }
+  ];
+
+  const links = [
+    ['indigenous', 'acquisition'], ['scientific', 'acquisition'],
+    ['acquisition', 'kb'], ['kb', 'rules'], ['kb', 'clips'],
+    ['rules', 'clips'], ['clips', 'explanation']
+  ];
+
+  const g = svg.append('g');
+
+  // Links with animated dash
+  g.selectAll('path').data(links).enter().append('path')
+    .attr('d', d => {
+      const s = nodes.find(n => n.id === d[0]);
+      const t = nodes.find(n => n.id === d[1]);
+      const mx = (s.x + t.x) / 2;
+      return `M ${s.x} ${s.y} Q ${mx} ${s.y} ${t.x} ${t.y}`;
+    })
+    .attr('fill', 'none')
+    .attr('stroke', 'var(--border-strong)')
+    .attr('stroke-width', 1.2)
+    .attr('stroke-dasharray', '4 4')
+    .each(function() {
+      const len = this.getTotalLength();
+      d3.select(this)
+        .attr('stroke-dasharray', len)
+        .attr('stroke-dashoffset', len)
+        .transition().duration(1500).delay((_, i) => i * 150)
+        .attr('stroke-dashoffset', 0)
+        .transition().duration(800).delay(2000)
+        .attr('stroke-dasharray', '4 4');
+    });
+
+  // Nodes
+  const nodeG = g.selectAll('.node').data(nodes).enter().append('g')
+    .attr('transform', d => `translate(${d.x},${d.y})`)
+    .style('opacity', 0);
+
+  nodeG.transition().delay((_, i) => 400 + i * 120).duration(600)
+    .style('opacity', 1);
+
+  nodeG.append('circle')
+    .attr('r', d => d.r)
+    .attr('fill', 'var(--surface)')
+    .attr('stroke', 'var(--bronze)')
+    .attr('stroke-width', 1.2);
+
+  nodeG.append('circle')
+    .attr('r', d => d.r * 0.35)
+    .attr('fill', 'var(--bronze)')
+    .attr('opacity', 0.25);
+
+  nodeG.append('text')
+    .attr('text-anchor', 'middle')
+    .attr('dy', d => d.r + 18)
+    .attr('fill', 'var(--text-2)')
+    .attr('font-family', 'Inter')
+    .attr('font-size', 11)
+    .text(d => d.label);
+
+  // Pulse animation on KB node
+  const kbNode = nodeG.filter(d => d.id === 'kb');
+  kbNode.append('circle')
+    .attr('r', 34).attr('fill', 'none')
+    .attr('stroke', 'var(--bronze)').attr('stroke-width', 1)
+    .attr('opacity', 0.6)
+    .append('animate')
+    .attr('attributeName', 'r').attr('from', 34).attr('to', 52).attr('dur', '2s').attr('repeatCount', 'indefinite');
+  kbNode.select('circle:last-of-type')
+    .append('animate')
+    .attr('attributeName', 'opacity').attr('from', 0.6).attr('to', 0).attr('dur', '2s').attr('repeatCount', 'indefinite');
+}
+
+function initArchDiagram() {
+  const container = $('#archDiagram');
+  if (!container || container.children.length > 0) return;
+  const width = container.clientWidth;
+  const height = 360;
+
+  const svg = d3.select(container).append('svg')
+    .attr('width', width).attr('height', height)
+    .attr('viewBox', `0 0 ${width} ${height}`);
+
+  const layers = [
+    { label: 'Presentation', sub: 'HTML · JS · Tailwind · GSAP · D3', x: 60, w: width - 120, color: 'var(--bronze)' },
+    { label: 'API Layer', sub: 'Fetch · Preview / Live provider', x: 100, w: width - 200, color: 'var(--blue)' },
+    { label: 'FastAPI', sub: 'HTTP · OpenAPI · Pydantic', x: 140, w: width - 280, color: 'var(--emerald)' },
+    { label: 'CLIPS Engine', sub: 'CLIPSPy · Forward chaining', x: 180, w: width - 360, color: 'var(--amber)' },
+    { label: 'Knowledge Store', sub: 'SQLAlchemy · SQLite · Versioned', x: 220, w: width - 440, color: 'var(--red)' }
+  ];
+
+  layers.forEach((l, i) => {
+    const g = svg.append('g').attr('transform', `translate(${(width - l.w)/2},${l.x})`).style('opacity', 0);
+    g.transition().delay(i * 150).duration(600).style('opacity', 1);
+
+    g.append('rect')
+      .attr('width', l.w).attr('height', 50)
+      .attr('fill', 'var(--surface-2)')
+      .attr('stroke', l.color)
+      .attr('stroke-width', 1.2)
+      .attr('rx', 2);
+
+    g.append('text')
+      .attr('x', 20).attr('y', 22)
+      .attr('fill', 'var(--text)')
+      .attr('font-family', 'Space Grotesk')
+      .attr('font-size', 15)
+      .text(l.label);
+
+    g.append('text')
+      .attr('x', 20).attr('y', 40)
+      .attr('fill', 'var(--text-3)')
+      .attr('font-family', 'JetBrains Mono')
+      .attr('font-size', 10)
+      .text(l.sub);
+  });
+
+  // Arrows
+  for (let i = 0; i < layers.length - 1; i++) {
+    const y1 = layers[i].x + 50;
+    const y2 = layers[i+1].x;
+    svg.append('line')
+      .attr('x1', width/2).attr('y1', y1)
+      .attr('x2', width/2).attr('y2', y2)
+      .attr('stroke', 'var(--border-strong)')
+      .attr('stroke-width', 1)
+      .attr('stroke-dasharray', '3 3');
+  }
+}
+
+/* ============================================================
+   APP ANIMATIONS
+   ============================================================ */
+function initAppAnimations() {
+  // Minimal — app pages rely on CSS transitions for snappiness
+}
+
+/* ============================================================
+   INITIALISATION
+   ============================================================ */
+function init() {
+  applyTheme(store.theme);
+
+  // Sidebar nav
+  $$('.nav-item').forEach(item => {
+    item.addEventListener('click', () => navigate(item.dataset.route));
+  });
+
+  // Theme toggles
+  $('#themeToggleLanding').addEventListener('click', toggleTheme);
+  $('#themeToggleApp').addEventListener('click', toggleTheme);
+
+  // Sidebar mobile
+  $('#sidebarOpen').addEventListener('click', () => $('#sidebar').classList.remove('-translate-x-full'));
+  $('#sidebarClose').addEventListener('click', () => $('#sidebar').classList.add('-translate-x-full'));
+
+  // Global search (demo)
+  $('#globalSearch').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      toast(`Search: "${e.target.value}"`, 'info');
+    }
+  });
+
+  // Cmd+K
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      const input = $('#globalSearch');
+      if (input) input.focus();
+    }
+  });
+
+  // Routing
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Icons
+  lucide.createIcons();
+
+  // Scan line (subtle)
+  const scan = document.createElement('div');
+  scan.className = 'scan-line no-print';
+  document.body.appendChild(scan);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

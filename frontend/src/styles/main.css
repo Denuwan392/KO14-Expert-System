@@ -1,0 +1,407 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: "Inter", "Noto Sans Sinhala", system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+::selection {
+  background: var(--bronze);
+  color: #101215;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.018;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hr-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-3);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.hr-label::before,
+.hr-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.bronze-link {
+  position: relative;
+  color: var(--bronze);
+  transition: color 0.2s;
+}
+.bronze-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.bronze-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  font-family: "Inter", "Noto Sans Sinhala", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--bronze);
+  color: var(--bronze);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--bronze);
+  color: #101215;
+  border-color: var(--bronze);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--bronze-light);
+  color: #101215;
+}
+.btn-danger {
+  background: rgba(184, 103, 92, 0.16);
+  color: var(--red);
+  border-color: rgba(184, 103, 92, 0.45);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  font-family: "JetBrains Mono", "Noto Sans Sinhala", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.badge-bronze {
+  color: var(--bronze);
+  border-color: rgba(198, 155, 101, 0.35);
+  background: rgba(198, 155, 101, 0.09);
+}
+.badge-emerald {
+  color: var(--emerald);
+  border-color: rgba(95, 138, 114, 0.35);
+  background: rgba(95, 138, 114, 0.09);
+}
+.badge-amber {
+  color: var(--amber);
+  border-color: rgba(201, 162, 74, 0.35);
+  background: rgba(201, 162, 74, 0.09);
+}
+.badge-red {
+  color: var(--red);
+  border-color: rgba(184, 103, 92, 0.35);
+  background: rgba(184, 103, 92, 0.09);
+}
+.badge-blue {
+  color: var(--blue);
+  border-color: rgba(107, 136, 168, 0.35);
+  background: rgba(107, 136, 168, 0.09);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-family: "Inter", "Noto Sans Sinhala", sans-serif;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--bronze);
+  background: var(--surface);
+}
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: "JetBrains Mono", "Noto Sans Sinhala", monospace;
+  font-size: 0.8rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.52rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  border: 1px solid transparent;
+  text-decoration: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+.nav-item:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.nav-item.active {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  background: var(--bronze);
+}
+
+.tab {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-3);
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.tab:hover {
+  color: var(--text-2);
+}
+.tab.active {
+  color: var(--bronze);
+  border-bottom-color: var(--bronze);
+}
+
+.code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.9rem;
+  overflow-x: auto;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code .kw {
+  color: var(--bronze);
+}
+.code .str {
+  color: var(--emerald);
+}
+.code .cmt {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+.wordmark {
+  font-family: "Space Grotesk", "Noto Sans Sinhala", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.si {
+  font-family: "Noto Sans Sinhala", sans-serif;
+  line-height: 1.65;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.timeline-dot {
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.timeline-dot.active {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  box-shadow: 0 0 0 3px rgba(198, 155, 101, 0.2);
+}
+.timeline-dot.done {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.status-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 6px var(--emerald);
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-enter {
+  animation: pageIn 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111418 !important;
+  }
+  .card {
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+    color: #111418 !important;
+  }
+}
