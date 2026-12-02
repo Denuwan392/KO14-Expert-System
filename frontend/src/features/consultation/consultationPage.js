@@ -1,4 +1,5 @@
 import { store } from "@/app/store.js";
+import { formField, segmentedControl } from "@/components/forms/controls.js";
 import { refreshIcons } from "@/components/layout/icons.js";
 import { label, downloadText } from "@/utils/assessment.js";
 import { el } from "@/utils/dom.js";
@@ -75,20 +76,36 @@ export async function renderConsultationPage(container) {
       if (!row) {
         if (selectedTask) {
           const item = catalog.tasks[selectedTask];
-          const objective = el(
-            "select",
-            { class: "select", "aria-label": "Investigation objective" },
-            [
-              el("option", { value: selectedTask }, si ? item.sinhala : item.title),
-              selectedTask === "testing"
-                ? el("option", { value: "quality" }, "Compare a documented requirement")
-                : null,
-            ],
-          );
+          const taskIndex = Object.keys(catalog.tasks)
+            .filter((key) => key !== "quality")
+            .indexOf(selectedTask);
+          let selectedObjective = selectedTask;
+          const objective =
+            selectedTask === "testing"
+              ? el(
+                  "select",
+                  {
+                    class: "select max-w-md",
+                    "aria-label": "Investigation objective",
+                    onchange: (e) => {
+                      selectedObjective = e.target.value;
+                    },
+                  },
+                  [
+                    el("option", { value: selectedTask }, si ? item.sinhala : item.title),
+                    el("option", { value: "quality" }, "Compare a documented requirement"),
+                  ],
+                )
+              : null;
           const initial = el(
             "select",
-            { class: "select", "aria-label": "Initial evidence" },
-            ["unset", "yes", "no", "unknown"].map((v) => el("option", { value: v }, v)),
+            { class: "select max-w-xs", "aria-label": "Initial evidence" },
+            [
+              ["unset", text("Not provided", "සපයා නැත")],
+              ["yes", label("yes")],
+              ["no", label("no")],
+              ["unknown", label("unknown")],
+            ].map(([v, textLabel]) => el("option", { value: v }, textLabel)),
           );
           const firstKey = {
             materials: "documentation",
@@ -99,90 +116,92 @@ export async function renderConsultationPage(container) {
             failure: "crack",
           }[selectedTask];
           const term = el("input", {
-            class: "input",
+            class: "input max-w-xs",
             "aria-label": "Published term",
-            placeholder: "Optional published term, e.g. de-keti",
+            placeholder: "e.g. de-keti",
           });
-          root.append(
-            el("section", { class: "card p-5 space-y-4 max-w-3xl" }, [
-              el("h2", { class: "text-xl" }, si ? item.sinhala : item.title),
-              el("label", {}, [
-                el("span", {}, text("Investigation objective", "විමර්ශන අරමුණ")),
-                objective,
-              ]),
+          const setupError = el("p", { role: "alert", class: "text-xs text-[var(--red)]" });
+          const mainCard = el("section", { class: "card p-6 space-y-5" }, [
+            el("div", { class: "space-y-2" }, [
               el(
-                "div",
-                { class: "flex gap-2" },
-                ["Guided", "Advanced"].map((mode) =>
-                  el(
-                    "button",
-                    {
-                      class: "btn",
-                      type: "button",
-                      "aria-pressed": String(advanced === (mode === "Advanced")),
-                      onclick: () => {
-                        advanced = mode === "Advanced";
-                        draw();
-                      },
-                    },
-                    mode,
-                  ),
-                ),
+                "span",
+                { class: "badge badge-bronze" },
+                `KB${taskIndex >= 0 ? taskIndex + 1 : 1} · ${selectedTask}`,
               ),
-              el("label", {}, [el("span", {}, catalog.fields[firstKey]), initial]),
-              selectedTask === "indigenous"
-                ? el("label", {}, [el("span", {}, "Published term"), term])
-                : null,
+              el("h2", { class: "font-display text-xl font-medium" }, si ? item.sinhala : item.title),
               el(
                 "p",
-                { class: "text-sm" },
-                "Provide an initial report if available. Additional evidence is selected by the Expert System.",
+                { class: "text-sm text-[var(--text-2)] leading-relaxed" },
+                si ? sinhalaPurpose[selectedTask] : purpose[selectedTask],
               ),
+            ]),
+            objective
+              ? formField(
+                  text("Investigation objective", "විමර්ශන අරමුණ"),
+                  objective,
+                )
+              : null,
+            formField(
+              text("Investigation mode", "විමර්ශන මාදිලිය"),
+              segmentedControl({
+                ariaLabel: "Investigation mode",
+                value: advanced ? "Advanced" : "Guided",
+                options: [
+                  { value: "Guided", label: "Guided" },
+                  { value: "Advanced", label: "Advanced" },
+                ],
+                onChange: (mode) => {
+                  advanced = mode === "Advanced";
+                  draw();
+                },
+              }),
+              "Guided asks one discriminating question at a time; Advanced opens all domain inputs.",
+            ),
+            formField(
+              catalog.fields[firstKey],
+              initial,
+              "Provide an initial report if available. Additional evidence is selected by the Expert System.",
+            ),
+            selectedTask === "indigenous"
+              ? formField(
+                  "Published term",
+                  term,
+                  "Optional published term, e.g. de-keti.",
+                )
+              : null,
+            setupError,
+            el("div", { class: "flex flex-wrap items-center gap-3 pt-1" }, [
               el(
                 "button",
                 {
+                  type: "button",
                   class: "btn btn-primary",
                   onclick: async () => {
+                    setupError.textContent = "";
                     try {
                       row = await request("/consultations", {
-                        task: objective.value,
+                        task: selectedObjective,
                         ...(selectedTask === "indigenous" && term.value.trim()
                           ? { term: term.value.trim() }
                           : {}),
                         observations:
-                          initial.value === "unset" || objective.value !== selectedTask
+                          initial.value === "unset" || selectedObjective !== selectedTask
                             ? {}
                             : { [firstKey]: initial.value },
                       });
                       draw();
                     } catch (error) {
-                      root.append(el("p", { role: "alert" }, error.message));
+                      setupError.textContent = error.message;
                     }
                   },
                 },
                 text("Start investigation", "විමර්ශනය අරඹන්න"),
               ),
-              el("details", {}, [
-                el("summary", {}, "Documented knowledge"),
-                ...item.records.map((record) =>
-                  el("p", {}, [
-                    record.conclusion,
-                    " ",
-                    el(
-                      "a",
-                      {
-                        href: "#/app/sources?id=" + record.source_id,
-                        class: "assessment-source",
-                      },
-                      sources[record.source_id]?.title || record.source_id,
-                    ),
-                  ]),
-                ),
-              ]),
               el(
                 "button",
                 {
-                  class: "btn",
+                  type: "button",
+                  class: "btn btn-ghost",
                   onclick: () => {
                     selectedTask = null;
                     draw();
@@ -191,7 +210,46 @@ export async function renderConsultationPage(container) {
                 "Back to domains",
               ),
             ]),
-          );
+          ]);
+          const contextCard = el("aside", { class: "card p-6 space-y-4" }, [
+            el("h3", { class: "font-display text-base font-medium" }, "Investigation scope & context"),
+            el("div", { class: "space-y-1.5" }, [
+              el("div", { class: "meta-text uppercase tracking-wider" }, "Evidence fields in scope"),
+              el(
+                "div",
+                { class: "flex flex-wrap gap-1.5" },
+                (item.fields || []).map((fieldKey) =>
+                  el("span", { class: "badge" }, catalog.fields[fieldKey] || fieldKey),
+                ),
+              ),
+            ]),
+            el("details", { class: "technical-details border-t border-[var(--border)] pt-3" }, [
+              el("summary", {}, `Documented knowledge (${item.records.length})`),
+              el(
+                "div",
+                { class: "space-y-2.5 pt-2" },
+                item.records.map((record) =>
+                  el("div", { class: "p-2.5 rounded bg-[var(--surface-2)] border border-[var(--border)] space-y-1 text-xs" }, [
+                    el("p", { class: "text-[var(--text-2)] leading-relaxed" }, record.conclusion),
+                    el(
+                      "a",
+                      {
+                        href: "#/app/sources?id=" + record.source_id,
+                        class: "assessment-source inline-block",
+                      },
+                      sources[record.source_id]?.title || record.source_id,
+                    ),
+                  ]),
+                ),
+              ),
+            ]),
+            el(
+              "p",
+              { class: "text-xs text-[var(--text-3)] border-t border-[var(--border)] pt-3 leading-relaxed" },
+              "Finite curated question policy; source verification is not practitioner validation.",
+            ),
+          ]);
+          root.append(el("div", { class: "setup-grid" }, [mainCard, contextCard]));
           return;
         }
         const grid = el("div", { class: "domain-grid" });
@@ -268,54 +326,54 @@ export async function renderConsultationPage(container) {
             ),
           ),
         );
-      root.append(
-        el("h2", { class: "text-xl" }, item.title),
-        modeControl(expert, (v) => {
-          expert = v;
-          draw();
-        }),
-      );
       let appendix = false;
       root.append(
-        el("div", { class: "no-print flex flex-wrap items-center gap-2 text-xs" }, [
-          el(
-            "button",
-            {
-              class: "btn",
-              onclick: () =>
-                downloadText(
-                  JSON.stringify(row, null, 2),
-                  `ko14-investigation-${row.id}.json`,
-                  "application/json",
-                ),
-            },
-            "Export JSON",
-          ),
-          el(
-            "button",
-            {
-              class: "btn",
-              onclick: () =>
-                printAssessment(
-                  {
-                    ...row,
-                    request: row.request,
-                    result: row.result,
-                  },
-                  sources,
-                  appendix,
-                ),
-            },
-            label("print"),
-          ),
-          el("label", { class: "flex items-center gap-2" }, [
-            el("input", {
-              type: "checkbox",
-              onchange: (e) => {
-                appendix = e.target.checked;
-              },
+        el("div", { class: "card p-4 flex flex-wrap items-center justify-between gap-4" }, [
+          el("h2", { class: "font-display text-xl font-medium" }, item.title),
+          el("div", { class: "no-print flex flex-wrap items-center gap-3 text-xs" }, [
+            modeControl(expert, (v) => {
+              expert = v;
+              draw();
             }),
-            label("appendix"),
+            el(
+              "button",
+              {
+                class: "btn",
+                onclick: () =>
+                  downloadText(
+                    JSON.stringify(row, null, 2),
+                    `ko14-investigation-${row.id}.json`,
+                    "application/json",
+                  ),
+              },
+              "Export JSON",
+            ),
+            el(
+              "button",
+              {
+                class: "btn",
+                onclick: () =>
+                  printAssessment(
+                    {
+                      ...row,
+                      request: row.request,
+                      result: row.result,
+                    },
+                    sources,
+                    appendix,
+                  ),
+              },
+              label("print"),
+            ),
+            el("label", { class: "flex items-center gap-2 text-xs text-[var(--text-2)] cursor-pointer" }, [
+              el("input", {
+                type: "checkbox",
+                onchange: (e) => {
+                  appendix = e.target.checked;
+                },
+              }),
+              label("appendix"),
+            ]),
           ]),
         ]),
       );
@@ -363,7 +421,7 @@ export async function renderConsultationPage(container) {
                     selected: (row.request.observations[key] || "unset") === value,
                     disabled: value === "unset",
                   },
-                  label(value),
+                  value === "unset" ? text("Not provided", "සපයා නැත") : label(value),
                 ),
               ),
             ),
@@ -629,15 +687,16 @@ export async function renderConsultationPage(container) {
           },
           "Finish with available evidence",
         ),
-        el("h3", {}, "Assessment"),
+        el("h3", { class: "font-display text-base font-medium pt-2" }, "Assessment"),
         el(
           "div",
-          { class: "flex flex-wrap gap-2", role: "tablist" },
+          { class: "tab-bar", role: "tablist" },
           ["findings", "evidence", "sources", "trace"].map((name) =>
             el(
               "button",
               {
-                class: "btn",
+                type: "button",
+                class: `tab ${tab === name ? "active" : ""}`,
                 role: "tab",
                 "aria-selected": String(tab === name),
                 onclick: () => {
