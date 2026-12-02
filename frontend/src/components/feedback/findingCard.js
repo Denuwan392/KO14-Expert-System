@@ -5,13 +5,17 @@ export function renderFindingCard(finding, kindLabel = null) {
     el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
       el("div", { class: "flex flex-wrap items-center gap-2" }, [
         kindLabel ? el("span", { class: "badge" }, kindLabel) : null,
+        finding.layer ? el("span", { class: "badge badge-blue" }, finding.layer) : null,
         el("span", { class: "font-mono text-xs font-semibold text-[var(--text)]" }, finding.code),
         el("span", { class: `badge ${stateBadgeClass(finding.state)}` }, finding.state),
       ]),
       el(
         "span",
         { class: "font-mono text-[11px] text-[var(--text-3)]" },
-        `priority ${finding.priority}`,
+        [
+          finding.fact_id != null ? `f-${finding.fact_id} · ` : "",
+          `priority ${finding.priority}`,
+        ].join(""),
       ),
     ]),
     el("p", { class: "text-sm leading-relaxed text-[var(--text-2)]" }, finding.text),
@@ -39,6 +43,9 @@ export function renderFindingCard(finding, kindLabel = null) {
               finding.source,
             ),
           ])
+        : null,
+      Array.isArray(finding.premises) && finding.premises.length > 0
+        ? el("span", { class: "font-mono text-[11px]" }, `Premises: ${finding.premises.join(", ")}`)
         : null,
       Array.isArray(finding.evidence) && finding.evidence.length > 0
         ? el(

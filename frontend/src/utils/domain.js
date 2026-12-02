@@ -24,6 +24,10 @@ export const OBSERVATION_KEYS = [
   { key: "ferrous", label: "Ferrous material", desc: "Record identifies iron or steel" },
   { key: "use_known", label: "Intended use documented", desc: "Intended implement use is documented" },
   { key: "history_known", label: "Repair history known", desc: "Record of previous repairs or damage" },
+  { key: "handle_curve", label: "Curved handle profile", desc: "Handle shows intentional curvature" },
+  { key: "prior_profile_same", label: "Prior profile matches", desc: "Working profile matches earlier reference" },
+  { key: "blade_affected", label: "Blade area affected", desc: "Reported issue affects the working blade" },
+  { key: "same_tool_reference", label: "Same-tool comparator", desc: "Comparison uses the same tool design" },
 ];
 
 export const OBSERVATION_VALUES = [
@@ -33,10 +37,27 @@ export const OBSERVATION_VALUES = [
   { value: "conflicting", label: "Conflicting" },
 ];
 
+export const CANDIDATE_CATEGORIES = [
+  { value: "evidence_request", label: "evidence_request — Evidence-gathering production" },
+  { value: "classification", label: "classification — Material-document availability" },
+];
+
 export const ACTION_CODES = [
-  { value: "request_history", label: "request_history — Dated account of use & repairs" },
-  { value: "request_inspection", label: "request_inspection — Independent physical inspection" },
-  { value: "request_material_record", label: "request_material_record — Implement material record" },
+  { value: "request_history", category: "evidence_request", label: "request_history — Dated account of use & repairs" },
+  { value: "request_inspection", category: "evidence_request", label: "request_inspection — Independent physical inspection" },
+  { value: "request_material_record", category: "evidence_request", label: "request_material_record — Implement material record" },
+  { value: "identity_documented", category: "classification", label: "identity_documented — Material documentation reported" },
+  { value: "identity_unresolved", category: "classification", label: "identity_unresolved — Material documentation absent" },
+];
+
+export const SOURCE_USES = [
+  "historical_description",
+  "indigenous_terminology",
+  "contemporary_documented_practice",
+  "scientific_principle",
+  "operational_engineering_guidance",
+  "methodological_knowledge",
+  "synthetic_demonstration",
 ];
 
 export const SCOPES = [

@@ -165,4 +165,24 @@ export const apiClient = {
       { method: "POST", body: JSON.stringify(payload) },
       options,
     ),
+
+  classifyProfile: (payload, options) =>
+    request("/classifications", { method: "POST", body: JSON.stringify(payload) }, options),
+
+  registerSource: (payload, options) =>
+    request("/review/sources", { method: "POST", body: JSON.stringify(payload) }, options),
+  getSourceReview: (id, options) =>
+    request(`/review/sources/${encodeURIComponent(id)}`, { method: "GET" }, options),
+  approveSource: (id, payload, options) =>
+    request(
+      `/review/sources/${encodeURIComponent(id)}/approve`,
+      { method: "POST", body: JSON.stringify(payload) },
+      options,
+    ),
+  rejectSource: (id, payload, options) =>
+    request(
+      `/review/sources/${encodeURIComponent(id)}/reject`,
+      { method: "POST", body: JSON.stringify(payload) },
+      options,
+    ),
 };
