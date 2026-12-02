@@ -71,10 +71,75 @@ export async function renderConsultationPage(container, query = {}) {
       t("consultation.startBtn", locale),
     ]);
 
+    let startMode = "guided";
+    const advSection = el("div", { class: "hidden space-y-2" }, [
+      el(
+        "div",
+        { class: "text-xs font-mono uppercase tracking-wider text-[var(--text-3)]" },
+        "Initial Observations (Optional — leave unset to let CLIPS ask)",
+      ),
+      el(
+        "div",
+        { class: "grid sm:grid-cols-2 gap-2" },
+        OBSERVATION_KEYS.map((obs) => {
+          const sel = el(
+            "select",
+            {
+              class: "select !w-auto !py-1 !px-2 text-xs",
+              "aria-label": `Initial observation ${obs.label}`,
+              onchange: () => {
+                if (!sel.value) delete initialObs[obs.key];
+                else initialObs[obs.key] = sel.value;
+              },
+            },
+            [
+              el("option", { value: "" }, "Unset"),
+              ...OBSERVATION_VALUES.map((v) => el("option", { value: v.value }, v.label)),
+            ],
+          );
+          return el(
+            "div",
+            {
+              class:
+                "flex items-center justify-between gap-2 p-2 border border-[var(--border)] rounded-sm bg-[var(--surface-2)] text-xs",
+            },
+            [el("div", { class: "min-w-0 font-medium" }, label(obs.key, locale)), sel],
+          );
+        }),
+      ),
+    ]);
+
+    const modeTabs = el("div", { class: "inline-flex rounded border border-[var(--border)] bg-[var(--surface-2)] p-0.5" });
+    const renderModeTabs = () => {
+      modeTabs.innerHTML = "";
+      [
+        ["guided", label("guidedMode", locale)],
+        ["advanced", label("advancedMode", locale)],
+      ].forEach(([id, title]) => {
+        const active = startMode === id;
+        modeTabs.appendChild(
+          el(
+            "button",
+            {
+              type: "button",
+              class: `px-3 py-1 rounded-sm text-xs font-medium transition ${active ? "bg-[var(--bronze)] text-[#101215]" : "text-[var(--text-2)]"}`,
+              onclick: () => {
+                startMode = id;
+                advSection.classList.toggle("hidden", startMode === "guided");
+                renderModeTabs();
+              },
+            },
+            title,
+          ),
+        );
+      });
+    };
+    renderModeTabs();
+
     const form = el(
       "form",
       {
-        class: "card p-6 lg:col-span-8 space-y-5",
+        class: "card p-6 lg:col-span-8 space-y-4",
         onsubmit: async (e) => {
           e.preventDefault();
           errorSlot.innerHTML = "";
@@ -84,7 +149,7 @@ export async function renderConsultationPage(container, query = {}) {
               tool: toolSel.value,
               intended_use: useSel.value,
               scope: scopeSel.value,
-              observations: initialObs,
+              observations: startMode === "guided" ? {} : initialObs,
             });
             store.recordConsultSession(
               created.id,
@@ -100,11 +165,14 @@ export async function renderConsultationPage(container, query = {}) {
         },
       },
       [
-        el(
-          "h2",
-          { class: "font-display text-lg font-medium" },
-          "Start New Consultation Session",
-        ),
+        el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
+          el(
+            "h2",
+            { class: "font-display text-lg font-medium" },
+            "Start New Consultation Session",
+          ),
+          modeTabs,
+        ]),
         el("div", { class: "grid sm:grid-cols-3 gap-4" }, [
           el("div", {}, [
             el(
@@ -143,49 +211,7 @@ export async function renderConsultationPage(container, query = {}) {
             scopeSel,
           ]),
         ]),
-        el("div", { class: "space-y-2" }, [
-          el(
-            "div",
-            { class: "text-xs font-mono uppercase tracking-wider text-[var(--text-3)]" },
-            "Initial Observations (Optional — leave unset to let CLIPS ask)",
-          ),
-          el(
-            "div",
-            { class: "grid sm:grid-cols-2 gap-2" },
-            OBSERVATION_KEYS.map((obs) => {
-              const sel = el(
-                "select",
-                {
-                  class: "select !w-auto !py-1 !px-2 text-xs",
-                  "aria-label": `Initial observation ${obs.label}`,
-                  onchange: () => {
-                    if (!sel.value) delete initialObs[obs.key];
-                    else initialObs[obs.key] = sel.value;
-                  },
-                },
-                [
-                  el("option", { value: "" }, "Unset"),
-                  ...OBSERVATION_VALUES.map((v) =>
-                    el("option", { value: v.value }, v.label),
-                  ),
-                ],
-              );
-              return el(
-                "div",
-                {
-                  class:
-                    "flex items-center justify-between gap-2 p-2.5 border border-[var(--border)] rounded-sm bg-[var(--surface-2)] text-xs",
-                },
-                [
-                  el("div", { class: "min-w-0" }, [
-                    el("div", { class: "font-medium" }, label(obs.key, locale)),
-                  ]),
-                  sel,
-                ],
-              );
-            }),
-          ),
-        ]),
+        advSection,
         errorSlot,
         el("div", { class: "flex justify-end" }, submitBtn),
       ],
@@ -398,6 +424,7 @@ export async function renderConsultationPage(container, query = {}) {
   };
 
   let expert = false;
+  let activeTab = "overview";
   let currentCase;
   let sourceIndex = {};
   const renderActiveConsultation = (c) => {
@@ -407,6 +434,10 @@ export async function renderConsultationPage(container, query = {}) {
       activeConsultation(c, sourceIndex, {
         locale,
         expert,
+        activeTab,
+        onTabChange: (tab) => {
+          activeTab = tab;
+        },
         onUpdate: renderActiveConsultation,
         onMode: (value) => {
           expert = value;

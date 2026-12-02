@@ -11,28 +11,37 @@ export async function renderExplanationPage(container, consultationId) {
     const sources = await apiClient.listAllSources().catch(() => []);
     const index = Object.fromEntries(sources.map((s) => [s.id, s]));
     let expert = false,
-      appendix = false;
+      appendix = false,
+      activeTab = "overview";
     const draw = () => {
-      const report = assessmentReport(c, index, expert);
+      const report = assessmentReport(c, index, expert, undefined, {
+        tabbed: true,
+        activeTab,
+        onTabChange: (tab) => {
+          activeTab = tab;
+        },
+      });
       report.classList.toggle("print-appendix", appendix);
       if (appendix)
         report.querySelectorAll("details").forEach((d) => {
           d.open = true;
         });
       container.replaceChildren(
-        el("div", { class: "space-y-6" }, [
-          el("h1", { class: "wordmark text-3xl" }, label("report")),
-          modeControl(expert, (value) => {
-            expert = value;
-            draw();
-          }),
-          el("div", { class: "no-print flex flex-wrap items-center gap-3" }, [
+        el("div", { class: "space-y-4" }, [
+          el("div", { class: "flex flex-wrap items-center justify-between gap-3" }, [
+            el("h1", { class: "wordmark text-2xl md:text-3xl" }, label("report")),
+            modeControl(expert, (value) => {
+              expert = value;
+              draw();
+            }),
+          ]),
+          el("div", { class: "no-print flex flex-wrap items-center gap-2 text-xs" }, [
             el(
               "a",
-              { class: "btn", href: `#/app/consultation?id=${encodeURIComponent(c.id)}` },
+              { class: "btn !py-1.5 text-xs", href: `#/app/consultation?id=${encodeURIComponent(c.id)}` },
               "← " + label("question"),
             ),
-            el("label", { class: "flex items-center gap-2" }, [
+            el("label", { class: "flex items-center gap-1.5 px-2" }, [
               el("input", {
                 type: "checkbox",
                 checked: appendix,
@@ -45,16 +54,16 @@ export async function renderExplanationPage(container, consultationId) {
             ]),
             el(
               "button",
-              { type: "button", class: "btn", onclick: () => window.print() },
+              { type: "button", class: "btn !py-1.5 text-xs", onclick: () => window.print() },
               label("print"),
             ),
             el(
               "button",
               {
                 type: "button",
-                class: "btn",
+                class: "btn !py-1.5 text-xs",
                 onclick: () => {
-                  const readable = assessmentReport(c, index, false);
+                  const readable = assessmentReport(c, index, false, undefined, { tabbed: false });
                   readable
                     .querySelectorAll(".technical-details")
                     .forEach((n) => n.remove());
@@ -72,7 +81,7 @@ export async function renderExplanationPage(container, consultationId) {
               "button",
               {
                 type: "button",
-                class: "btn",
+                class: "btn !py-1.5 text-xs",
                 onclick: () =>
                   downloadText(
                     JSON.stringify(c, null, 2),
