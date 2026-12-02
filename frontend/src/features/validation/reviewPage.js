@@ -6,6 +6,7 @@ import { toast } from "@/components/feedback/toast.js";
 import { refreshIcons } from "@/components/layout/icons.js";
 import { t } from "@/i18n/index.js";
 import { apiClient, formatApiError } from "@/services/apiClient.js";
+import { SOURCE_USES } from "@/utils/domain.js";
 import { el, stateBadgeClass } from "@/utils/dom.js";
 
 export async function renderReviewPage(container) {
@@ -71,8 +72,10 @@ export async function renderReviewPage(container) {
   );
 
   const queueSlot = el("div", { class: "space-y-3" });
+  const sourceReviewSlot = el("div", { class: "space-y-3" });
   const versionsSlot = el("div", { class: "space-y-3" });
   root.appendChild(queueSlot);
+  root.appendChild(sourceReviewSlot);
   root.appendChild(versionsSlot);
   refreshIcons(root);
 
@@ -169,6 +172,124 @@ export async function renderReviewPage(container) {
     }
   }
 
+  // Phase 2: Versioned Source Eligibility Review
+  if (store.adminKey) {
+    const sId = el("input", { class: "input font-mono text-xs", placeholder: "REF-NEW-001", required: true });
+    const sTitle = el("input", { class: "input text-xs", placeholder: "Bibliographic title", required: true });
+    const sAuthor = el("input", { class: "input text-xs", placeholder: "Author(s)", required: true });
+    const sYear = el("input", { type: "number", class: "input text-xs", placeholder: "2024" });
+    const sUrl = el("input", { type: "url", class: "input text-xs", placeholder: "https://...", required: true });
+    const sSection = el("input", { class: "input text-xs", placeholder: "Section / page locator", required: true });
+    const sAccess = el("input", { class: "input text-xs", placeholder: "Full text / Abstract", required: true });
+    const sUse = el("select", { class: "select text-xs" }, SOURCE_USES.map((u) => el("option", { value: u }, u)));
+    const sSummary = el("input", { class: "input text-xs", placeholder: "Passage summary", required: true });
+    const sLimit = el("input", { class: "input text-xs", placeholder: "Source limitation", required: true });
+    const lookupSourceId = el("input", { class: "input font-mono text-xs !w-52", placeholder: "REF-..." });
+    const lookupResult = el("div");
+
+    const renderSourceReviewCard = (sr) => {
+      lookupResult.innerHTML = "";
+      lookupResult.appendChild(
+        el("div", { class: "card p-4 space-y-2 text-xs border-[var(--bronze)]" }, [
+          el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
+            el("div", { class: "flex items-center gap-2" }, [
+              el("span", { class: "font-mono font-semibold text-[var(--bronze)]" }, sr.source.id),
+              el("span", { class: `badge ${stateBadgeClass(sr.status)}` }, sr.status),
+              el("span", { class: "badge" }, sr.use),
+            ]),
+            sr.status === "pending"
+              ? el("div", { class: "flex gap-2" }, [
+                  el("button", {
+                    type: "button",
+                    class: "btn btn-primary !py-1 text-xs",
+                    onclick: () => openConfirmModal({
+                      title: `Approve Source ${sr.source.id}`,
+                      description: "Approving grants eligibility for this REF- source in a new knowledge version.",
+                      requireReason: true,
+                      onConfirm: async (reason) => {
+                        const updated = await apiClient.approveSource(sr.source.id, { reason }, { adminKey: store.adminKey });
+                        toast(`Source ${sr.source.id} approved`, "success");
+                        renderSourceReviewCard(updated);
+                        await renderReviewPage(container);
+                      },
+                    }),
+                  }, "Approve Source"),
+                  el("button", {
+                    type: "button",
+                    class: "btn btn-danger !py-1 text-xs",
+                    onclick: () => openConfirmModal({
+                      title: `Reject Source ${sr.source.id}`,
+                      description: "Rejecting denies eligibility for this source proposal.",
+                      requireReason: true,
+                      confirmClass: "btn-danger",
+                      onConfirm: async (reason) => {
+                        const updated = await apiClient.rejectSource(sr.source.id, { reason }, { adminKey: store.adminKey });
+                        toast(`Source ${sr.source.id} rejected`, "info");
+                        renderSourceReviewCard(updated);
+                      },
+                    }),
+                  }, "Reject Source"),
+                ])
+              : null,
+          ]),
+          el("div", { class: "font-medium" }, `${sr.source.title} — ${sr.source.author}`),
+          el("div", { class: "text-[var(--text-2)]" }, sr.passage_summary),
+          sr.reason ? el("div", { class: "text-[var(--text-3)]" }, `Decision: ${sr.reason}`) : null,
+        ]),
+      );
+    };
+
+    sourceReviewSlot.appendChild(el("h2", { class: "font-display text-lg font-medium pt-2" }, "Versioned Source Eligibility Review"));
+    sourceReviewSlot.appendChild(
+      el("div", { class: "card p-5 space-y-4 text-xs" }, [
+        el("form", {
+          class: "flex flex-wrap items-center gap-2",
+          onsubmit: async (e) => {
+            e.preventDefault();
+            if (!lookupSourceId.value.trim()) return;
+            try {
+              const sr = await apiClient.getSourceReview(lookupSourceId.value.trim(), { adminKey: store.adminKey });
+              renderSourceReviewCard(sr);
+            } catch (err) {
+              lookupResult.innerHTML = "";
+              lookupResult.appendChild(renderError("Lookup failed", formatApiError(err)));
+            }
+          },
+        }, [lookupSourceId, el("button", { type: "submit", class: "btn !py-1.5 text-xs" }, "Inspect Source Proposal")]),
+        lookupResult,
+        el("details", { class: "border border-[var(--border)] rounded-sm" }, [
+          el("summary", { class: "px-3 py-2 font-mono cursor-pointer hover:bg-[var(--surface-2)]" }, "Register New REF- Source Proposal"),
+          el("form", {
+            class: "p-3 grid sm:grid-cols-2 gap-2.5 border-t border-[var(--border)]",
+            onsubmit: async (e) => {
+              e.preventDefault();
+              try {
+                const created = await apiClient.registerSource({
+                  source: {
+                    id: sId.value.trim(),
+                    title: sTitle.value.trim(),
+                    author: sAuthor.value.trim(),
+                    year: sYear.value ? Number(sYear.value) : null,
+                    url: sUrl.value.trim(),
+                    access: sAccess.value.trim(),
+                    section: sSection.value.trim(),
+                  },
+                  use: sUse.value,
+                  passage_summary: sSummary.value.trim(),
+                  limitation: sLimit.value.trim(),
+                }, { adminKey: store.adminKey });
+                toast(`Registered ${created.source.id}`, "success");
+                renderSourceReviewCard(created);
+              } catch (err) {
+                toast(formatApiError(err), "error");
+              }
+            },
+          }, [sId, sTitle, sAuthor, sYear, sUrl, sSection, sAccess, sUse, sSummary, sLimit, el("button", { type: "submit", class: "btn btn-primary !py-1.5 text-xs sm:col-span-2" }, "Submit Source Proposal")]),
+        ]),
+      ]),
+    );
+  }
+
   // Load Version History
   versionsSlot.appendChild(renderLoading("Loading knowledge version history..."));
   try {
@@ -182,6 +303,7 @@ export async function renderReviewPage(container) {
           el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
             el("div", { class: "flex flex-wrap items-center gap-2" }, [
               el("span", { class: "badge badge-bronze" }, `Version v${v.id}`),
+              v.release ? el("span", { class: "badge badge-blue" }, `Release ${v.release}`) : null,
               v.parent !== null ? el("span", { class: "badge" }, `Parent v${v.parent}`) : null,
               el("span", { class: "font-medium" }, v.reason),
             ]),

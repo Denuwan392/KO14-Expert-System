@@ -122,9 +122,18 @@ export async function renderRulesPage(container, query = {}) {
                 ),
               ]),
             ]),
-            el("div", { class: "text-xs" }, [
-              el("span", { class: "font-mono text-[var(--text-3)] uppercase mr-2" }, "Path:"),
-              el("code", { class: "font-mono bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]" }, r.path),
+            el("div", { class: "text-xs space-y-1.5" }, [
+              el("div", {}, [
+                el("span", { class: "font-mono text-[var(--text-3)] uppercase mr-2" }, "Path:"),
+                el("code", { class: "font-mono bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]" }, r.path),
+              ]),
+              r.locator || r.record_id || r.applicability
+                ? el("div", { class: "flex flex-wrap gap-3 text-[var(--text-2)]" }, [
+                    r.locator ? el("span", { class: "font-mono text-[11px]" }, `Locator: ${r.locator}`) : null,
+                    r.record_id ? el("span", { class: "font-mono text-[11px]" }, `Record: ${r.record_id}`) : null,
+                    r.applicability ? el("span", { class: "text-[11px]" }, `Applicability: ${r.applicability}`) : null,
+                  ])
+                : null,
             ]),
             el("div", { class: "grid md:grid-cols-2 gap-3 text-xs" }, [
               el("div", {}, [

@@ -5,7 +5,7 @@ import { toast } from "@/components/feedback/toast.js";
 import { refreshIcons } from "@/components/layout/icons.js";
 import { t } from "@/i18n/index.js";
 import { apiClient, formatApiError } from "@/services/apiClient.js";
-import { ACTION_CODES, OBSERVATION_KEYS, SCOPES, TOOLS } from "@/utils/domain.js";
+import { ACTION_CODES, CANDIDATE_CATEGORIES, OBSERVATION_KEYS, SCOPES, TOOLS } from "@/utils/domain.js";
 import { el, stateBadgeClass } from "@/utils/dom.js";
 
 function renderPipeline(acq) {
@@ -220,10 +220,32 @@ export async function renderAcquisitionPage(container, query = {}) {
       ...TOOLS.map((item) => el("option", { value: item.value, selected: draft.tool === item.value }, item.value)),
     ]);
     const scopeSel = el("select", { class: "select text-xs", onchange: (e) => { draft.scope = e.target.value; } }, SCOPES.map((s) => el("option", { value: s.value, selected: (draft.scope || "normal") === s.value }, s.value)));
-    const concSel = el("select", { class: "select text-xs", onchange: (e) => { draft.conclusion = e.target.value || null; } }, [
-      el("option", { value: "" }, "Select action..."),
-      ...ACTION_CODES.map((a) => el("option", { value: a.value, selected: draft.conclusion === a.value }, a.value)),
-    ]);
+    const concSel = el("select", { class: "select text-xs", onchange: (e) => { draft.conclusion = e.target.value || null; } });
+    const populateConclusions = () => {
+      const cat = draft.category || "evidence_request";
+      concSel.innerHTML = "";
+      concSel.appendChild(el("option", { value: "" }, "Select action..."));
+      ACTION_CODES.filter((a) => a.category === cat).forEach((a) => {
+        concSel.appendChild(el("option", { value: a.value, selected: draft.conclusion === a.value }, a.label));
+      });
+    };
+    populateConclusions();
+
+    const catSel = el(
+      "select",
+      {
+        class: "select text-xs",
+        onchange: (e) => {
+          draft.category = e.target.value;
+          const allowed = new Set(ACTION_CODES.filter((a) => a.category === draft.category).map((a) => a.value));
+          if (draft.conclusion && !allowed.has(draft.conclusion)) {
+            draft.conclusion = null;
+          }
+          populateConclusions();
+        },
+      },
+      CANDIDATE_CATEGORIES.map((c) => el("option", { value: c.value, selected: (draft.category || "evidence_request") === c.value }, c.label)),
+    );
     const termField = el("input", { class: "input text-xs", value: draft.terminology || "", oninput: (e) => { draft.terminology = e.target.value; } });
     const altField = el("input", { class: "input text-xs", value: draft.alternatives || "", oninput: (e) => { draft.alternatives = e.target.value; } });
     const diffField = el("input", { class: "input text-xs", value: draft.differentiation || "", oninput: (e) => { draft.differentiation = e.target.value; } });
@@ -231,7 +253,7 @@ export async function renderAcquisitionPage(container, query = {}) {
     const confirmBox = el("input", { type: "checkbox", checked: Boolean(draft.confirmed), onchange: (e) => { draft.confirmed = e.target.checked; } });
 
     const cleanPayload = () => ({
-      category: "evidence_request",
+      category: draft.category || "evidence_request",
       statement: draft.statement,
       scope: draft.scope || "normal",
       tool: draft.tool || null,
@@ -258,6 +280,7 @@ export async function renderAcquisitionPage(container, query = {}) {
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Statement"), stmtField]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Source ID"), srcField]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Section"), secField]),
+        el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Template Category"), catSel]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Tool"), toolSel]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Scope"), scopeSel]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Conclusion Action"), concSel]),
