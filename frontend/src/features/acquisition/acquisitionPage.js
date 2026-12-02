@@ -94,7 +94,9 @@ export async function renderAcquisitionPage(container, query = {}) {
           }),
         );
       const renderPredicates = () => {
-        predicates.replaceChildren(el("h3", {}, "Conditions and explicit exceptions"));
+        predicates.replaceChildren(
+          el("h3", { class: "font-display text-base font-medium" }, "Conditions and explicit exceptions"),
+        );
         for (const key of catalog.tasks[draft.task]?.fields || []) {
           predicates.append(
             el("div", { class: "grid sm:grid-cols-3 gap-2 text-sm" }, [
@@ -118,7 +120,7 @@ export async function renderAcquisitionPage(container, query = {}) {
                     el(
                       "option",
                       { value, selected: (draft[target][key] || "") === value },
-                      value || "Unset",
+                      value || "Not provided",
                     ),
                   ),
                 ),
@@ -183,7 +185,7 @@ export async function renderAcquisitionPage(container, query = {}) {
           ["Exceptions (Narrative)", "exceptions"],
         ].map(([name, key]) => text(name, key)),
       );
-      const evidence = el("details", { class: "space-y-2" }, [
+      const evidence = el("details", { class: "technical-details space-y-2" }, [
         el("summary", {}, "Source applicability evidence"),
       ]);
       for (const key of [

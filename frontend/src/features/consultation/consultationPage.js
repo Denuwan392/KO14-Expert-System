@@ -427,6 +427,9 @@ export async function renderConsultationPage(container) {
             ),
           ]),
         ),
+        !advanced && Object.keys(row.request.observations).length === 0
+          ? el("p", { class: "text-xs text-[var(--text-2)]" }, "No initial evidence reported yet.")
+          : null,
         el("p", { class: "text-xs text-[var(--text-3)] leading-relaxed" }, r.limitations),
       ]);
       if (row.request.task === "indigenous") {

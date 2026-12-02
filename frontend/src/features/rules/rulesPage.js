@@ -28,15 +28,20 @@ export async function renderRulesPage(container, query = {}) {
       ? [await request(`/rules/${encodeURIComponent(query.id)}?${parameters}`)]
       : await apiClient.listAllRules();
     const search = el("input", {
-      class: "input",
+      type: "search",
+      class: "input max-w-md",
       "aria-label": "Search rules",
       placeholder: "Search production, purpose or file",
       value: query.q || "",
     });
     const list = el("div", { class: "space-y-4" });
     content.append(
-      search,
-      el("a", { class: "assessment-source", href: "#/app/rules" }, "All productions"),
+      el("div", { class: "card p-4 flex flex-wrap items-center justify-between gap-3" }, [
+        search,
+        query.id
+          ? el("a", { class: "btn btn-ghost text-xs", href: "#/app/rules" }, "← All productions")
+          : el("span", { class: "meta-text" }, `${rules.length} productions`),
+      ]),
       list,
     );
     const copy = async (value) => {
@@ -63,7 +68,7 @@ export async function renderRulesPage(container, query = {}) {
             ),
             el(
               "p",
-              { class: "text-xs break-all" },
+              { class: "meta-text break-all" },
               `${r.path}:${r.start_line}–${r.end_line}`,
             ),
             el("div", { class: "flex flex-wrap gap-2" }, [
@@ -87,40 +92,40 @@ export async function renderRulesPage(container, query = {}) {
             el(
               "a",
               {
-                class: "assessment-source",
+                class: "assessment-source text-sm inline-block",
                 href: `#/app/sources?id=${encodeURIComponent(r.source_id)}`,
               },
               `${sources[r.source_id]?.title || r.source_id} (${r.source_id})`,
             ),
             el(
               "p",
-              { class: "text-xs" },
+              { class: "text-xs text-[var(--text-2)]" },
               r.locator || sources[r.source_id]?.section || "Reviewed candidate passage",
             ),
             el("div", { class: "grid md:grid-cols-2 gap-3" }, [
-              el("section", {}, [
-                el("h3", {}, "Rule conditions"),
+              el("section", { class: "space-y-1.5" }, [
+                el("h3", { class: "font-display text-sm font-medium text-[var(--text-2)]" }, "Rule conditions"),
                 el("pre", { class: "code" }, r.conditions.join("\n")),
               ]),
-              el("section", {}, [
-                el("h3", {}, "Rule consequences"),
+              el("section", { class: "space-y-1.5" }, [
+                el("h3", { class: "font-display text-sm font-medium text-[var(--text-2)]" }, "Rule consequences"),
                 el("pre", { class: "code" }, r.consequences.join("\n")),
               ]),
             ]),
-            el("details", { open: Boolean(query.id) }, [
+            el("details", { class: "technical-details", open: Boolean(query.id) }, [
               el("summary", {}, "Actual CLIPS source"),
               el("pre", { class: "code", "data-source": r.id }, r.code),
             ]),
-            el("p", { class: "text-xs" }, "Related test: " + r.tests.join(", ")),
+            el("p", { class: "meta-text break-all" }, "Related test: " + r.tests.join(", ")),
             query.consultationId
-              ? el("section", { class: "space-y-2" }, [
-                  el("h3", {}, "Actual firing context"),
+              ? el("section", { class: "space-y-2 pt-2 border-t border-[var(--border)]" }, [
+                  el("h3", { class: "font-display text-sm font-medium text-[var(--text-2)]" }, "Actual firing context"),
                   el(
                     "pre",
                     { class: "code" },
                     r.native_premises.join("\n") || "No premise facts for this selection",
                   ),
-                  el("h3", {}, "Produced facts"),
+                  el("h3", { class: "font-display text-sm font-medium text-[var(--text-2)]" }, "Produced facts"),
                   el(
                     "pre",
                     { class: "code" },
@@ -130,13 +135,13 @@ export async function renderRulesPage(container, query = {}) {
                 ])
               : el(
                   "p",
-                  { class: "text-xs text-[var(--text-2)]" },
+                  { class: "text-xs text-[var(--text-3)]" },
                   "Open Inspect Rule from a consultation finding to see its native premises and produced facts.",
                 ),
           ]),
         );
       }
-      if (!list.children.length) list.append(el("p", {}, "No matching production."));
+      if (!list.children.length) list.append(el("p", { class: "text-sm text-[var(--text-2)]" }, "No matching production."));
     };
     search.addEventListener("input", debounce(draw, 150));
     draw();

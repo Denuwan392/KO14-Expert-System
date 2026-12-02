@@ -60,12 +60,12 @@ export async function renderInferencePage(container, query = {}) {
       host.replaceChildren(
         el(
           "p",
-          {},
+          { class: "meta-text" },
           `Knowledge v${c.version} · ${c.request.task} · Strategy: BREADTH + Salience`,
         ),
       );
       if (!step) {
-        host.append(el("p", {}, "No productions fired for this evidence."));
+        host.append(el("p", { class: "text-sm text-[var(--text-2)]" }, "No productions fired for this evidence."));
         return;
       }
       const conclusions = [
@@ -76,7 +76,7 @@ export async function renderInferencePage(container, query = {}) {
       const inspect = `#/app/rules?id=${encodeURIComponent(step.fired)}&consultationId=${c.id}&version=${c.version}`;
       const section = (title, body) =>
         el("section", { class: "card p-4 space-y-2" }, [
-          el("h2", { class: "font-display text-base" }, title),
+          el("h2", { class: "font-display text-base font-medium" }, title),
           body,
         ]);
       host.append(
@@ -139,18 +139,18 @@ export async function renderInferencePage(container, query = {}) {
           el("div", { class: "space-y-2" }, [
             el(
               "a",
-              { class: "assessment-source", href: inspect },
+              { class: "assessment-source text-sm", href: inspect },
               step.fired + " · Inspect Rule",
             ),
             el(
               "p",
-              { class: "text-sm" },
+              { class: "text-sm text-[var(--text-2)]" },
               "CLIPS selected the first native activation using explicit salience, then BREADTH conflict resolution. Equal-salience order is the shell's ordering; it is not diagnostic confidence.",
             ),
             el("pre", { class: "code" }, step.activation),
           ]),
         ),
-        section("6. Fired production", el("p", { class: "font-mono" }, step.fired)),
+        section("6. Fired production", el("p", { class: "font-mono text-sm text-[var(--bronze)]" }, step.fired)),
         section(
           "7. New facts",
           el(
@@ -167,11 +167,11 @@ export async function renderInferencePage(container, query = {}) {
             { class: "space-y-2" },
             conclusions.length
               ? conclusions.map((f) =>
-                  el("p", {}, `${label(f.code)} · ${label(f.state)}: ${f.text}`),
+                  el("p", { class: "text-sm text-[var(--text-2)]" }, `${label(f.code)} · ${label(f.state)}: ${f.text}`),
                 )
               : el(
                   "p",
-                  { class: "text-sm" },
+                  { class: "text-sm text-[var(--text-2)]" },
                   "No assessment item was produced by this firing. Inspect the new facts above.",
                 ),
           ),
