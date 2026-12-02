@@ -185,6 +185,12 @@ export async function renderInferencePage(container, query = {}) {
             el("span", { class: "badge badge-emerald" }, "Fired"),
           ]),
           el("div", { class: "font-mono text-[11px] text-[var(--text-2)] break-all" }, `Activation: ${step.activation}`),
+          Array.isArray(step.basis) && step.basis.length > 0
+            ? el("div", { class: "font-mono text-[11px] text-[var(--blue)]" }, `Premise Fact IDs: ${step.basis.map((id) => `f-${id}`).join(", ")}`)
+            : null,
+          Array.isArray(step.produced) && step.produced.length > 0
+            ? el("div", { class: "font-mono text-[11px] text-[var(--emerald)]" }, `Produced Fact IDs: ${step.produced.map((id) => `f-${id}`).join(", ")}`)
+            : null,
         ]),
       );
 

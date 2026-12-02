@@ -1,27 +1,94 @@
 import * as d3 from "d3";
 import { toast } from "@/components/feedback/toast.js";
 
+/**
+ * Renders a genuine fact-to-rule-to-fact reasoning graph using Phase 2
+ * native CLIPS fact IDs (Step.basis, Step.produced, and Finding.fact_id).
+ */
 export function renderInferenceGraph(container, consultation, activeStepIndex = 0) {
   if (!container || !consultation) return null;
   container.innerHTML = "";
 
-  const width = Math.max(container.clientWidth || 680, 480);
+  const width = Math.max(container.clientWidth || 680, 520);
   const trace = consultation.result.trace || [];
-  const firedRules = Array.from(new Set(trace.map((s) => s.fired)));
+
+  // Map native fact_id -> Finding metadata
+  const factMeta = new Map();
+  const allFindings = [
+    ...(consultation.result.hypotheses || []).map((h) => ({ ...h, kind: "hypothesis" })),
+    ...(consultation.result.classifications || []).map((c) => ({ ...c, kind: "classification" })),
+    ...(consultation.result.recommendations || []).map((r) => ({ ...r, kind: "request" })),
+    ...(consultation.result.questions || []).map((q) => ({ ...q, kind: "question" })),
+    ...(consultation.result.explanations || []).map((e) => ({ ...e, kind: "evidence" })),
+  ];
+  for (const f of allFindings) {
+    if (f.fact_id != null && !factMeta.has(f.fact_id)) {
+      factMeta.set(f.fact_id, f);
+    }
+  }
+
+  const hasNativeIds = trace.some(
+    (s) => (s.basis && s.basis.length > 0) || (s.produced && s.produced.length > 0),
+  );
+
   const obsNodes = Object.entries(consultation.case.observations || {}).map(([k, v]) => ({
     id: `obs:${k}`,
     type: "fact",
     label: `${k}=${v}`,
   }));
 
-  const outputItems = [
-    ...(consultation.result.hypotheses || []).map((h) => ({ ...h, kind: "hypothesis" })),
-    ...(consultation.result.recommendations || []).map((r) => ({ ...r, kind: "request" })),
-    ...(consultation.result.questions || []).slice(0, 6).map((q) => ({ ...q, kind: "question" })),
-  ];
+  const firedRules = Array.from(new Set(trace.map((s) => s.fired)));
+  const activeStep = trace[activeStepIndex] || null;
+  const activeRule = activeStep?.fired;
+  const activeBasisSet = new Set(activeStep?.basis || []);
+  const activeProducedSet = new Set(activeStep?.produced || []);
 
-  const maxRows = Math.max(obsNodes.length, firedRules.length, outputItems.length, 2);
-  const height = Math.max(380, maxRows * 56 + 60);
+  // Build native premise & produced nodes when available
+  const premiseFactIds = new Set();
+  const producedFactIds = new Set();
+  if (hasNativeIds) {
+    for (const s of trace) {
+      for (const id of s.produced || []) producedFactIds.add(id);
+    }
+    for (const s of trace) {
+      for (const id of s.basis || []) {
+        if (!producedFactIds.has(id)) premiseFactIds.add(id);
+      }
+    }
+  }
+
+  const leftNodes = hasNativeIds
+    ? Array.from(premiseFactIds).map((fid) => {
+        const meta = factMeta.get(fid);
+        return {
+          id: `fact:${fid}`,
+          factId: fid,
+          type: "fact",
+          label: meta ? `${meta.code} (f-${fid})` : `f-${fid}`,
+        };
+      })
+    : obsNodes;
+
+  const rightNodes = hasNativeIds
+    ? Array.from(producedFactIds).map((fid) => {
+        const meta = factMeta.get(fid);
+        return {
+          id: `fact:${fid}`,
+          factId: fid,
+          type: meta ? meta.kind : "evidence",
+          label: meta ? `${meta.code} (f-${fid})` : `f-${fid}`,
+        };
+      })
+    : allFindings.slice(0, 12).map((item, idx) => ({
+        id: `out:${item.kind}:${item.code}:${idx}`,
+        type: item.kind,
+        label: item.code,
+        rule: item.rule,
+        evidence: item.evidence || [],
+      }));
+
+  const maxRows = Math.max(leftNodes.length, firedRules.length, rightNodes.length, 2);
+  const height = Math.max(400, maxRows * 52 + 60);
 
   const svg = d3
     .select(container)
@@ -30,7 +97,7 @@ export function renderInferenceGraph(container, consultation, activeStepIndex = 
     .attr("height", height)
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("role", "img")
-    .attr("aria-label", "CLIPS Reasoning Graph");
+    .attr("aria-label", "CLIPS Fact-to-Rule-to-Fact Reasoning Graph");
 
   const g = svg.append("g");
 
@@ -39,7 +106,7 @@ export function renderInferenceGraph(container, consultation, activeStepIndex = 
     .append("marker")
     .attr("id", "ko14-arrow")
     .attr("viewBox", "0 -5 10 10")
-    .attr("refX", 22)
+    .attr("refX", 20)
     .attr("refY", 0)
     .attr("markerWidth", 6)
     .attr("markerHeight", 6)
@@ -48,46 +115,54 @@ export function renderInferenceGraph(container, consultation, activeStepIndex = 
     .attr("d", "M0,-5L10,0L0,5")
     .attr("fill", "var(--border-strong)");
 
-  const nodes = [];
   const placeColumn = (items, x) => {
     const stepY = height / (items.length + 1);
     return items.map((item, idx) => ({ ...item, x, y: stepY * (idx + 1) }));
   };
 
-  nodes.push(...placeColumn(obsNodes, 95));
-  nodes.push(
+  const nodes = [
+    ...placeColumn(leftNodes, 105),
     ...placeColumn(
       firedRules.map((id) => ({ id: `rule:${id}`, type: "rule", label: id, ruleId: id })),
       width * 0.5,
     ),
-  );
-  nodes.push(
-    ...placeColumn(
-      outputItems.map((item, idx) => ({
-        id: `out:${item.kind}:${item.code}:${idx}`,
-        type: item.kind,
-        label: item.code,
-        rule: item.rule,
-        evidence: item.evidence || [],
-      })),
-      width - 115,
-    ),
-  );
+    ...placeColumn(rightNodes, width - 125),
+  ];
 
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
   const links = [];
-  const activeRule = trace[activeStepIndex]?.fired;
 
-  // Connect observations to outputs/rules via evidence matching
-  for (const out of nodes.filter((n) => n.rule)) {
-    const rNode = nodes.find((n) => n.id === `rule:${out.rule}`);
-    if (rNode) {
-      links.push({ source: rNode, target: out, active: rNode.ruleId === activeRule });
-      for (const ev of out.evidence || []) {
-        const key = String(ev).split("=")[0];
-        const fNode = nodes.find((n) => n.id === `obs:${key}`);
-        if (fNode) {
-          links.push({ source: fNode, target: rNode, active: rNode.ruleId === activeRule });
+  if (hasNativeIds) {
+    trace.forEach((step, idx) => {
+      const rNode = nodeById.get(`rule:${step.fired}`);
+      if (!rNode) return;
+      const isStepActive = idx === activeStepIndex;
+      for (const bid of step.basis || []) {
+        const bNode = nodeById.get(`fact:${bid}`);
+        if (bNode) {
+          links.push({
+            source: bNode,
+            target: rNode,
+            active: isStepActive && activeBasisSet.has(bid),
+          });
         }
+      }
+      for (const pid of step.produced || []) {
+        const pNode = nodeById.get(`fact:${pid}`);
+        if (pNode) {
+          links.push({
+            source: rNode,
+            target: pNode,
+            active: isStepActive && activeProducedSet.has(pid),
+          });
+        }
+      }
+    });
+  } else {
+    for (const out of nodes.filter((n) => n.rule)) {
+      const rNode = nodeById.get(`rule:${out.rule}`);
+      if (rNode) {
+        links.push({ source: rNode, target: out, active: rNode.ruleId === activeRule });
       }
     }
   }
@@ -101,16 +176,18 @@ export function renderInferenceGraph(container, consultation, activeStepIndex = 
     .attr("x2", (d) => d.target.x)
     .attr("y2", (d) => d.target.y)
     .attr("stroke", (d) => (d.active ? "var(--bronze)" : "var(--border-strong)"))
-    .attr("stroke-width", (d) => (d.active ? 2 : 1.2))
-    .attr("opacity", (d) => (d.active ? 1 : 0.65))
+    .attr("stroke-width", (d) => (d.active ? 2.2 : 1.1))
+    .attr("opacity", (d) => (d.active ? 1 : 0.55))
     .attr("marker-end", "url(#ko14-arrow)");
 
   const colors = {
     fact: "var(--blue)",
     rule: "var(--bronze)",
     hypothesis: "var(--emerald)",
+    classification: "var(--bronze-light)",
     request: "var(--amber)",
     question: "var(--slate)",
+    evidence: "var(--emerald)",
   };
 
   const nodeG = g
@@ -131,17 +208,26 @@ export function renderInferenceGraph(container, consultation, activeStepIndex = 
 
   nodeG
     .append("circle")
-    .attr("r", (d) => (d.type === "rule" ? 18 : 14))
-    .attr("fill", (d) =>
-      d.type === "rule" && d.ruleId === activeRule ? "rgba(198,155,101,0.22)" : "var(--surface)",
-    )
+    .attr("r", (d) => (d.type === "rule" ? 17 : 13))
+    .attr("fill", (d) => {
+      if (d.type === "rule" && d.ruleId === activeRule) return "rgba(198,155,101,0.24)";
+      if (d.factId != null && (activeBasisSet.has(d.factId) || activeProducedSet.has(d.factId))) {
+        return "rgba(104,153,126,0.22)";
+      }
+      return "var(--surface)";
+    })
     .attr("stroke", (d) => colors[d.type] || "var(--border)")
-    .attr("stroke-width", (d) => (d.type === "rule" && d.ruleId === activeRule ? 2.4 : 1.4));
+    .attr("stroke-width", (d) =>
+      (d.type === "rule" && d.ruleId === activeRule) ||
+      (d.factId != null && (activeBasisSet.has(d.factId) || activeProducedSet.has(d.factId)))
+        ? 2.4
+        : 1.3,
+    );
 
   nodeG
     .append("text")
     .attr("text-anchor", "middle")
-    .attr("dy", (d) => (d.type === "rule" ? -24 : 26))
+    .attr("dy", (d) => (d.type === "rule" ? -23 : 24))
     .attr("fill", "var(--text)")
     .attr("font-family", "JetBrains Mono, monospace")
     .attr("font-size", 10)
