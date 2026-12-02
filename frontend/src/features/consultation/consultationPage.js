@@ -207,14 +207,14 @@ export async function renderConsultationPage(container) {
                     draw();
                   },
                 },
-                "Back to domains",
+                text("Back to domains", "ක්ෂේත්‍ර වෙත ආපසු"),
               ),
             ]),
           ]);
           const contextCard = el("aside", { class: "card p-6 space-y-4" }, [
-            el("h3", { class: "font-display text-base font-medium" }, "Investigation scope & context"),
+            el("h3", { class: "font-display text-base font-medium" }, text("Investigation scope & context", "විමර්ශන විෂය පථය හා පසුබිම")),
             el("div", { class: "space-y-1.5" }, [
-              el("div", { class: "meta-text uppercase tracking-wider" }, "Evidence fields in scope"),
+              el("div", { class: "meta-text uppercase tracking-wider" }, text("Evidence fields in scope", "අදාළ සාක්ෂි ක්ෂේත්‍ර")),
               el(
                 "div",
                 { class: "flex flex-wrap gap-1.5" },
@@ -224,7 +224,7 @@ export async function renderConsultationPage(container) {
               ),
             ]),
             el("details", { class: "technical-details border-t border-[var(--border)] pt-3" }, [
-              el("summary", {}, `Documented knowledge (${item.records.length})`),
+              el("summary", {}, `${text("Documented knowledge", "ලේඛනගත දැනුම")} (${item.records.length})`),
               el(
                 "div",
                 { class: "space-y-2.5 pt-2" },
@@ -346,7 +346,7 @@ export async function renderConsultationPage(container) {
                     "application/json",
                   ),
               },
-              "Export JSON",
+              text("Export JSON", "JSON බාගන්න"),
             ),
             el(
               "button",
@@ -428,14 +428,14 @@ export async function renderConsultationPage(container) {
           ]),
         ),
         !advanced && Object.keys(row.request.observations).length === 0
-          ? el("p", { class: "text-xs text-[var(--text-2)]" }, "No initial evidence reported yet.")
+          ? el("p", { class: "text-xs text-[var(--text-2)]" }, text("No initial evidence reported yet.", "මූලික සාක්ෂි තවම සපයා නැත."))
           : null,
         el("p", { class: "text-xs text-[var(--text-3)] leading-relaxed" }, r.limitations),
       ]);
       if (row.request.task === "indigenous") {
         left.append(
-          el("label", { class: "block text-sm" }, [
-            el("span", {}, "Published term"),
+          el("label", { class: "block text-sm space-y-1" }, [
+            el("span", {}, text("Published term", "ලේඛනගත පදය")),
             el(
               "select",
               {
@@ -463,7 +463,11 @@ export async function renderConsultationPage(container) {
                 "siyadoris collection",
                 "udalu gaanawa",
               ].map((value) =>
-                el("option", { value, selected: row.request.term === value }, value),
+                el(
+                  "option",
+                  { value, selected: row.request.term === value },
+                  value === "unknown" ? text("Not reported", "සපයා නැත") : value,
+                ),
               ),
             ),
           ]),
@@ -471,11 +475,11 @@ export async function renderConsultationPage(container) {
       }
       if (row.request.task === "indigenous") {
         for (const [key, title, values] of [
-          ["crop", "Crop", ["kurakkan", "other", "unknown"]],
-          ["size", "Relative size", ["smaller", "other", "unknown"]],
+          ["crop", text("Crop", "බෝගය"), ["kurakkan", "other", "unknown"]],
+          ["size", text("Relative size", "සාපේක්ෂ ප්‍රමාණය"), ["smaller", "other", "unknown"]],
         ])
           left.append(
-            el("label", { class: "block text-sm" }, [
+            el("label", { class: "block text-sm space-y-1" }, [
               el("span", {}, title),
               el(
                 "select",
@@ -488,10 +492,14 @@ export async function renderConsultationPage(container) {
                   el(
                     "option",
                     { value: "", disabled: true, selected: row.request[key] == null },
-                    "Not reported",
+                    text("Not reported", "සපයා නැත"),
                   ),
                   ...values.map((value) =>
-                    el("option", { value, selected: row.request[key] === value }, value),
+                    el(
+                      "option",
+                      { value, selected: row.request[key] === value },
+                      value === "unknown" ? text("Not reported", "සපයා නැත") : value,
+                    ),
                   ),
                 ],
               ),
@@ -604,7 +612,7 @@ export async function renderConsultationPage(container) {
               draw();
             },
           },
-          advanced ? "Use guided mode" : "Revise evidence / Advanced",
+          advanced ? text("Use guided mode", "මගපෙන්වීමේ මාදිලියට") : text("Revise evidence / Advanced", "සාක්ෂි වෙනස් කරන්න / උසස්"),
         ),
       );
       const q = r.questions[0];
@@ -618,10 +626,13 @@ export async function renderConsultationPage(container) {
         ),
         el(
           "p",
-          { class: "text-base font-medium leading-relaxed", "aria-live": "polite", "data-assessment-summary": q ? null : "" },
+          { class: "font-display text-lg font-medium leading-snug", "aria-live": "polite", "data-assessment-summary": q ? null : "" },
           q?.text ||
             assessmentSummary(r) ||
-            "The selected goal has reached its current evidence limit.",
+            text(
+              "The selected goal has reached its current evidence limit.",
+              "තෝරාගත් අරමුණ සඳහා පවතින සාක්ෂි සීමාවට ළඟා වී ඇත.",
+            ),
         ),
         q
           ? el(
@@ -689,9 +700,9 @@ export async function renderConsultationPage(container) {
               }
             },
           },
-          "Finish with available evidence",
+          text("Finish with available evidence", "පවතින සාක්ෂි අනුව අවසන් කරන්න"),
         ) : null,
-        el("h3", { class: "font-display text-base font-medium pt-2" }, "Assessment"),
+        el("h3", { class: "font-display text-base font-medium pt-2" }, text("Assessment", "තක්සේරුව")),
         el(
           "div",
           { class: "tab-bar", role: "tablist" },
@@ -709,10 +720,10 @@ export async function renderConsultationPage(container) {
                 },
               },
               {
-                findings: "Overview",
-                evidence: "Observations & Evidence",
-                sources: "Sources",
-                trace: "Reasoning",
+                findings: text("Overview", "සාරාංශය"),
+                evidence: text("Observations & Evidence", "නිරීක්ෂණ හා සාක්ෂි"),
+                sources: text("Sources", "මූලාශ්‍ර"),
+                trace: text("Reasoning", "තර්කනය"),
               }[name],
             ),
           ),
@@ -788,14 +799,17 @@ export async function renderConsultationPage(container) {
         el(
           "a",
           { class: "btn", href: "#/app/inference?consultationId=" + row.id },
-          "Open Inference Laboratory",
+          text("Open Inference Laboratory", "තර්කන විද්‍යාගාරය විවෘත කරන්න"),
         ),
         ...(q ? r.hypotheses.map((f) => card(f)) : []),
         ...(q ? r.recommendations.slice(0, 2).map((f) => card(f)) : []),
         el(
           "p",
           { class: "text-xs text-[var(--text-3)] leading-relaxed" },
-          "A possible mechanism remains a hypothesis until differentiating evidence is available.",
+          text(
+            "A possible mechanism remains a hypothesis until differentiating evidence is available.",
+            "වෙන්කර හඳුනාගැනීමේ සාක්ෂි ලැබෙන තෙක් හැකි හේතුවක් උපකල්පනයක් ලෙස පවතී.",
+          ),
         ),
         el(
           "button",
@@ -806,7 +820,7 @@ export async function renderConsultationPage(container) {
               draw();
             },
           },
-          "Choose another task",
+          text("Choose another task", "වෙනත් කාර්යයක් තෝරන්න"),
         ),
       ]);
       root.append(
