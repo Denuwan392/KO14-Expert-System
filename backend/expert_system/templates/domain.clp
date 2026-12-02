@@ -88,3 +88,17 @@
 
 (deftemplate eligible-source (slot scope (type STRING)) (slot id (type STRING)))
 (deftemplate vague-term (slot term (type STRING)))
+
+(deftemplate profile-query (slot term (type STRING)) (slot crop (type STRING)) (slot size (type STRING)))
+(deftemplate passage (slot id (type STRING)) (slot statement (type STRING)))
+(deftemplate relationship (slot kind (type STRING)) (slot other (type STRING)))
+(deftemplate deferred (slot key (type STRING)))
+
+(deftemplate classification-result
+  (slot code (type STRING))
+  (slot text (type STRING))
+  (slot rule (type STRING))
+  (multislot evidence (type STRING))
+  (slot state (type STRING) (default "insufficient evidence"))
+  (slot priority (type INTEGER) (default 0)))
+

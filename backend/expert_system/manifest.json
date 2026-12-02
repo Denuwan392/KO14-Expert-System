@@ -7,7 +7,8 @@
     "rules/questioning/rules.clp",
     "rules/acquisition/rules.clp",
     "rules/validation/rules.clp",
-    "rules/explanation/rules.clp"
+    "rules/explanation/rules.clp",
+    "rules/classification/rules.clp"
   ],
   "dependencies": "All facts and rules require templates/domain.clp; explanations join provenance."
 }
