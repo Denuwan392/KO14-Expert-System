@@ -94,7 +94,9 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 .card:hover {
   border-color: var(--border-strong);
@@ -227,7 +229,9 @@ body {
   color: var(--text);
   font-family: "Inter", "Noto Sans Sinhala", sans-serif;
   font-size: 0.875rem;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 .input:focus,
 .select:focus,
@@ -403,5 +407,111 @@ body {
     border: 1px solid #d1d5db !important;
     background: #ffffff !important;
     color: #111418 !important;
+  }
+}
+
+/* Assessment reading surfaces share the existing graphite and bronze palette. */
+.assessment-report {
+  max-width: 76rem;
+  margin-inline: auto;
+  line-height: 1.7;
+}
+.assessment-section {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.assessment-source {
+  color: var(--bronze);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.assessment-finding {
+  break-inside: avoid;
+}
+.technical-details {
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.technical-details summary {
+  cursor: pointer;
+  padding-block: 0.6rem;
+  color: var(--bronze);
+}
+.technical-details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 36rem;
+  overflow: auto;
+}
+.observation-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.observation-list dd {
+  font-weight: 600;
+}
+.badge {
+  flex-shrink: 0;
+  height: auto;
+  min-height: 1.5rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+}
+.consultation-update {
+  animation: evidence-enter 0.22s ease-out;
+}
+@keyframes evidence-enter {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consultation-update {
+    animation: none;
+  }
+}
+@media print {
+  .assessment-report {
+    color: #111;
+    background: white;
+    font-size: 11pt;
+    max-width: none;
+  }
+  .assessment-report .card {
+    background: white !important;
+    color: #111 !important;
+    border-color: #aaa;
+    box-shadow: none;
+  }
+  .assessment-report p,
+  .assessment-report h2,
+  .assessment-report h3,
+  .assessment-report a {
+    color: #111 !important;
+  }
+  .assessment-report .technical-details {
+    display: none;
+  }
+  .assessment-report.print-appendix .technical-details {
+    display: block;
+  }
+  .assessment-report.print-appendix .technical-details > pre {
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+  .assessment-report .badge {
+    color: #111;
+    border: 1px solid #888;
   }
 }
