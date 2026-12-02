@@ -1,24 +1,31 @@
 import { t, getLocale } from "@/i18n/index.js";
+import { formField, pageHeader } from "@/components/forms/controls.js";
 import { el } from "@/utils/dom.js";
 import { apiClient, formatApiError } from "@/services/apiClient.js";
 import { technical } from "@/components/consultation/assessment.js";
 import { label } from "@/utils/assessment.js";
 
 export async function renderInferencePage(container, query = {}) {
-  container.replaceChildren(
-    el("h1", { class: "wordmark text-3xl mb-5" }, t("inference.title", getLocale())),
+  const root = el("div", { class: "space-y-6 page-enter" });
+  container.replaceChildren(root);
+  root.append(
+    pageHeader({
+      title: t("inference.title", getLocale()),
+      subtitle: "Inspect working memory, conflict-resolution sequence, and fired CLIPS productions.",
+    }),
   );
   if (!query.consultationId) {
     const input = el("input", {
-      class: "input",
+      class: "input max-w-md",
       "aria-label": "Consultation ID",
+      placeholder: "Paste a consultation ID",
       required: true,
     });
-    container.append(
+    root.append(
       el(
         "form",
         {
-          class: "card p-5 space-y-3",
+          class: "card p-6 space-y-4 max-w-2xl",
           onsubmit: (e) => {
             e.preventDefault();
             location.hash =
@@ -26,13 +33,15 @@ export async function renderInferencePage(container, query = {}) {
           },
         },
         [
-          el("label", {}, ["Consultation ID", input]),
-          el("button", { class: "btn", type: "submit" }, "Inspect reasoning"),
-          el(
-            "a",
-            { class: "btn", href: "#/app/consultation" },
-            "Start Expert Consultation",
-          ),
+          formField("Consultation ID", input),
+          el("div", { class: "flex flex-wrap items-center gap-3" }, [
+            el("button", { class: "btn btn-primary", type: "submit" }, "Inspect reasoning"),
+            el(
+              "a",
+              { class: "btn btn-ghost", href: "#/app/consultation" },
+              "Start Expert Consultation",
+            ),
+          ]),
         ],
       ),
     );
@@ -43,7 +52,7 @@ export async function renderInferencePage(container, query = {}) {
       trace = c.result.trace;
     let index = 0;
     const host = el("div", { class: "space-y-4" });
-    container.append(host);
+    root.append(host);
     const facts = (memory, ids) =>
       memory.filter((f) => ids.some((id) => f.startsWith(`f-${id} `))).join("\n");
     const draw = () => {

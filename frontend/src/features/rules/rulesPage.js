@@ -1,15 +1,21 @@
 import { t, getLocale } from "@/i18n/index.js";
+import { pageHeader } from "@/components/forms/controls.js";
 import { el, debounce } from "@/utils/dom.js";
 import { apiClient, request, formatApiError } from "@/services/apiClient.js";
 import { technical } from "@/components/consultation/assessment.js";
 import { toast } from "@/components/feedback/toast.js";
 
 export async function renderRulesPage(container, query = {}) {
-  container.replaceChildren(
-    el("h1", { class: "wordmark text-3xl mb-5" }, t("rules.title", getLocale())),
+  const root = el("div", { class: "space-y-6 page-enter" });
+  container.replaceChildren(root);
+  root.append(
+    pageHeader({
+      title: t("rules.title", getLocale()),
+      subtitle: "Inspect executable CLIPS productions, exact source line ranges, premises, and produced facts.",
+    }),
   );
   const content = el("div", { class: "space-y-4" });
-  container.append(content);
+  root.append(content);
   try {
     const sources = Object.fromEntries(
       (await apiClient.listAllSources()).map((s) => [s.id, s]),

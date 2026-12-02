@@ -1,12 +1,13 @@
+import { pageHeader } from "@/components/forms/controls.js";
 import { el } from "@/utils/dom.js";
 export function renderMethodologyPage(container) {
-  container.replaceChildren(
-    el("h1", { class: "wordmark text-3xl mb-5" }, "How KO14 reasons"),
-    el(
-      "p",
-      { class: "text-sm text-[var(--text-2)] mb-5" },
-      "One consultation service and one native CLIPS engine serve six knowledge domains. Domain facts, strategy and acquisition rules remain separate.",
-    ),
+  const root = el("div", { class: "space-y-6 page-enter" });
+  container.replaceChildren(root);
+  root.append(
+    pageHeader({
+      title: "How KO14 reasons",
+      subtitle: "One consultation service and one native CLIPS engine serve six knowledge domains. Domain facts, strategy and acquisition rules remain separate.",
+    }),
   );
   const cards = [
     [
@@ -34,7 +35,7 @@ export function renderMethodologyPage(container) {
       "Statements remain inert. Structured completeness, source eligibility and semantic review checks precede authorized approval and native regression tests. Versions and rollback preserve reviewed extensions.",
     ],
   ];
-  container.append(
+  root.append(
     el(
       "div",
       { class: "grid md:grid-cols-2 gap-4" },

@@ -1,5 +1,6 @@
 import { getLocale, t } from "@/i18n/index.js";
 import { store } from "@/app/store.js";
+import { formField, pageHeader } from "@/components/forms/controls.js";
 import { el } from "@/utils/dom.js";
 import { apiClient, formatApiError } from "@/services/apiClient.js";
 import { technical } from "@/components/consultation/assessment.js";
@@ -13,17 +14,16 @@ export async function renderAcquisitionPage(container, query = {}) {
     const catalog = await apiClient.getTasks();
     let row = query.id ? await apiClient.getAcquisition(query.id) : null;
     const draw = () => {
-      const root = el("div", { class: "space-y-5" });
+      const root = el("div", { class: "space-y-6 page-enter" });
       container.replaceChildren(root);
       root.append(
-        el("h1", { class: "wordmark text-3xl" }, t("acquisition.title", locale)),
-        el(
-          "p",
-          { class: "text-sm text-[var(--text-2)]" },
-          "Statements remain inert. CLIPS checks the structured interpretation; an authorized reviewer must approve executable evidence requests.",
-        ),
+        pageHeader({
+          title: t("acquisition.title", locale),
+          subtitle:
+            "Statements remain inert. CLIPS checks the structured interpretation; an authorized reviewer must approve executable evidence requests.",
+        }),
       );
-      const errors = el("div", { role: "alert" });
+      const errors = el("div", { role: "alert", class: "text-xs text-[var(--red)]" });
       root.append(errors);
       const execute = async (fn) => {
         try {
@@ -34,8 +34,7 @@ export async function renderAcquisitionPage(container, query = {}) {
           errors.textContent = formatApiError(e);
         }
       };
-      const field = (name, input) =>
-        el("label", { class: "block space-y-1 text-sm" }, [el("span", {}, name), input]);
+      const field = (name, input) => formField(name, input);
       if (!row) {
         const statement = el("textarea", {
           class: "textarea",
@@ -44,7 +43,7 @@ export async function renderAcquisitionPage(container, query = {}) {
         });
         const scope = el(
           "select",
-          { class: "select", "aria-label": "Scope" },
+          { class: "select max-w-xs", "aria-label": "Scope" },
           ["normal", "synthetic-demo"].map((value) => el("option", { value }, value)),
         );
         root.append(
