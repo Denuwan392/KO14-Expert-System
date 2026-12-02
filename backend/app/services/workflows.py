@@ -13,6 +13,7 @@ from app.schemas.contracts import (
     Consultation,
     Contract,
     Version,
+    SourceProposal, SourceReview,
 )
 
 
@@ -47,7 +48,14 @@ class Workflows:
     def answer(self, identifier: str, answers: Answers) -> Consultation:
         row = self.store.get("consultation", identifier, Consultation)
         row.case.observations.update(answers.observations)
-        row.result = self.inference.consult(row.case, self.version(row.version))
+        deferred=set(row.deferred)
+        for key,value in answers.observations.items():
+            if value=="unknown":
+                deferred.add(key)
+            else:
+                deferred.discard(key)
+        row.deferred=sorted(deferred)
+        row.result = self.inference.consult(row.case, self.version(row.version),tuple(row.deferred))
         self.store.put("consultation", row.id, row)
         self.store.put(
             "answer", uuid4().hex, AnswerEvent(consultation_id=row.id, answers=answers)
@@ -98,6 +106,7 @@ class Workflows:
             new = Version(
                 id=current.id + 1,
                 parent=current.id,
+                grants=current.grants,
                 entries={**current.entries, row.id: candidate},
                 reason=reason,
             )
@@ -121,7 +130,7 @@ class Workflows:
         after = self.inference.consult(case, new)
         if (
             not any(
-                f.rule == rule and f.code == c.conclusion for f in after.recommendations
+                f.rule == rule and f.code == c.conclusion for f in after.recommendations+after.classifications
             )
             or before.hypotheses != after.hypotheses
         ):
@@ -131,20 +140,46 @@ class Workflows:
             excepted.observations[key] = value
             if any(
                 f.rule == rule
-                for f in self.inference.consult(excepted, new).recommendations
+                for f in self.outputs(excepted,new)
             ):
                 raise Conflict("Exception regression failed")
         case.observations.pop(next(iter(c.conditions)))
         if any(
-            f.rule == rule for f in self.inference.consult(case, new).recommendations
+            f.rule == rule for f in self.outputs(case,new)
         ):
             raise Conflict("Missing-condition regression failed")
         case.scope = "normal" if c.scope == "synthetic-demo" else "synthetic-demo"
         case.observations.update(c.conditions)
         if any(
-            f.rule == rule for f in self.inference.consult(case, new).recommendations
+            f.rule == rule for f in self.outputs(case,new)
         ):
             raise Conflict("Scope isolation regression failed")
+
+    def outputs(self,case:Case,version:Version):
+        result=self.inference.consult(case,version)
+        return result.recommendations+result.classifications
+
+    def register_source(self,proposal:SourceProposal) -> SourceReview:
+        key=proposal.source.id
+        if self.store.db.get(Document,("source-review",key)):
+            raise Conflict("This source identifier has already been registered")
+        review=SourceReview(**proposal.model_dump())
+        self.store.put("source-review",key,review)
+        return review
+
+    def review_source(self,key:str,approve:bool,reason:str) -> SourceReview:
+        review=self.store.get("source-review",key,SourceReview)
+        if review.status!="pending":
+            raise Conflict("Source has already been reviewed")
+        review.status="approved" if approve else "rejected"
+        review.reason=reason
+        if approve:
+            head=self.current()
+            new=Version(id=head.id+1,parent=head.id,entries=head.entries,grants={**head.grants,key:review},reason=reason)
+            self.store.put("version",f"{new.id:08}",new)
+            self.store.put("source",key,review.source)
+        self.store.put("source-review",key,review)
+        return review
 
     def rollback(self, number: int, reason: str) -> Version:
         current = self.current()
@@ -152,6 +187,8 @@ class Workflows:
         new = Version(
             id=current.id + 1,
             parent=current.id,
+            grants=target.grants,
+            release=target.release,
             entries=target.entries,
             reason=f"Restored {number}. {reason}",
         )

@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 from alembic.config import Config
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, create_engine, text, select
 from sqlalchemy.orm import Session
 
 from alembic import command
@@ -43,6 +43,14 @@ def initialize() -> None:
                     id=1, parent=None, entries={}, reason="Baseline production rules"
                 ),
             )
+        else:
+            old_versions=list(store.db.scalars(select(Document).where(Document.kind=="version").order_by(Document.key)))
+            if "release" not in old_versions[-1].payload:
+                for old in old_versions:
+                    old.payload={**old.payload,"release":1}
+                head=Version.model_validate(old_versions[-1].payload)
+                new=Version(id=head.id+1,parent=head.id,entries=head.entries,reason="Phase 2 domain release")
+                store.put("version",f"{new.id:08}",new)
         for row in json.loads(
             (ROOT / "tests/fixtures/scenarios.json").read_text(encoding="utf-8")
         ):
