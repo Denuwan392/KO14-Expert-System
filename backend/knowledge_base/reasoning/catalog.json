@@ -754,5 +754,61 @@
     "conclusion": "Request a missing general or module-specific knowledge field.",
     "explanation": "A single data-driven CLIPS metarule checks required-field facts against the selected module and missing candidate fields.",
     "path": "expert_system/rules/acquisition.clp"
+  },
+  {
+    "id": "MAT-SPARK-HIGH-CARBON",
+    "category": "materials",
+    "source_id": "RES-WORKSHOP-01",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "conclusion": "Magnetic attraction with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate without certifying a grade.",
+    "explanation": "Strong magnetism with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate. Alloying elements can alter spark appearance; laboratory composition is needed to confirm a grade."
+  },
+  {
+    "id": "MAT-NONMAGNETIC-CAUTION",
+    "category": "materials",
+    "source_id": "RES-WORKSHOP-01",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "conclusion": "Absence of magnetic attraction rules out ordinary carbon steel and cast iron, pointing toward non-ferrous metals or austenitic stainless steel.",
+    "explanation": "Lack of magnetic attraction points toward non-ferrous metals (such as aluminium or copper alloys) or austenitic stainless steel (304/316) rather than ordinary carbon steel or cast iron."
+  },
+  {
+    "id": "MAT-FILE-SKIN-CAUTION",
+    "category": "materials",
+    "source_id": "RES-WORKSHOP-01",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "conclusion": "A file skating on the surface without composition records can indicate through-hardened tool steel, chilled cast iron, or a case-hardened skin.",
+    "explanation": "A file sliding off the surface shows high surface hardness, which may be through-hardened steel, chilled cast iron, or only a thin case-hardened skin over a softer core."
+  },
+  {
+    "id": "MAT-RECYCLED-LEAF-SPRING",
+    "category": "materials",
+    "source_id": "RES-KOTMALE-01",
+    "path": "expert_system/rules/kb1_materials.clp",
+    "conclusion": "Salvaged automotive leaf springs suggest a medium-carbon spring-steel candidate while warning about prior fatigue cracks and unverified chemistry.",
+    "explanation": "Salvaged automotive leaf springs are typically medium-carbon alloy spring steels suited for hardenable agricultural edges, though salvaged parts can carry prior fatigue micro-cracks and unverified chemistry."
+  },
+  {
+    "id": "HT-QUENCH-MEDIA-CONTEXT",
+    "category": "heat_treatment",
+    "source_id": "RES-QUENCH-OIL-01",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "conclusion": "Explain the cooling physics and practical limitations of coconut or vegetable oil quenching compared to water.",
+    "explanation": "Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability."
+  },
+  {
+    "id": "HT-ANNEAL-NORMALIZE-CONTEXT",
+    "category": "heat_treatment",
+    "source_id": "SCI-008",
+    "path": "expert_system/rules/kb3_heat_treatment.clp",
+    "conclusion": "Distinguish slow-cooled annealing (softening) from still-air normalizing (grain refinement) when thermal history is reported.",
+    "explanation": "Annealing (very slow cooling) softens steel and relieves forging stress for filing or drilling, whereas normalizing (still-air cooling) refines coarse forging grains before final hardening."
+  },
+  {
+    "id": "FAIL-QUENCH-RESIDUAL-STRESS",
+    "category": "failure",
+    "source_id": "SCI-008",
+    "path": "expert_system/rules/kb6_failure.clp",
+    "conclusion": "Cracks reported alongside forging or heat-treatment records may reflect thermal gradients and residual stress across thick-to-thin sections.",
+    "explanation": "Cracks appearing after forging or quenching can arise from thermal gradients, martensite volume expansion, and residual stress across thick-to-thin transitions."
   }
 ]

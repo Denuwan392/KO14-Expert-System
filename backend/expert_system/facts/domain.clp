@@ -47,7 +47,12 @@
 (technical-question (task "thermal") (key "martensite_reported") (text "Martensite identified in laboratory report?"))
 (technical-question (task "thermal") (key "tempering_recorded") (text "Tempering recorded?"))
 (technical-question (task "thermal") (key "alloy_identity_known") (text "Alloy identity documented?"))
-(technical-question (task "materials") (key "cast_iron_documented") (text "Cast-iron family identified by report?")))
+(technical-question (task "materials") (key "cast_iron_documented") (text "Cast-iron family identified by report?"))
+(technical-question (task "materials") (key "magnetic_attraction") (text "Is the metal strongly attracted by a magnet? (Workshop triage)"))
+(technical-question (task "materials") (key "file_skates") (text "Does a hardened file slide off the clean surface without biting?"))
+(technical-question (task "materials") (key "spark_dense_bursts") (text "Do grinding sparks show dense star-like bursts compared to mild steel?"))
+(technical-question (task "materials") (key "recycled_leaf_spring") (text "Was the piece forged from a salvaged automotive leaf spring?"))
+(technical-question (task "thermal") (key "annealed_or_normalized") (text "Was the forged piece slow-cooled (annealed) or air-cooled (normalized)?")))
 
 
 (deffacts relevance-policy
@@ -89,6 +94,13 @@
 (dependency (task "failure") (observed "deformation") (value "yes") (needed "persistent") (reason "Persistence after unloading differentiates temporary response from permanent deformation."))
 (dependency (task "surface") (observed "corrosion") (value "yes") (needed "moisture") (reason "Exposure history qualifies the rust interpretation."))
 (dependency (task "surface") (observed "corrosion") (value "yes") (needed "ferrous") (reason "Material documentation is required before a ferrous-rust interpretation."))
+(dependency (task "materials") (observed "documentation") (value "no") (needed "magnetic_attraction") (reason "When no grade record exists, a magnet check separates ferrous candidates from non-ferrous metals."))
+(dependency (task "materials") (observed "magnetic_attraction") (value "yes") (needed "file_skates") (reason "A file test gauges relative surface hardness on magnetic ferrous metal."))
+(dependency (task "materials") (observed "magnetic_attraction") (value "yes") (needed "spark_dense_bursts") (reason "Spark-stream bursts help separate high-carbon steel candidates from mild steel."))
+(dependency (task "materials") (observed "documentation") (value "no") (needed "recycled_leaf_spring") (reason "Knowing salvaged part origin helps identify spring-steel candidates while noting fatigue limits."))
+(dependency (task "thermal") (observed "microstructure") (value "no") (needed "thermal_history") (reason "Even without metallography, cooling history helps explain softening vs grain refinement."))
+(dependency (task "thermal") (observed "thermal_history") (value "yes") (needed "annealed_or_normalized") (reason "Slow vs still-air cooling distinguishes annealing from normalizing."))
+(dependency (task "indigenous") (observed "published_source") (value "yes") (needed "oil_claim") (reason "Check whether coconut-oil quenching is claimed so its cooling physics and limits can be explained."))
 )
 (deffacts required-knowledge
 (required-field (module "*") (key "conditions") (code "conditions") (question "Which observable condition must hold?"))

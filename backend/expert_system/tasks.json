@@ -12,7 +12,11 @@
         "core_toughness_required",
         "cast_iron_documented",
         "graphite_flakes_reported",
-        "graphite_spheroids_reported"
+        "graphite_spheroids_reported",
+        "magnetic_attraction",
+        "file_skates",
+        "spark_dense_bursts",
+        "recycled_leaf_spring"
       ],
       "rule_file": "kb1_materials.clp"
     },
@@ -38,7 +42,8 @@
         "toughness",
         "martensite_reported",
         "tempering_recorded",
-        "alloy_identity_known"
+        "alloy_identity_known",
+        "annealed_or_normalized"
       ],
       "rule_file": "kb3_heat_treatment.clp"
     },
@@ -128,6 +133,11 @@
     "graphite_spheroids_reported": "Graphite spheroids reported in metallography",
     "persistent": "Shape change remains after unloading",
     "moisture": "Damp exposure recorded",
-    "ferrous": "Iron or steel documented"
+    "ferrous": "Iron or steel documented",
+    "magnetic_attraction": "Attracted by a magnet",
+    "file_skates": "File slides off surface without biting",
+    "spark_dense_bursts": "Grinder sparks show dense star-like bursts",
+    "recycled_leaf_spring": "Forged from salvaged automotive leaf spring",
+    "annealed_or_normalized": "Slow-cooled (annealed) or air-cooled (normalized)"
   }
 }

@@ -56,3 +56,26 @@
   (technical-input (key "alloy_identity_known") (value "no"))
   =>
   (assert (recommendation (code "ht_alloy_evidence") (text "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.") (rule "HT-ALLOY-EVIDENCE") (state "possible") (priority 20))))
+
+; Purpose: Explain the cooling physics and practical limitations of coconut or vegetable oil quenching compared to water.
+; Source: RES-QUENCH-OIL-01. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule HT-QUENCH-MEDIA-CONTEXT
+  (declare (salience 18))
+  (or (investigation (task "thermal")) (investigation (task "indigenous")))
+  (technical-input (key "oil_claim") (value "yes"))
+  =>
+  (assert (hypothesis (code "oil_vs_water_cooling_physics") (text "Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability.") (rule "HT-QUENCH-MEDIA-CONTEXT") (evidence "oil_claim=yes") (state "possible") (priority 18))))
+
+; Purpose: Distinguish slow-cooled annealing (softening) from still-air normalizing (grain refinement) when thermal history is reported without hardness data.
+; Source: SCI-008. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule HT-ANNEAL-NORMALIZE-CONTEXT
+  (declare (salience 18))
+  (investigation (task "thermal"))
+  (technical-input (key "thermal_history") (value "yes"))
+  (technical-input (key "annealed_or_normalized") (value "yes"))
+  =>
+  (assert (hypothesis (code "anneal_normalize_distinction") (text "Annealing (very slow cooling) softens steel and relieves forging stress for filing or drilling, whereas normalizing (still-air cooling) refines coarse forging grains before final hardening.") (rule "HT-ANNEAL-NORMALIZE-CONTEXT") (evidence "thermal_history=yes" "annealed_or_normalized=yes") (state "possible") (priority 18))))

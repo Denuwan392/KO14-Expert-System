@@ -65,6 +65,7 @@ def consultation_firings():
         .trace
     )
     for task, obs in [
+        ("materials", {"file_skates": "yes", "composition": "no"}),
         ("failure", {"crack": "yes", "process_records": "no"}),
         ("failure", {"deformation": "yes", "persistent": "no"}),
         ("thermal", {"hardness": "yes", "toughness": "no"}),

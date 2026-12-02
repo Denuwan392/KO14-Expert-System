@@ -1,0 +1,1708 @@
+# 03 — Complete Rule Study Guide (All 87 Executable CLIPS Productions)
+
+Total executable productions verified from `backend/expert_system/rules/*.clp`: **87**.
+
+## Top 15 Academically Important Rules to Learn First
+
+| # | Rule ID | Module | File & Lines | Salience | Type | Purpose |
+|---|---|---|---|---|---|---|
+| 1 | `MAT-IDENTITY-GAP` | `kb1_materials.clp` | `backend/expert_system/rules/kb1_materials.clp:5-10` | 20 | Domain knowledge | Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report. |
+| 2 | `IND-OIL-CLAIM` | `kb2_indigenous.clp` | `backend/expert_system/rules/kb2_indigenous.clp:29-34` | 20 | Problem-solving / epistemic policy | Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence. |
+| 3 | `SUR-CORROSION` | `kb5_surface.clp` | `backend/expert_system/rules/kb5_surface.clp:16-21` | 20 | Domain knowledge | Electrochemical surface deterioration remains possible; examine exposure and material evidence. |
+| 4 | `QLT-INTERVAL-OVERLAP` | `kb4_testing.clp` | `backend/expert_system/rules/kb4_testing.clp:98-103` | 10 | Problem-solving / epistemic policy | The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison. |
+| 5 | `HT-MARTENSITIC-CONTEXT` | `kb3_heat_treatment.clp` | `backend/expert_system/rules/kb3_heat_treatment.clp:29-34` | 20 | Domain knowledge | A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history. |
+| 6 | `MAT-CAST-IRON-CONTEXT` | `kb1_materials.clp` | `backend/expert_system/rules/kb1_materials.clp:63-70` | 20 | Domain knowledge | The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes. |
+| 7 | `STR-GOAL-SEED` | `questioning.clp` | `backend/expert_system/rules/questioning.clp:20-26` | 60 | Problem-solving / control knowledge | Establish the minimal evidence for the selected goal. |
+| 8 | `STR-EVIDENCE-DEPENDENCY` | `questioning.clp` | `backend/expert_system/rules/questioning.clp:32-38` | 60 | Problem-solving / control knowledge | Select an evidence dependency activated by the current report. |
+| 9 | `STR-INSUFFICIENT-OUTCOME` | `questioning.clp` | `backend/expert_system/rules/questioning.clp:44-51` | -100 | Problem-solving / control knowledge | State the current evidence limitation. |
+| 10 | `SUR-CONTRADICT-ABRASION` | `kb5_surface.clp` | `backend/expert_system/rules/kb5_surface.clp:82-87` | 0 | Problem-solving / epistemic policy | Contradict abrasion using explicit report. |
+| 11 | `EXP-EVIDENCE-001` | `explanation.clp` | `backend/expert_system/rules/explanation.clp:5-16` | -5 | Problem-solving / control knowledge | The hypothesis was generated from the listed observations. |
+| 12 | `HIS-SICKLE` | `kb2_indigenous.clp` | `backend/expert_system/rules/kb2_indigenous.clp:98-106` | 20 | Domain knowledge | Interpret de-keti as sickle within the cited vocabulary. |
+| 13 | `HIS-KURAKKAN-FORM` | `kb2_indigenous.clp` | `backend/expert_system/rules/kb2_indigenous.clp:196-205` | 20 | Domain knowledge | The recorded use and relative size fit the historical kurakkan-reaping form. |
+| 14 | `DIA-PLASTIC-BEHAVIOUR` | `kb6_failure.clp` | `backend/expert_system/rules/kb6_failure.clp:141-148` | 20 | Domain knowledge | The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved. |
+| 15 | `ACQ-REQUIRED-FIELD` | `acquisition.clp` | `backend/expert_system/rules/acquisition.clp:6-13` | 45 | Metaknowledge (knowledge about knowledge) | Request a missing general or module-specific knowledge field. |
+
+---
+
+## KB1 — Material Identification and Selection (`kb1_materials.clp` — 12 rules)
+
+### `MAT-IDENTITY-GAP` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:5-10` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(investigation (task "materials")); (technical-input (key "documentation") (value "no"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "identity_unresolved") (text "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.") (rule "MAT-IDENTITY-GAP") (evidence "(technical-input (key \"documentation\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-IDENTITY-GAP
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "documentation") (value "no"))
+  =>
+  (assert (hypothesis (code "identity_unresolved") (text "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.") (rule "MAT-IDENTITY-GAP") (evidence "(technical-input (key \"documentation\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `MAT-COMPOSITION-LINK`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:16-22` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(investigation (task "materials")); (technical-input (key "composition") (value "yes")); (technical-input (key "provenance") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "composition_evidence") (text "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.") (rule "MAT-COMPOSITION-LINK") (evidence "(technical-input (key \"composition\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-COMPOSITION-LINK
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "composition") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "composition_evidence") (text "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.") (rule "MAT-COMPOSITION-LINK") (evidence "(technical-input (key \"composition\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `MAT-CONFLICT`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:28-33` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Reconcile specimen identifiers, sampling location and report dates before using conflicting records.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "materials")); (technical-input (key "conflicting_records") (value "yes"))`
+- **Plain-English THEN:** `(assert (recommendation (code "reconcile_records") (text "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.") (rule "MAT-CONFLICT") (evidence "(technical-input (key \"conflicting_records\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-CONFLICT
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "conflicting_records") (value "yes"))
+  =>
+  (assert (recommendation (code "reconcile_records") (text "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.") (rule "MAT-CONFLICT") (evidence "(technical-input (key \"conflicting_records\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `MAT-PROPERTY-REQUIREMENTS`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:39-45` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.
+- **Source Provenance:** `SCI-008` — Subject Guide: Heat Treating
+- **Plain-English IF:** `(investigation (task "materials")); (technical-input (key "surface_hardness_required") (value "yes")); (technical-input (key "core_toughness_required") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "separate_property_requirements") (text "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.") (rule "MAT-PROPERTY-REQUIREMENTS") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-PROPERTY-REQUIREMENTS
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "surface_hardness_required") (value "yes"))
+  (technical-input (key "core_toughness_required") (value "yes"))
+  =>
+  (assert (hypothesis (code "separate_property_requirements") (text "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.") (rule "MAT-PROPERTY-REQUIREMENTS") (state "possible") (priority 20))))
+```
+
+### `MAT-SELECTION-EVIDENCE`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:51-57` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "separate_property_requirements")); (technical-input (key "composition") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "mat_selection_evidence") (text "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.") (rule "MAT-SELECTION-EVIDENCE") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-SELECTION-EVIDENCE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "separate_property_requirements"))
+  (technical-input (key "composition") (value "no"))
+  =>
+  (assert (recommendation (code "mat_selection_evidence") (text "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.") (rule "MAT-SELECTION-EVIDENCE") (state "possible") (priority 20))))
+```
+
+### `MAT-CAST-IRON-CONTEXT` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:63-70` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.
+- **Source Provenance:** `SCI-009` — Cast Irons
+- **Plain-English IF:** `(investigation (task "materials")); (technical-input (key "cast_iron_documented") (value "yes")); (technical-input (key "composition") (value "yes")); (technical-input (key "provenance") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "cast_iron_context") (rule "MAT-CAST-IRON-CONTEXT") (text "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-CAST-IRON-CONTEXT
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "cast_iron_documented") (value "yes"))
+  (technical-input (key "composition") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "cast_iron_context") (rule "MAT-CAST-IRON-CONTEXT") (text "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.") (state "possible") (priority 20))))
+```
+
+### `QST-GRAPHITE_FLAKES_REPORTED`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:76-82` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** Graphite flakes reported in metallography?
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "cast_iron_context")); (technical-input (key "graphite_flakes_reported") (value "unknown"))`
+- **Plain-English THEN:** `(assert (question (code "graphite_flakes_reported") (rule "QST-GRAPHITE_FLAKES_REPORTED") (text "Graphite flakes reported in metallography?") (state "possible") (priority 20))))`
+
+```clips
+(defrule QST-GRAPHITE_FLAKES_REPORTED
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "unknown"))
+  =>
+  (assert (question (code "graphite_flakes_reported") (rule "QST-GRAPHITE_FLAKES_REPORTED") (text "Graphite flakes reported in metallography?") (state "possible") (priority 20))))
+```
+
+### `QST-GRAPHITE_SPHEROIDS_REPORTED`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:88-94` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** Graphite spheroids reported in metallography?
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "cast_iron_context")); (technical-input (key "graphite_spheroids_reported") (value "unknown"))`
+- **Plain-English THEN:** `(assert (question (code "graphite_spheroids_reported") (rule "QST-GRAPHITE_SPHEROIDS_REPORTED") (text "Graphite spheroids reported in metallography?") (state "possible") (priority 20))))`
+
+```clips
+(defrule QST-GRAPHITE_SPHEROIDS_REPORTED
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_spheroids_reported") (value "unknown"))
+  =>
+  (assert (question (code "graphite_spheroids_reported") (rule "QST-GRAPHITE_SPHEROIDS_REPORTED") (text "Graphite spheroids reported in metallography?") (state "possible") (priority 20))))
+```
+
+### `MAT-GREY_IRON_CANDIDATE`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:100-107` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.
+- **Source Provenance:** `SCI-009` — Cast Irons
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "cast_iron_context")); (technical-input (key "graphite_flakes_reported") (value "yes")); (technical-input (key "graphite_spheroids_reported") (value "no"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "grey_iron_candidate") (rule "MAT-GREY_IRON_CANDIDATE") (text "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-GREY_IRON_CANDIDATE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "yes"))
+  (technical-input (key "graphite_spheroids_reported") (value "no"))
+  =>
+  (assert (hypothesis (code "grey_iron_candidate") (rule "MAT-GREY_IRON_CANDIDATE") (text "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))
+```
+
+### `MAT-NODULAR_IRON_CANDIDATE`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:113-120` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.
+- **Source Provenance:** `SCI-009` — Cast Irons
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "cast_iron_context")); (technical-input (key "graphite_spheroids_reported") (value "yes")); (technical-input (key "graphite_flakes_reported") (value "no"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "nodular_iron_candidate") (rule "MAT-NODULAR_IRON_CANDIDATE") (text "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-NODULAR_IRON_CANDIDATE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_spheroids_reported") (value "yes"))
+  (technical-input (key "graphite_flakes_reported") (value "no"))
+  =>
+  (assert (hypothesis (code "nodular_iron_candidate") (rule "MAT-NODULAR_IRON_CANDIDATE") (text "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))
+```
+
+### `MAT-FLAKE-TOUGHNESS`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:126-131` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.
+- **Source Provenance:** `SCI-009` — Cast Irons
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "grey_iron_candidate"))`
+- **Plain-English THEN:** `(assert (recommendation (code "morphology_toughness_limit") (rule "MAT-FLAKE-TOUGHNESS") (text "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-FLAKE-TOUGHNESS
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "grey_iron_candidate"))
+  =>
+  (assert (recommendation (code "morphology_toughness_limit") (rule "MAT-FLAKE-TOUGHNESS") (text "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.") (state "possible") (priority 20))))
+```
+
+### `MAT-MIXED-MORPHOLOGY`
+- **Location:** `backend/expert_system/rules/kb1_materials.clp:137-144` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "materials")); (hypothesis (code "cast_iron_context")); (technical-input (key "graphite_flakes_reported") (value "yes")); (technical-input (key "graphite_spheroids_reported") (value "yes"))`
+- **Plain-English THEN:** `(assert (recommendation (code "morphology_review") (rule "MAT-MIXED-MORPHOLOGY") (text "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.") (state "possible") (priority 20))))`
+
+```clips
+(defrule MAT-MIXED-MORPHOLOGY
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "yes"))
+  (technical-input (key "graphite_spheroids_reported") (value "yes"))
+  =>
+  (assert (recommendation (code "morphology_review") (rule "MAT-MIXED-MORPHOLOGY") (text "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.") (state "possible") (priority 20))))
+```
+
+---
+
+## KB2 — Indigenous Blacksmithing Technology (`kb2_indigenous.clp` — 18 rules)
+
+### `IND-SOURCE-GAP`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:5-10` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The claim remains unverified. Record the statement without promoting it to executable engineering guidance.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-input (key "published_source") (value "no"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "unverified_claim") (text "The claim remains unverified. Record the statement without promoting it to executable engineering guidance.") (rule "IND-SOURCE-GAP") (evidence "(technical-input (key \"published_source\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule IND-SOURCE-GAP
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "published_source") (value "no"))
+  =>
+  (assert (hypothesis (code "unverified_claim") (text "The claim remains unverified. Record the statement without promoting it to executable engineering guidance.") (rule "IND-SOURCE-GAP") (evidence "(technical-input (key \"published_source\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `IND-HISTORICAL-SCOPE`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:16-23` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.
+- **Source Provenance:** `SL-002` — In the footsteps of Ananda Coomaraswamy: Veralugasmankada and the archaeology and oral history of traditional iron smelting in Sri Lanka
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-input (key "published_source") (value "yes")); (technical-input (key "historical_context") (value "yes")); (technical-input (key "locality") (value "yes"))`
+- **Plain-English THEN:** `(assert (classification-result (code "documented_context") (text "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.") (rule "IND-HISTORICAL-SCOPE") (evidence "(technical-input (key \"published_source\") (value \"yes\"))" "(technical-input (key \"historical_context\") (value \"yes\"))" "(technical-input (key \"locality\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule IND-HISTORICAL-SCOPE
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "published_source") (value "yes"))
+  (technical-input (key "historical_context") (value "yes"))
+  (technical-input (key "locality") (value "yes"))
+  =>
+  (assert (classification-result (code "documented_context") (text "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.") (rule "IND-HISTORICAL-SCOPE") (evidence "(technical-input (key \"published_source\") (value \"yes\"))" "(technical-input (key \"historical_context\") (value \"yes\"))" "(technical-input (key \"locality\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `IND-OIL-CLAIM` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:29-34` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-input (key "oil_claim") (value "yes"))`
+- **Plain-English THEN:** `(assert (recommendation (code "oil_research_question") (text "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.") (rule "IND-OIL-CLAIM") (evidence "(technical-input (key \"oil_claim\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule IND-OIL-CLAIM
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "oil_claim") (value "yes"))
+  =>
+  (assert (recommendation (code "oil_research_question") (text "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.") (rule "IND-OIL-CLAIM") (evidence "(technical-input (key \"oil_claim\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `IND-TERM-YAKEDE`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:40-45` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The recorded glossary uses yakede for iron.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-term (value "yakede"))`
+- **Plain-English THEN:** `(assert (classification-result (code "documented_term") (text "The recorded glossary uses yakede for iron.") (rule "IND-TERM-YAKEDE") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))`
+
+```clips
+(defrule IND-TERM-YAKEDE
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "yakede"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary uses yakede for iron.") (rule "IND-TERM-YAKEDE") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### `IND-TERM-YAMANNO`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:51-56` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The recorded glossary uses yamanno for iron smelters.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-term (value "yamanno"))`
+- **Plain-English THEN:** `(assert (classification-result (code "documented_term") (text "The recorded glossary uses yamanno for iron smelters.") (rule "IND-TERM-YAMANNO") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))`
+
+```clips
+(defrule IND-TERM-YAMANNO
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "yamanno"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary uses yamanno for iron smelters.") (rule "IND-TERM-YAMANNO") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### `IND-TERM-PANA-POVANAWA`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:62-67` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-term (value "pana povanawa"))`
+- **Plain-English THEN:** `(assert (classification-result (code "documented_term") (text "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.") (rule "IND-TERM-PANA-POVANAWA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))`
+
+```clips
+(defrule IND-TERM-PANA-POVANAWA
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "pana povanawa"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.") (rule "IND-TERM-PANA-POVANAWA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### `IND-TERM-THALIMANA`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:73-78` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The recorded glossary identifies thalimana as foot bellows used in iron production.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(investigation (task "indigenous")); (technical-term (value "thalimana"))`
+- **Plain-English THEN:** `(assert (classification-result (code "documented_term") (text "The recorded glossary identifies thalimana as foot bellows used in iron production.") (rule "IND-TERM-THALIMANA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))`
+
+```clips
+(defrule IND-TERM-THALIMANA
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "thalimana"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary identifies thalimana as foot bellows used in iron production.") (rule "IND-TERM-THALIMANA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### `HIS-MAMMOTY`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:84-92` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret udalu as mammoty within the cited vocabulary.
+- **Source Provenance:** `SL-005` — Mediaeval Sinhalese Art
+- **Plain-English IF:** `(profile-query (term "udalu")); (passage (id "INDIGENOUS-006") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "mammoty") (rule "HIS-MAMMOTY"); (text ?passage); (evidence "term=udalu" "INDIGENOUS-006") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-MAMMOTY
+  (declare (salience 20))
+  (profile-query (term "udalu"))
+  (passage (id "INDIGENOUS-006") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "mammoty") (rule "HIS-MAMMOTY")
+    (text ?passage)
+    (evidence "term=udalu" "INDIGENOUS-006") (state "supported") (priority 20))))
+```
+
+### `HIS-SICKLE` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:98-106` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret de-keti as sickle within the cited vocabulary.
+- **Source Provenance:** `SL-005` — Mediaeval Sinhalese Art
+- **Plain-English IF:** `(profile-query (term "de-keti")); (passage (id "INDIGENOUS-007") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "sickle") (rule "HIS-SICKLE"); (text ?passage); (evidence "term=de-keti" "INDIGENOUS-007") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-SICKLE
+  (declare (salience 20))
+  (profile-query (term "de-keti"))
+  (passage (id "INDIGENOUS-007") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "sickle") (rule "HIS-SICKLE")
+    (text ?passage)
+    (evidence "term=de-keti" "INDIGENOUS-007") (state "supported") (priority 20))))
+```
+
+### `HIS-BORING-INSTRUMENT`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:112-120` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret gal-torapanaya as boring instrument within the cited vocabulary.
+- **Source Provenance:** `SL-005` — Mediaeval Sinhalese Art
+- **Plain-English IF:** `(profile-query (term "gal-torapanaya")); (passage (id "INDIGENOUS-009") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "boring_instrument") (rule "HIS-BORING-INSTRUMENT"); (text ?passage); (evidence "term=gal-torapanaya" "INDIGENOUS-009") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-BORING-INSTRUMENT
+  (declare (salience 20))
+  (profile-query (term "gal-torapanaya"))
+  (passage (id "INDIGENOUS-009") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "boring_instrument") (rule "HIS-BORING-INSTRUMENT")
+    (text ?passage)
+    (evidence "term=gal-torapanaya" "INDIGENOUS-009") (state "supported") (priority 20))))
+```
+
+### `HIS-FOUNDRY-WORKER`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:126-134` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret lokuru as foundry worker within the cited vocabulary.
+- **Source Provenance:** `SL-006` — Brassware and Metalware of Sri Lanka
+- **Plain-English IF:** `(profile-query (term "lokuru")); (passage (id "INDIGENOUS-005") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "foundry_worker") (rule "HIS-FOUNDRY-WORKER"); (text ?passage); (evidence "term=lokuru" "INDIGENOUS-005") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-FOUNDRY-WORKER
+  (declare (salience 20))
+  (profile-query (term "lokuru"))
+  (passage (id "INDIGENOUS-005") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "foundry_worker") (rule "HIS-FOUNDRY-WORKER")
+    (text ?passage)
+    (evidence "term=lokuru" "INDIGENOUS-005") (state "supported") (priority 20))))
+```
+
+### `HIS-ORE`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:140-148` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret yapas as ore within the cited vocabulary.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(profile-query (term "yapas")); (passage (id "INDIGENOUS-003") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "ore") (rule "HIS-ORE"); (text ?passage); (evidence "term=yapas" "INDIGENOUS-003") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-ORE
+  (declare (salience 20))
+  (profile-query (term "yapas"))
+  (passage (id "INDIGENOUS-003") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "ore") (rule "HIS-ORE")
+    (text ?passage)
+    (evidence "term=yapas" "INDIGENOUS-003") (state "supported") (priority 20))))
+```
+
+### `HIS-SLAG`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:154-162` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Interpret yabora as slag within the cited vocabulary.
+- **Source Provenance:** `SL-001` — Ancient Iron Smelting Technology and the Settlement Pattern in the Kiri Oya Basin in the Dry Zone of Sri Lanka
+- **Plain-English IF:** `(profile-query (term "yabora")); (passage (id "INDIGENOUS-004") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "slag") (rule "HIS-SLAG"); (text ?passage); (evidence "term=yabora" "INDIGENOUS-004") (state "supported") (priority 20))))`
+
+```clips
+(defrule HIS-SLAG
+  (declare (salience 20))
+  (profile-query (term "yabora"))
+  (passage (id "INDIGENOUS-004") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "slag") (rule "HIS-SLAG")
+    (text ?passage)
+    (evidence "term=yabora" "INDIGENOUS-004") (state "supported") (priority 20))))
+```
+
+### `HIS-ASK-CROP`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:168-176` (Salience: `35`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Which crop is associated with the implement in the collection record?
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(hypothesis (code "sickle")); (profile-query (crop "unknown"))`
+- **Plain-English THEN:** `(assert (question; (code "crop") (rule "HIS-ASK-CROP"); (text "Which crop is associated with the implement in the collection record?"); (evidence "HIS-SICKLE" "crop=unknown") (state "possible") (priority 35))))`
+
+```clips
+(defrule HIS-ASK-CROP
+  (declare (salience 35))
+  (hypothesis (code "sickle"))
+  (profile-query (crop "unknown"))
+  =>
+  (assert (question
+    (code "crop") (rule "HIS-ASK-CROP")
+    (text "Which crop is associated with the implement in the collection record?")
+    (evidence "HIS-SICKLE" "crop=unknown") (state "possible") (priority 35))))
+```
+
+### `HIS-ASK-SIZE`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:182-190` (Salience: `35`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Does the collection record describe the smaller form?
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(hypothesis (code "sickle")); (profile-query (size "unknown"))`
+- **Plain-English THEN:** `(assert (question; (code "size") (rule "HIS-ASK-SIZE"); (text "Does the collection record describe the smaller form?"); (evidence "HIS-SICKLE" "size=unknown") (state "possible") (priority 35))))`
+
+```clips
+(defrule HIS-ASK-SIZE
+  (declare (salience 35))
+  (hypothesis (code "sickle"))
+  (profile-query (size "unknown"))
+  =>
+  (assert (question
+    (code "size") (rule "HIS-ASK-SIZE")
+    (text "Does the collection record describe the smaller form?")
+    (evidence "HIS-SICKLE" "size=unknown") (state "possible") (priority 35))))
+```
+
+### `HIS-KURAKKAN-FORM` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:196-205` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The recorded use and relative size fit the historical kurakkan-reaping form.
+- **Source Provenance:** `SL-005` — Mediaeval Sinhalese Art
+- **Plain-English IF:** `(hypothesis (code "sickle")); (profile-query (crop "kurakkan") (size "smaller")); (passage (id "INDIGENOUS-008") (statement ?passage))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "kurakkan_form") (rule "HIS-KURAKKAN-FORM"); (text "The recorded use and relative size fit the historical kurakkan-reaping form."); (evidence "HIS-SICKLE" "crop=kurakkan" "size=smaller" "INDIGENOUS-008") (state "possible") (priority 20))))`
+
+```clips
+(defrule HIS-KURAKKAN-FORM
+  (declare (salience 20))
+  (hypothesis (code "sickle"))
+  (profile-query (crop "kurakkan") (size "smaller"))
+  (passage (id "INDIGENOUS-008") (statement ?passage))
+  =>
+  (assert (hypothesis
+    (code "kurakkan_form") (rule "HIS-KURAKKAN-FORM")
+    (text "The recorded use and relative size fit the historical kurakkan-reaping form.")
+    (evidence "HIS-SICKLE" "crop=kurakkan" "size=smaller" "INDIGENOUS-008") (state "possible") (priority 20))))
+```
+
+### `HIS-COLLECTION-MATERIAL`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:211-219` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A shared collection is insufficient to assign a crucible-steel identity to its tools.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(profile-query (term "siyadoris collection")); (passage (id "HISTORICAL-007") (statement ?passage))`
+- **Plain-English THEN:** `(assert (recommendation; (code "collection_material") (rule "HIS-COLLECTION-MATERIAL"); (text "A shared collection is insufficient to assign a crucible-steel identity to its tools."); (evidence "term=siyadoris collection" "HISTORICAL-007") (state "possible") (priority 20))))`
+
+```clips
+(defrule HIS-COLLECTION-MATERIAL
+  (declare (salience 20))
+  (profile-query (term "siyadoris collection"))
+  (passage (id "HISTORICAL-007") (statement ?passage))
+  =>
+  (assert (recommendation
+    (code "collection_material") (rule "HIS-COLLECTION-MATERIAL")
+    (text "A shared collection is insufficient to assign a crucible-steel identity to its tools.")
+    (evidence "term=siyadoris collection" "HISTORICAL-007") (state "possible") (priority 20))))
+```
+
+### `FUN-UDALU-GAANAWA`
+- **Location:** `backend/expert_system/rules/kb2_indigenous.clp:225-232` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The source records this expression for a weeding activity.
+- **Source Provenance:** `SL-007` — Mamoty as a Manual Handling Traditional Agriculture Tool; Impact of its Form and Structure for User Experience
+- **Plain-English IF:** `(profile-query (term "udalu gaanawa")); (passage (id "INDIGENOUS-014"))`
+- **Plain-English THEN:** `(assert (classification-result (code "weeding_task") (rule "FUN-UDALU-GAANAWA"); (text "The source records this expression for a weeding activity."); (evidence "term=udalu gaanawa" "INDIGENOUS-014") (state "supported") (priority 25))))`
+
+```clips
+(defrule FUN-UDALU-GAANAWA
+  (declare (salience 25))
+  (profile-query (term "udalu gaanawa"))
+  (passage (id "INDIGENOUS-014"))
+  =>
+  (assert (classification-result (code "weeding_task") (rule "FUN-UDALU-GAANAWA")
+    (text "The source records this expression for a weeding activity.")
+    (evidence "term=udalu gaanawa" "INDIGENOUS-014") (state "supported") (priority 25))))
+```
+
+---
+
+## KB3 — Heat-Treatment Science (`kb3_heat_treatment.clp` — 5 rules)
+
+### `HT-CONTEXT`
+- **Location:** `backend/expert_system/rules/kb3_heat_treatment.clp:5-11` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(investigation (task "thermal")); (technical-input (key "thermal_history") (value "yes")); (technical-input (key "microstructure") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "thermal_interpretation") (text "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.") (rule "HT-CONTEXT") (evidence "(technical-input (key \"thermal_history\") (value \"yes\"))" "(technical-input (key \"microstructure\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule HT-CONTEXT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "thermal_history") (value "yes"))
+  (technical-input (key "microstructure") (value "yes"))
+  =>
+  (assert (hypothesis (code "thermal_interpretation") (text "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.") (rule "HT-CONTEXT") (evidence "(technical-input (key \"thermal_history\") (value \"yes\"))" "(technical-input (key \"microstructure\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `HT-HARDNESS-LIMIT`
+- **Location:** `backend/expert_system/rules/kb3_heat_treatment.clp:17-23` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(investigation (task "thermal")); (technical-input (key "hardness") (value "yes")); (technical-input (key "toughness") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "toughness_unmeasured") (text "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.") (rule "HT-HARDNESS-LIMIT") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"toughness\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule HT-HARDNESS-LIMIT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "hardness") (value "yes"))
+  (technical-input (key "toughness") (value "no"))
+  =>
+  (assert (recommendation (code "toughness_unmeasured") (text "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.") (rule "HT-HARDNESS-LIMIT") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"toughness\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `HT-MARTENSITIC-CONTEXT` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb3_heat_treatment.clp:29-34` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.
+- **Source Provenance:** `SCI-006` — Tempered Martensite
+- **Plain-English IF:** `(investigation (task "thermal")); (technical-input (key "martensite_reported") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "martensitic_context") (text "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.") (rule "HT-MARTENSITIC-CONTEXT") (state "possible") (priority 20))))`
+
+```clips
+(defrule HT-MARTENSITIC-CONTEXT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "martensite_reported") (value "yes"))
+  =>
+  (assert (hypothesis (code "martensitic_context") (text "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.") (rule "HT-MARTENSITIC-CONTEXT") (state "possible") (priority 20))))
+```
+
+### `HT-TEMPERING-EFFECTS`
+- **Location:** `backend/expert_system/rules/kb3_heat_treatment.clp:40-46` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.
+- **Source Provenance:** `SCI-006` — Tempered Martensite
+- **Plain-English IF:** `(investigation (task "thermal")); (hypothesis (code "martensitic_context")); (technical-input (key "tempering_recorded") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "tempering_context") (text "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.") (rule "HT-TEMPERING-EFFECTS") (state "possible") (priority 20))))`
+
+```clips
+(defrule HT-TEMPERING-EFFECTS
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (hypothesis (code "martensitic_context"))
+  (technical-input (key "tempering_recorded") (value "yes"))
+  =>
+  (assert (hypothesis (code "tempering_context") (text "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.") (rule "HT-TEMPERING-EFFECTS") (state "possible") (priority 20))))
+```
+
+### `HT-ALLOY-EVIDENCE`
+- **Location:** `backend/expert_system/rules/kb3_heat_treatment.clp:52-58` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.
+- **Source Provenance:** `SCI-006` — Tempered Martensite
+- **Plain-English IF:** `(investigation (task "thermal")); (hypothesis (code "tempering_context")); (technical-input (key "alloy_identity_known") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "ht_alloy_evidence") (text "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.") (rule "HT-ALLOY-EVIDENCE") (state "possible") (priority 20))))`
+
+```clips
+(defrule HT-ALLOY-EVIDENCE
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (hypothesis (code "tempering_context"))
+  (technical-input (key "alloy_identity_known") (value "no"))
+  =>
+  (assert (recommendation (code "ht_alloy_evidence") (text "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.") (rule "HT-ALLOY-EVIDENCE") (state "possible") (priority 20))))
+```
+
+---
+
+## KB4 — Metallurgical Testing & Quality Assessment (`kb4_testing.clp` — 10 rules)
+
+### `TST-SCALE-LIMIT`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:5-10` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.
+- **Source Provenance:** `SCI-004` — Rockwell Hardness Measurement of Metallic Materials
+- **Plain-English IF:** `(investigation (task "testing")); (technical-input (key "same_scale") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "incompatible_comparison") (text "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.") (rule "TST-SCALE-LIMIT") (evidence "(technical-input (key \"same_scale\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule TST-SCALE-LIMIT
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (technical-input (key "same_scale") (value "no"))
+  =>
+  (assert (recommendation (code "incompatible_comparison") (text "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.") (rule "TST-SCALE-LIMIT") (evidence "(technical-input (key \"same_scale\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `TST-HARDNESS-SCOPE`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:16-23` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.
+- **Source Provenance:** `SCI-004` — Rockwell Hardness Measurement of Metallic Materials
+- **Plain-English IF:** `(investigation (task "testing")); (technical-input (key "hardness") (value "yes")); (technical-input (key "method") (value "yes")); (technical-input (key "scale") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "identified_measurement") (text "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.") (rule "TST-HARDNESS-SCOPE") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"scale\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule TST-HARDNESS-SCOPE
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (technical-input (key "hardness") (value "yes"))
+  (technical-input (key "method") (value "yes"))
+  (technical-input (key "scale") (value "yes"))
+  =>
+  (assert (hypothesis (code "identified_measurement") (text "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.") (rule "TST-HARDNESS-SCOPE") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"scale\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `TST-PROVENANCE`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:29-35` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.
+- **Source Provenance:** `SCI-004` — Rockwell Hardness Measurement of Metallic Materials
+- **Plain-English IF:** `(investigation (task "testing")); (hypothesis (code "identified_measurement")); (technical-input (key "provenance") (value "yes"))`
+- **Plain-English THEN:** `(assert (classification-result (code "traceable_measurement") (text "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.") (rule "TST-PROVENANCE") (evidence "(hypothesis (code \"identified_measurement\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule TST-PROVENANCE
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (hypothesis (code "identified_measurement"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (classification-result (code "traceable_measurement") (text "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.") (rule "TST-PROVENANCE") (evidence "(hypothesis (code \"identified_measurement\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `QLT-SPEC-GAP`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:41-46` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "quality")); (technical-input (key "specification") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "acceptance_unresolved") (text "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.") (rule "QLT-SPEC-GAP") (evidence "(technical-input (key \"specification\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule QLT-SPEC-GAP
+  (declare (salience 20))
+  (investigation (task "quality"))
+  (technical-input (key "specification") (value "no"))
+  =>
+  (assert (recommendation (code "acceptance_unresolved") (text "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.") (rule "QLT-SPEC-GAP") (evidence "(technical-input (key \"specification\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `QLT-COMPARISON-READY`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:52-60` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "quality")); (technical-input (key "method") (value "yes")); (technical-input (key "specification") (value "yes")); (technical-input (key "same_scale") (value "yes")); (technical-input (key "provenance") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "comparison_documented") (text "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.") (rule "QLT-COMPARISON-READY") (evidence "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"specification\") (value \"yes\"))" "(technical-input (key \"same_scale\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule QLT-COMPARISON-READY
+  (declare (salience 20))
+  (investigation (task "quality"))
+  (technical-input (key "method") (value "yes"))
+  (technical-input (key "specification") (value "yes"))
+  (technical-input (key "same_scale") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "comparison_documented") (text "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.") (rule "QLT-COMPARISON-READY") (evidence "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"specification\") (value \"yes\"))" "(technical-input (key \"same_scale\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `QLT-INTERVAL-INCOMPATIBLE`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:66-70` (Salience: `10`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(comparison (comparable "no"))`
+- **Plain-English THEN:** `(assert (classification-result (code "incompatible") (rule "QLT-INTERVAL-INCOMPATIBLE") (text "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.") (state "insufficient evidence") (priority 10))))`
+
+```clips
+(defrule QLT-INTERVAL-INCOMPATIBLE
+  (declare (salience 10))
+  (comparison (comparable "no"))
+  =>
+  (assert (classification-result (code "incompatible") (rule "QLT-INTERVAL-INCOMPATIBLE") (text "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.") (state "insufficient evidence") (priority 10))))
+```
+
+### `QLT-INTERVAL-WITHIN`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:76-81` (Salience: `10`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b)); (test (and (>= ?lo ?a) (<= ?hi ?b)))`
+- **Plain-English THEN:** `(assert (classification-result (code "within") (rule "QLT-INTERVAL-WITHIN") (text "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.") (state "supported") (priority 10))))`
+
+```clips
+(defrule QLT-INTERVAL-WITHIN
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (and (>= ?lo ?a) (<= ?hi ?b)))
+  =>
+  (assert (classification-result (code "within") (rule "QLT-INTERVAL-WITHIN") (text "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.") (state "supported") (priority 10))))
+```
+
+### `QLT-INTERVAL-OUTSIDE`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:87-92` (Salience: `10`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b)); (test (or (< ?hi ?a) (> ?lo ?b)))`
+- **Plain-English THEN:** `(assert (classification-result (code "outside") (rule "QLT-INTERVAL-OUTSIDE") (text "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.") (state "supported") (priority 10))))`
+
+```clips
+(defrule QLT-INTERVAL-OUTSIDE
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (or (< ?hi ?a) (> ?lo ?b)))
+  =>
+  (assert (classification-result (code "outside") (rule "QLT-INTERVAL-OUTSIDE") (text "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.") (state "supported") (priority 10))))
+```
+
+### `QLT-INTERVAL-OVERLAP` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:98-103` (Salience: `10`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b)); (test (and (>= ?hi ?a) (<= ?lo ?b) (or (< ?lo ?a) (> ?hi ?b))))`
+- **Plain-English THEN:** `(assert (classification-result (code "overlap") (rule "QLT-INTERVAL-OVERLAP") (text "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.") (state "insufficient evidence") (priority 10))))`
+
+```clips
+(defrule QLT-INTERVAL-OVERLAP
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (and (>= ?hi ?a) (<= ?lo ?b) (or (< ?lo ?a) (> ?hi ?b))))
+  =>
+  (assert (classification-result (code "overlap") (rule "QLT-INTERVAL-OVERLAP") (text "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.") (state "insufficient evidence") (priority 10))))
+```
+
+### `TST-TENSILE-DEFINITION`
+- **Location:** `backend/expert_system/rules/kb4_testing.clp:109-114` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.
+- **Source Provenance:** `SCI-007` — Tensile Testing and Stress Strain Properties of Steel
+- **Plain-English IF:** `(investigation (task "testing")); (test-report (parameter "tensile_strength"))`
+- **Plain-English THEN:** `(assert (classification-result (code "tensile_quantity") (text "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.") (rule "TST-TENSILE-DEFINITION") (state "possible") (priority 20))))`
+
+```clips
+(defrule TST-TENSILE-DEFINITION
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (test-report (parameter "tensile_strength"))
+  =>
+  (assert (classification-result (code "tensile_quantity") (text "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.") (rule "TST-TENSILE-DEFINITION") (state "possible") (priority 20))))
+```
+
+---
+
+## KB5 — Surface Engineering and Maintenance (`kb5_surface.clp` — 9 rules)
+
+### `SUR-ROUGHNESS`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:5-10` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.
+- **Source Provenance:** `SCI-005` — Surface Roughness and Step Height Calibrations
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "roughness_parameter") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "roughness_defined") (text "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.") (rule "SUR-ROUGHNESS") (evidence "(technical-input (key \"roughness_parameter\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule SUR-ROUGHNESS
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "roughness_parameter") (value "yes"))
+  =>
+  (assert (hypothesis (code "roughness_defined") (text "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.") (rule "SUR-ROUGHNESS") (evidence "(technical-input (key \"roughness_parameter\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `SUR-CORROSION` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:16-21` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Electrochemical surface deterioration remains possible; examine exposure and material evidence.
+- **Source Provenance:** `SCI-002` — Chemistry 2e
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "corrosion") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "corrosion_possible") (text "Electrochemical surface deterioration remains possible; examine exposure and material evidence.") (rule "SUR-CORROSION") (evidence "(technical-input (key \"corrosion\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule SUR-CORROSION
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "corrosion") (value "yes"))
+  =>
+  (assert (hypothesis (code "corrosion_possible") (text "Electrochemical surface deterioration remains possible; examine exposure and material evidence.") (rule "SUR-CORROSION") (evidence "(technical-input (key \"corrosion\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `SUR-ABRASION`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:27-32` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "abrasion") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "abrasion_possible") (text "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.") (rule "SUR-ABRASION") (evidence "(technical-input (key \"abrasion\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule SUR-ABRASION
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "abrasion") (value "yes"))
+  =>
+  (assert (hypothesis (code "abrasion_possible") (text "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.") (rule "SUR-ABRASION") (evidence "(technical-input (key \"abrasion\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `SUR-DIFFERENTIATE`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:38-46` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (hypothesis (code "corrosion_possible")); (hypothesis (code "abrasion_possible")); (technical-input (key "corrosion") (value "yes")); (technical-input (key "abrasion") (value "yes"))`
+- **Plain-English THEN:** `(assert (recommendation (code "surface_differentiation") (text "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.") (rule "SUR-DIFFERENTIATE") (evidence "(hypothesis (code \"corrosion_possible\"))" "(hypothesis (code \"abrasion_possible\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule SUR-DIFFERENTIATE
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (hypothesis (code "corrosion_possible"))
+  (hypothesis (code "abrasion_possible"))
+  (technical-input (key "corrosion") (value "yes"))
+  (technical-input (key "abrasion") (value "yes"))
+  =>
+  (assert (recommendation (code "surface_differentiation") (text "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.") (rule "SUR-DIFFERENTIATE") (evidence "(hypothesis (code \"corrosion_possible\"))" "(hypothesis (code \"abrasion_possible\"))") (state "possible") (priority 20))))
+```
+
+### `SUR-COVER-ABRASION`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:71-76` (Salience: `0`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Retain possible abrasion.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "corrosion") (value "yes")); (not (hypothesis (code "abrasion_possible")))`
+- **Plain-English THEN:** `(assert (hypothesis (code "abrasion_possible") (rule "SUR-COVER-ABRASION") (text "The alternative abrasion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))`
+
+```clips
+(defrule SUR-COVER-ABRASION
+ (investigation (task "surface"))
+ (technical-input (key "corrosion") (value "yes"))
+ (not (hypothesis (code "abrasion_possible")))
+ =>
+ (assert (hypothesis (code "abrasion_possible") (rule "SUR-COVER-ABRASION") (text "The alternative abrasion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))
+```
+
+### `SUR-CONTRADICT-ABRASION` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:82-87` (Salience: `0`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Contradict abrasion using explicit report.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (hypothesis (code "abrasion_possible")); (technical-input (key "abrasion") (value "no"))`
+- **Plain-English THEN:** `(assert (contradicting-evidence (code "abrasion_possible") (rule "SUR-CONTRADICT-ABRASION") (text "The reported absence of abrasion weighs against this explanation within the current observations.") (evidence "abrasion=no") (state "contradicted"))))`
+
+```clips
+(defrule SUR-CONTRADICT-ABRASION
+ (investigation (task "surface"))
+ (hypothesis (code "abrasion_possible"))
+ (technical-input (key "abrasion") (value "no"))
+ =>
+ (assert (contradicting-evidence (code "abrasion_possible") (rule "SUR-CONTRADICT-ABRASION") (text "The reported absence of abrasion weighs against this explanation within the current observations.") (evidence "abrasion=no") (state "contradicted"))))
+```
+
+### `SUR-COVER-CORROSION`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:93-98` (Salience: `0`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Retain possible corrosion.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "abrasion") (value "yes")); (not (hypothesis (code "corrosion_possible")))`
+- **Plain-English THEN:** `(assert (hypothesis (code "corrosion_possible") (rule "SUR-COVER-CORROSION") (text "The alternative corrosion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))`
+
+```clips
+(defrule SUR-COVER-CORROSION
+ (investigation (task "surface"))
+ (technical-input (key "abrasion") (value "yes"))
+ (not (hypothesis (code "corrosion_possible")))
+ =>
+ (assert (hypothesis (code "corrosion_possible") (rule "SUR-COVER-CORROSION") (text "The alternative corrosion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))
+```
+
+### `SUR-CONTRADICT-CORROSION`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:104-109` (Salience: `0`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** Contradict corrosion using explicit report.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "surface")); (hypothesis (code "corrosion_possible")); (technical-input (key "corrosion") (value "no"))`
+- **Plain-English THEN:** `(assert (contradicting-evidence (code "corrosion_possible") (rule "SUR-CONTRADICT-CORROSION") (text "The reported absence of corrosion weighs against this explanation within the current observations.") (evidence "corrosion=no") (state "contradicted"))))`
+
+```clips
+(defrule SUR-CONTRADICT-CORROSION
+ (investigation (task "surface"))
+ (hypothesis (code "corrosion_possible"))
+ (technical-input (key "corrosion") (value "no"))
+ =>
+ (assert (contradicting-evidence (code "corrosion_possible") (rule "SUR-CONTRADICT-CORROSION") (text "The reported absence of corrosion weighs against this explanation within the current observations.") (evidence "corrosion=no") (state "contradicted"))))
+```
+
+### `DIA-RUST-001`
+- **Location:** `backend/expert_system/rules/kb5_surface.clp:52-65` (Salience: `30`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Moisture exposure and a reported ferrous material are consistent with rust.
+- **Source Provenance:** `SCI-002` — Chemistry 2e
+- **Plain-English IF:** `(investigation (task "surface")); (technical-input (key "corrosion") (value "yes")); (technical-input (key "ferrous") (value "yes")); (technical-input (key "moisture") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "iron_corrosion"); (text "Moisture exposure and a reported ferrous material are consistent with rust."); (rule "DIA-RUST-001"); (evidence "corrosion=yes" "ferrous=yes" "moisture=yes"); (state "possible"); (priority 30))))`
+
+```clips
+(defrule DIA-RUST-001
+  (declare (salience 30))
+  (investigation (task "surface"))
+  (technical-input (key "corrosion") (value "yes"))
+  (technical-input (key "ferrous") (value "yes"))
+  (technical-input (key "moisture") (value "yes"))
+  =>
+  (assert (hypothesis
+      (code "iron_corrosion")
+      (text "Moisture exposure and a reported ferrous material are consistent with rust.")
+      (rule "DIA-RUST-001")
+      (evidence "corrosion=yes" "ferrous=yes" "moisture=yes")
+      (state "possible")
+      (priority 30))))
+```
+
+---
+
+## KB6 — Manufacturing Failure Analysis (`kb6_failure.clp` — 10 rules)
+
+### `FAIL-CRACK`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:5-10` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "failure")); (technical-input (key "crack") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "crack_symptom") (text "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-CRACK") (evidence "(technical-input (key \"crack\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule FAIL-CRACK
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (technical-input (key "crack") (value "yes"))
+  =>
+  (assert (hypothesis (code "crack_symptom") (text "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-CRACK") (evidence "(technical-input (key \"crack\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `FAIL-DEFORMATION`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:16-21` (Salience: `20`)
+- **Knowledge Type:** Problem-solving / epistemic policy
+- **Why it exists:** The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task "failure")); (technical-input (key "deformation") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis (code "deformation_symptom") (text "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-DEFORMATION") (evidence "(technical-input (key \"deformation\") (value \"yes\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule FAIL-DEFORMATION
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (technical-input (key "deformation") (value "yes"))
+  =>
+  (assert (hypothesis (code "deformation_symptom") (text "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-DEFORMATION") (evidence "(technical-input (key \"deformation\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### `FAIL-CAUSE-GAP`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:27-33` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.
+- **Source Provenance:** `SL-004` — Crucible steelmaking in Sri Lanka
+- **Plain-English IF:** `(investigation (task "failure")); (hypothesis); (technical-input (key "process_records") (value "no"))`
+- **Plain-English THEN:** `(assert (recommendation (code "cause_unresolved") (text "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.") (rule "FAIL-CAUSE-GAP") (evidence "(hypothesis)" "(technical-input (key \"process_records\") (value \"no\"))") (state "possible") (priority 20))))`
+
+```clips
+(defrule FAIL-CAUSE-GAP
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (hypothesis)
+  (technical-input (key "process_records") (value "no"))
+  =>
+  (assert (recommendation (code "cause_unresolved") (text "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.") (rule "FAIL-CAUSE-GAP") (evidence "(hypothesis)" "(technical-input (key \"process_records\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### `DIA-DEFORM-001`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:39-50` (Salience: `30`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Repeated bending may include a permanent change of shape.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(investigation (task "failure")); (technical-input (key "deformation") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "permanent_set"); (text "Repeated bending may include a permanent change of shape."); (rule "DIA-DEFORM-001"); (evidence "deformation=yes"); (state "possible"); (priority 30))))`
+
+```clips
+(defrule DIA-DEFORM-001
+  (declare (salience 30))
+  (investigation (task "failure"))
+  (technical-input (key "deformation") (value "yes"))
+  =>
+  (assert (hypothesis
+      (code "permanent_set")
+      (text "Repeated bending may include a permanent change of shape.")
+      (rule "DIA-DEFORM-001")
+      (evidence "deformation=yes")
+      (state "possible")
+      (priority 30))))
+```
+
+### `DIA-RECOVERY-001`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:56-67` (Salience: `30`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** A temporary change under load is another explanation for apparent bending.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(investigation (task "failure")); (technical-input (key "deformation") (value "yes"))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "elastic_response"); (text "A temporary change under load is another explanation for apparent bending."); (rule "DIA-RECOVERY-001"); (evidence "deformation=yes"); (state "possible"); (priority 30))))`
+
+```clips
+(defrule DIA-RECOVERY-001
+  (declare (salience 30))
+  (investigation (task "failure"))
+  (technical-input (key "deformation") (value "yes"))
+  =>
+  (assert (hypothesis
+      (code "elastic_response")
+      (text "A temporary change under load is another explanation for apparent bending.")
+      (rule "DIA-RECOVERY-001")
+      (evidence "deformation=yes")
+      (state "possible")
+      (priority 30))))
+```
+
+### `DIA-PERMANENT-SET-YES`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:73-84` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Reported persistence after unloading is yes.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(hypothesis (code "permanent_set")); (technical-input (key "persistent") (value "yes"))`
+- **Plain-English THEN:** `(assert (supporting-evidence; (code "permanent_set"); (text "Reported persistence after unloading is yes."); (rule "DIA-PERMANENT-SET-YES"); (evidence "deformation=yes" "persistent=yes"); (state "supported"); (priority 25))))`
+
+```clips
+(defrule DIA-PERMANENT-SET-YES
+  (declare (salience 25))
+  (hypothesis (code "permanent_set"))
+  (technical-input (key "persistent") (value "yes"))
+  =>
+  (assert (supporting-evidence
+      (code "permanent_set")
+      (text "Reported persistence after unloading is yes.")
+      (rule "DIA-PERMANENT-SET-YES")
+      (evidence "deformation=yes" "persistent=yes")
+      (state "supported")
+      (priority 25))))
+```
+
+### `DIA-ELASTIC-RESPONSE-YES`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:90-101` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Reported persistence after unloading is yes.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(hypothesis (code "elastic_response")); (technical-input (key "persistent") (value "yes"))`
+- **Plain-English THEN:** `(assert (contradicting-evidence; (code "elastic_response"); (text "Reported persistence after unloading is yes."); (rule "DIA-ELASTIC-RESPONSE-YES"); (evidence "deformation=yes" "persistent=yes"); (state "contradicted"); (priority 25))))`
+
+```clips
+(defrule DIA-ELASTIC-RESPONSE-YES
+  (declare (salience 25))
+  (hypothesis (code "elastic_response"))
+  (technical-input (key "persistent") (value "yes"))
+  =>
+  (assert (contradicting-evidence
+      (code "elastic_response")
+      (text "Reported persistence after unloading is yes.")
+      (rule "DIA-ELASTIC-RESPONSE-YES")
+      (evidence "deformation=yes" "persistent=yes")
+      (state "contradicted")
+      (priority 25))))
+```
+
+### `DIA-ELASTIC-RESPONSE-NO`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:107-118` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Reported persistence after unloading is no.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(hypothesis (code "elastic_response")); (technical-input (key "persistent") (value "no"))`
+- **Plain-English THEN:** `(assert (supporting-evidence; (code "elastic_response"); (text "Reported persistence after unloading is no."); (rule "DIA-ELASTIC-RESPONSE-NO"); (evidence "deformation=yes" "persistent=no"); (state "supported"); (priority 25))))`
+
+```clips
+(defrule DIA-ELASTIC-RESPONSE-NO
+  (declare (salience 25))
+  (hypothesis (code "elastic_response"))
+  (technical-input (key "persistent") (value "no"))
+  =>
+  (assert (supporting-evidence
+      (code "elastic_response")
+      (text "Reported persistence after unloading is no.")
+      (rule "DIA-ELASTIC-RESPONSE-NO")
+      (evidence "deformation=yes" "persistent=no")
+      (state "supported")
+      (priority 25))))
+```
+
+### `DIA-PERMANENT-SET-NO`
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:124-135` (Salience: `25`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** Reported persistence after unloading is no.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(hypothesis (code "permanent_set")); (technical-input (key "persistent") (value "no"))`
+- **Plain-English THEN:** `(assert (contradicting-evidence; (code "permanent_set"); (text "Reported persistence after unloading is no."); (rule "DIA-PERMANENT-SET-NO"); (evidence "deformation=yes" "persistent=no"); (state "contradicted"); (priority 25))))`
+
+```clips
+(defrule DIA-PERMANENT-SET-NO
+  (declare (salience 25))
+  (hypothesis (code "permanent_set"))
+  (technical-input (key "persistent") (value "no"))
+  =>
+  (assert (contradicting-evidence
+      (code "permanent_set")
+      (text "Reported persistence after unloading is no.")
+      (rule "DIA-PERMANENT-SET-NO")
+      (evidence "deformation=yes" "persistent=no")
+      (state "contradicted")
+      (priority 25))))
+```
+
+### `DIA-PLASTIC-BEHAVIOUR` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/kb6_failure.clp:141-148` (Salience: `20`)
+- **Knowledge Type:** Domain knowledge
+- **Why it exists:** The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.
+- **Source Provenance:** `SCI-003` — University Physics Volume 1
+- **Plain-English IF:** `(supporting-evidence (code "permanent_set") (rule ?basis))`
+- **Plain-English THEN:** `(assert (hypothesis; (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR"); (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved."); (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))`
+
+```clips
+(defrule DIA-PLASTIC-BEHAVIOUR
+  (declare (salience 20))
+  (supporting-evidence (code "permanent_set") (rule ?basis))
+  =>
+  (assert (hypothesis
+    (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR")
+    (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.")
+    (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))
+```
+
+---
+
+## Shared Strategy — Intelligent Questioning & Fallback (`questioning.clp` — 4 rules)
+
+### `QST-TASK-EVIDENCE`
+- **Location:** `backend/expert_system/rules/questioning.clp:5-14` (Salience: `50`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** Request task-relevant missing evidence from the reviewed vocabulary.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task ?task)); (technical-question (task ?task) (key ?key) (text ?text)); (technical-input (key ?key) (value "unknown")); (not (and (investigation (task "quality")) (comparison))); (relevant (key ?key) (reason ?reason) (priority ?priority))`
+- **Plain-English THEN:** `(assert (question (code ?key) (rule "QST-TASK-EVIDENCE") (text ?text); (evidence ?key ?reason) (state "insufficient evidence") (priority ?priority))))`
+
+```clips
+(defrule QST-TASK-EVIDENCE
+  (declare (salience 50))
+  (investigation (task ?task))
+  (technical-question (task ?task) (key ?key) (text ?text))
+  (technical-input (key ?key) (value "unknown"))
+  (not (and (investigation (task "quality")) (comparison)))
+  (relevant (key ?key) (reason ?reason) (priority ?priority))
+  =>
+  (assert (question (code ?key) (rule "QST-TASK-EVIDENCE") (text ?text)
+    (evidence ?key ?reason) (state "insufficient evidence") (priority ?priority))))
+```
+
+### `STR-GOAL-SEED` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/questioning.clp:20-26` (Salience: `60`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** Establish the minimal evidence for the selected goal.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task ?t)); (not (and (investigation (task "indigenous")) (profile-query (term ?term&~"unknown")))); (seed (task ?t) (key ?key))`
+- **Plain-English THEN:** `(assert (relevant (key ?key) (reason "Establish the evidence needed for this consultation goal.") (priority 60))))`
+
+```clips
+(defrule STR-GOAL-SEED
+ (declare (salience 60))
+ (investigation (task ?t))
+ (not (and (investigation (task "indigenous")) (profile-query (term ?term&~"unknown"))))
+ (seed (task ?t) (key ?key))
+ =>
+ (assert (relevant (key ?key) (reason "Establish the evidence needed for this consultation goal.") (priority 60))))
+```
+
+### `STR-EVIDENCE-DEPENDENCY` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/questioning.clp:32-38` (Salience: `60`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** Select an evidence dependency activated by the current report.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation (task ?t)); (dependency (task ?t) (observed ?o) (value ?v) (needed ?key) (reason ?why)); (technical-input (key ?o) (value ?v))`
+- **Plain-English THEN:** `(assert (relevant (key ?key) (reason ?why) (priority 75))))`
+
+```clips
+(defrule STR-EVIDENCE-DEPENDENCY
+ (declare (salience 60))
+ (investigation (task ?t))
+ (dependency (task ?t) (observed ?o) (value ?v) (needed ?key) (reason ?why))
+ (technical-input (key ?o) (value ?v))
+ =>
+ (assert (relevant (key ?key) (reason ?why) (priority 75))))
+```
+
+### `STR-INSUFFICIENT-OUTCOME` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/questioning.clp:44-51` (Salience: `-100`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** State the current evidence limitation.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation); (not (hypothesis)) (not (classification-result)) (not (recommendation))`
+- **Plain-English THEN:** `(assert (recommendation (code "evidence_limited") (rule "STR-INSUFFICIENT-OUTCOME"); (text "The current evidence does not support a substantive interpretation. Review the relevant records or request independent investigation; uncovered knowledge requires reviewed acquisition."); (state "insufficient evidence") (priority -100))))`
+
+```clips
+(defrule STR-INSUFFICIENT-OUTCOME
+ (declare (salience -100))
+ (investigation)
+ (not (hypothesis)) (not (classification-result)) (not (recommendation))
+ =>
+ (assert (recommendation (code "evidence_limited") (rule "STR-INSUFFICIENT-OUTCOME")
+ (text "The current evidence does not support a substantive interpretation. Review the relevant records or request independent investigation; uncovered knowledge requires reviewed acquisition.")
+ (state "insufficient evidence") (priority -100))))
+```
+
+---
+
+## Shared Explanation — Evidence Traceability (`explanation.clp` — 1 rules)
+
+### `EXP-EVIDENCE-001` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/explanation.clp:5-16` (Salience: `-5`)
+- **Knowledge Type:** Problem-solving / control knowledge
+- **Why it exists:** The hypothesis was generated from the listed observations.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(hypothesis (code ?h) (rule ?r) (evidence $?e)); (rule-provenance (rule ?r) (source ?s))`
+- **Plain-English THEN:** `(assert (explanation-event; (code "hypothesis_basis"); (text "The hypothesis was generated from the listed observations."); (rule "EXP-EVIDENCE-001"); (evidence ?h ?r ?s ?e); (state "insufficient evidence"); (priority -5))))`
+
+```clips
+(defrule EXP-EVIDENCE-001
+  (declare (salience -5))
+  (hypothesis (code ?h) (rule ?r) (evidence $?e))
+  (rule-provenance (rule ?r) (source ?s))
+  =>
+  (assert (explanation-event
+      (code "hypothesis_basis")
+      (text "The hypothesis was generated from the listed observations.")
+      (rule "EXP-EVIDENCE-001")
+      (evidence ?h ?r ?s ?e)
+      (state "insufficient evidence")
+      (priority -5))))
+```
+
+---
+
+## Knowledge Acquisition — Candidate Completeness (`acquisition.clp` — 4 rules)
+
+### `ACQ-SAME-DIFFERENTIATOR`
+- **Location:** `backend/expert_system/rules/acquisition.clp:19-26` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "same_differentiator") (value "present"))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "same_differentiator") (rule "ACQ-SAME-DIFFERENTIATOR"); (text "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical."); (evidence "same_differentiator") (state "possible") (priority 20))))`
+
+```clips
+(defrule ACQ-SAME-DIFFERENTIATOR
+  (declare (salience 20))
+  (field (key "same_differentiator") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "same_differentiator") (rule "ACQ-SAME-DIFFERENTIATOR")
+    (text "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.")
+    (evidence "same_differentiator") (state "possible") (priority 20))))
+```
+
+### `ACQ-CAUSAL-WORDING`
+- **Location:** `backend/expert_system/rules/acquisition.clp:32-39` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Supply independent evidence for the causal attribution or qualify the statement.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "causal_wording") (value "present"))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "causal_wording") (rule "ACQ-CAUSAL-WORDING"); (text "Supply independent evidence for the causal attribution or qualify the statement."); (evidence "causal_wording") (state "possible") (priority 20))))`
+
+```clips
+(defrule ACQ-CAUSAL-WORDING
+  (declare (salience 20))
+  (field (key "causal_wording") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "causal_wording") (rule "ACQ-CAUSAL-WORDING")
+    (text "Supply independent evidence for the causal attribution or qualify the statement.")
+    (evidence "causal_wording") (state "possible") (priority 20))))
+```
+
+### `ACQ-NARRATIVE-EXCEPTION`
+- **Location:** `backend/expert_system/rules/acquisition.clp:45-52` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Translate the stated exception into an observable unless predicate or narrow the proposed rule.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "narrative_exception") (value "present"))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "narrative_exception") (rule "ACQ-NARRATIVE-EXCEPTION"); (text "Translate the stated exception into an observable unless predicate or narrow the proposed rule."); (evidence "narrative_exception") (state "possible") (priority 20))))`
+
+```clips
+(defrule ACQ-NARRATIVE-EXCEPTION
+  (declare (salience 20))
+  (field (key "narrative_exception") (value "present"))
+  =>
+  (assert (validation-finding
+    (code "narrative_exception") (rule "ACQ-NARRATIVE-EXCEPTION")
+    (text "Translate the stated exception into an observable unless predicate or narrow the proposed rule.")
+    (evidence "narrative_exception") (state "possible") (priority 20))))
+```
+
+### `ACQ-REQUIRED-FIELD` ⭐ **TOP 15**
+- **Location:** `backend/expert_system/rules/acquisition.clp:6-13` (Salience: `45`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Request a missing general or module-specific knowledge field.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(knowledge-candidate); (field (key "domain-module") (value ?module)); (required-field (module ?m&:(or (eq ?m "*") (eq ?m ?module))) (key ?key) (code ?code) (question ?question)); (field (key ?key) (value "missing"))`
+- **Plain-English THEN:** `(assert (validation-finding (code ?code) (text ?question) (rule "ACQ-REQUIRED-FIELD") (evidence ?key) (priority 45))))`
+
+```clips
+(defrule ACQ-REQUIRED-FIELD
+ (declare (salience 45))
+ (knowledge-candidate)
+ (field (key "domain-module") (value ?module))
+ (required-field (module ?m&:(or (eq ?m "*") (eq ?m ?module))) (key ?key) (code ?code) (question ?question))
+ (field (key ?key) (value "missing"))
+ =>
+ (assert (validation-finding (code ?code) (text ?question) (rule "ACQ-REQUIRED-FIELD") (evidence ?key) (priority 45))))
+```
+
+---
+
+## Knowledge Validation — Consistency, Overlap & Eligibility (`validation.clp` — 14 rules)
+
+### `VAL-TECHNICAL-CONFLICT`
+- **Location:** `backend/expert_system/rules/validation.clp:5-12` (Salience: `90`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Reconcile conflicting evidence.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(investigation); (technical-input (key ?key) (value "conflicting"))`
+- **Plain-English THEN:** `(assert (question (code ?key) (rule "VAL-TECHNICAL-CONFLICT"); (text "Reconcile the conflicting reports for this evidence field before interpreting it."); (evidence ?key) (priority 90))))`
+
+```clips
+(defrule VAL-TECHNICAL-CONFLICT
+  (declare (salience 90))
+  (investigation)
+  (technical-input (key ?key) (value "conflicting"))
+  =>
+  (assert (question (code ?key) (rule "VAL-TECHNICAL-CONFLICT")
+    (text "Reconcile the conflicting reports for this evidence field before interpreting it.")
+    (evidence ?key) (priority 90))))
+```
+
+### `VAL-TECH-METHOD-UNIT`
+- **Location:** `backend/expert_system/rules/validation.clp:18-24` (Salience: `70`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** The declared method and unit are not a supported pair. Identify the method and unit from the original report.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "technical-method") (value ?m&~"missing")); (field (key "technical-unit") (value ?u&~"missing")); (not (method-unit (method ?m) (unit ?u)))`
+- **Plain-English THEN:** `(assert (validation-finding (code "val-tech-method-unit") (rule "VAL-TECH-METHOD-UNIT") (text "The declared method and unit are not a supported pair. Identify the method and unit from the original report.") (priority 70))))`
+
+```clips
+(defrule VAL-TECH-METHOD-UNIT
+  (declare (salience 70))
+  (field (key "technical-method") (value ?m&~"missing"))
+  (field (key "technical-unit") (value ?u&~"missing"))
+  (not (method-unit (method ?m) (unit ?u)))
+  =>
+  (assert (validation-finding (code "val-tech-method-unit") (rule "VAL-TECH-METHOD-UNIT") (text "The declared method and unit are not a supported pair. Identify the method and unit from the original report.") (priority 70))))
+```
+
+### `VAL-TECH-HISTORICAL-SCOPE`
+- **Location:** `backend/expert_system/rules/validation.clp:30-35` (Salience: `70`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** A historical observation needs an explicit applicability review before it supports a present engineering claim.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "technical-period") (value "historical")); (field (key "domain-module") (value ?m&~"indigenous"))`
+- **Plain-English THEN:** `(assert (validation-finding (code "val-tech-historical-scope") (rule "VAL-TECH-HISTORICAL-SCOPE") (text "A historical observation needs an explicit applicability review before it supports a present engineering claim.") (priority 70))))`
+
+```clips
+(defrule VAL-TECH-HISTORICAL-SCOPE
+  (declare (salience 70))
+  (field (key "technical-period") (value "historical"))
+  (field (key "domain-module") (value ?m&~"indigenous"))
+  =>
+  (assert (validation-finding (code "val-tech-historical-scope") (rule "VAL-TECH-HISTORICAL-SCOPE") (text "A historical observation needs an explicit applicability review before it supports a present engineering claim.") (priority 70))))
+```
+
+### `VAL-TECH-ORIGIN-CLAIM`
+- **Location:** `backend/expert_system/rules/validation.clp:41-46` (Salience: `70`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "statement") (value ?s)); (test (or (str-index "uniquely sri lankan" ?s) (str-index "superior" ?s)))`
+- **Plain-English THEN:** `(assert (validation-finding (code "val-tech-origin-claim") (rule "VAL-TECH-ORIGIN-CLAIM") (text "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.") (priority 70))))`
+
+```clips
+(defrule VAL-TECH-ORIGIN-CLAIM
+  (declare (salience 70))
+  (field (key "statement") (value ?s))
+  (test (or (str-index "uniquely sri lankan" ?s) (str-index "superior" ?s)))
+  =>
+  (assert (validation-finding (code "val-tech-origin-claim") (rule "VAL-TECH-ORIGIN-CLAIM") (text "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.") (priority 70))))
+```
+
+### `VAL-CONFIDENCE`
+- **Location:** `backend/expert_system/rules/validation.clp:52-62` (Salience: `65`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Replace unsupported certainty with a qualitative claim.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "confidence-claim") (value "unsupported"))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "confidence"); (text "Replace unsupported certainty with a qualitative claim."); (rule "VAL-CONFIDENCE"); (evidence "confidence=unsupported"); (state "insufficient evidence"); (priority 65))))`
+
+```clips
+(defrule VAL-CONFIDENCE
+  (declare (salience 65))
+  (field (key "confidence-claim") (value "unsupported"))
+  =>
+  (assert (validation-finding
+      (code "confidence")
+      (text "Replace unsupported certainty with a qualitative claim.")
+      (rule "VAL-CONFIDENCE")
+      (evidence "confidence=unsupported")
+      (state "insufficient evidence")
+      (priority 65))))
+```
+
+### `VAL-SOURCE`
+- **Location:** `backend/expert_system/rules/validation.clp:68-80` (Salience: `65`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Provide an eligible source for this evidence scope.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(knowledge-candidate (scope ?s)); (field (key "citation") (value ?id)); (not (eligible-source (scope ?s) (id ?id)))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "source"); (text "Provide an eligible source for this evidence scope."); (rule "VAL-SOURCE"); (evidence ?id ?s); (state "insufficient evidence"); (priority 65))))`
+
+```clips
+(defrule VAL-SOURCE
+  (declare (salience 65))
+  (knowledge-candidate (scope ?s))
+  (field (key "citation") (value ?id))
+  (not (eligible-source (scope ?s) (id ?id)))
+  =>
+  (assert (validation-finding
+      (code "source")
+      (text "Provide an eligible source for this evidence scope.")
+      (rule "VAL-SOURCE")
+      (evidence ?id ?s)
+      (state "insufficient evidence")
+      (priority 65))))
+```
+
+### `VAL-TERMINOLOGY`
+- **Location:** `backend/expert_system/rules/validation.clp:86-97` (Salience: `65`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Define the vague descriptor using observable evidence.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "descriptor") (value ?d)); (vague-term (term ?d))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "terminology"); (text "Define the vague descriptor using observable evidence."); (rule "VAL-TERMINOLOGY"); (evidence ?d); (state "insufficient evidence"); (priority 65))))`
+
+```clips
+(defrule VAL-TERMINOLOGY
+  (declare (salience 65))
+  (field (key "descriptor") (value ?d))
+  (vague-term (term ?d))
+  =>
+  (assert (validation-finding
+      (code "terminology")
+      (text "Define the vague descriptor using observable evidence.")
+      (rule "VAL-TERMINOLOGY")
+      (evidence ?d)
+      (state "insufficient evidence")
+      (priority 65))))
+```
+
+### `VAL-ABSOLUTE-CLAIM`
+- **Location:** `backend/expert_system/rules/validation.clp:103-113` (Salience: `65`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** What evidence supports the absolute claim? Rephrase the statement within the observations available.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "statement") (value ?claim)); (test (or (str-index "100%" ?claim) (str-index "guaranteed" ?claim)))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "absolute_claim"); (text "What evidence supports the absolute claim? Rephrase the statement within the observations available."); (rule "VAL-ABSOLUTE-CLAIM"); (evidence "statement"); (priority 65))))`
+
+```clips
+(defrule VAL-ABSOLUTE-CLAIM
+  (declare (salience 65))
+  (field (key "statement") (value ?claim))
+  (test (or (str-index "100%" ?claim) (str-index "guaranteed" ?claim)))
+  =>
+  (assert (validation-finding
+      (code "absolute_claim")
+      (text "What evidence supports the absolute claim? Rephrase the statement within the observations available.")
+      (rule "VAL-ABSOLUTE-CLAIM")
+      (evidence "statement")
+      (priority 65))))
+```
+
+### `VAL-DUPLICATE`
+- **Location:** `backend/expert_system/rules/validation.clp:119-126` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** The explicit conditions, exceptions and action duplicate an active production.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(relationship (extent "equal") (spelling "same") (proposed ?a) (existing ?a) (other ?id))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "duplicate") (rule "VAL-DUPLICATE"); (text "The explicit conditions, exceptions and action duplicate an active production."); (evidence ?id) (state "possible") (priority 20))))`
+
+```clips
+(defrule VAL-DUPLICATE
+  (declare (salience 20))
+  (relationship (extent "equal") (spelling "same") (proposed ?a) (existing ?a) (other ?id))
+  =>
+  (assert (validation-finding
+    (code "duplicate") (rule "VAL-DUPLICATE")
+    (text "The explicit conditions, exceptions and action duplicate an active production.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+### `VAL-EQUIVALENT`
+- **Location:** `backend/expert_system/rules/validation.clp:132-139` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Different predicate encodings express the same requirement and action.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(relationship (extent "equal") (spelling "different") (proposed ?a) (existing ?a) (other ?id))`
+- **Plain-English THEN:** `(assert (validation-finding; (code "equivalent") (rule "VAL-EQUIVALENT"); (text "Different predicate encodings express the same requirement and action."); (evidence ?id) (state "possible") (priority 20))))`
+
+```clips
+(defrule VAL-EQUIVALENT
+  (declare (salience 20))
+  (relationship (extent "equal") (spelling "different") (proposed ?a) (existing ?a) (other ?id))
+  =>
+  (assert (validation-finding
+    (code "equivalent") (rule "VAL-EQUIVALENT")
+    (text "Different predicate encodings express the same requirement and action.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+### `VAL-COMPATIBLE`
+- **Location:** `backend/expert_system/rules/validation.clp:145-153` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** The same evidence can support these complementary requests. Review their combined usefulness.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(relationship (extent "equal") (proposed ?a) (existing ?b&~?a) (other ?id)); (test (not (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented")))))`
+- **Plain-English THEN:** `(assert (explanation-event; (code "compatible") (rule "VAL-COMPATIBLE"); (text "The same evidence can support these complementary requests. Review their combined usefulness."); (evidence ?id) (state "possible") (priority 20))))`
+
+```clips
+(defrule VAL-COMPATIBLE
+  (declare (salience 20))
+  (relationship (extent "equal") (proposed ?a) (existing ?b&~?a) (other ?id))
+  (test (not (or (and (eq ?a "identity_documented") (eq ?b "identity_unresolved")) (and (eq ?a "identity_unresolved") (eq ?b "identity_documented")))))
+  =>
+  (assert (explanation-event
+    (code "compatible") (rule "VAL-COMPATIBLE")
+    (text "The same evidence can support these complementary requests. Review their combined usefulness.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+### `VAL-OVERLAP`
+- **Location:** `backend/expert_system/rules/validation.clp:159-166` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Both productions can match some cases. Inspect the shared conditions.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(relationship (extent "intersection") (other ?id))`
+- **Plain-English THEN:** `(assert (explanation-event; (code "overlap") (rule "VAL-OVERLAP"); (text "Both productions can match some cases. Inspect the shared conditions."); (evidence ?id) (state "possible") (priority 20))))`
+
+```clips
+(defrule VAL-OVERLAP
+  (declare (salience 20))
+  (relationship (extent "intersection") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "overlap") (rule "VAL-OVERLAP")
+    (text "Both productions can match some cases. Inspect the shared conditions.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+### `VAL-SUBSUMPTION`
+- **Location:** `backend/expert_system/rules/validation.clp:172-179` (Salience: `20`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** One predicate set contains the other. Check whether the narrower rule adds information.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(relationship (extent ?e&"narrower"|"broader") (other ?id))`
+- **Plain-English THEN:** `(assert (explanation-event; (code "subsumption") (rule "VAL-SUBSUMPTION"); (text "One predicate set contains the other. Check whether the narrower rule adds information."); (evidence ?id) (state "possible") (priority 20))))`
+
+```clips
+(defrule VAL-SUBSUMPTION
+  (declare (salience 20))
+  (relationship (extent ?e&"narrower"|"broader") (other ?id))
+  =>
+  (assert (explanation-event
+    (code "subsumption") (rule "VAL-SUBSUMPTION")
+    (text "One predicate set contains the other. Check whether the narrower rule adds information.")
+    (evidence ?id) (state "possible") (priority 20))))
+```
+
+### `VAL-PASSAGE-MISMATCH`
+- **Location:** `backend/expert_system/rules/validation.clp:185-190` (Salience: `70`)
+- **Knowledge Type:** Metaknowledge (knowledge about knowledge)
+- **Why it exists:** Cite the approved passage or register the other passage for separate review.
+- **Source Provenance:** `SYS-001` — KO14 assessment and elicitation policy
+- **Plain-English IF:** `(field (key "passage_mismatch") (value "present"))`
+- **Plain-English THEN:** `(assert (validation-finding (code "passage_mismatch") (text "Cite the approved passage or register the other passage for separate review."); (rule "VAL-PASSAGE-MISMATCH") (evidence "passage_mismatch") (priority 70))))`
+
+```clips
+(defrule VAL-PASSAGE-MISMATCH
+  (declare (salience 70))
+  (field (key "passage_mismatch") (value "present"))
+  =>
+  (assert (validation-finding (code "passage_mismatch") (text "Cite the approved passage or register the other passage for separate review.")
+    (rule "VAL-PASSAGE-MISMATCH") (evidence "passage_mismatch") (priority 70))))
+```

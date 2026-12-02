@@ -42,5 +42,51 @@
     "explanation": "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "MAT-FACT-WORKSHOP-TRIAGE",
+    "category": "materials",
+    "domain": "Practical workshop metal identification",
+    "conditions": [],
+    "conclusion": "Combined magnet, file, and spark tests narrow unknown ferrous metals into low-carbon, high-carbon, or cast-iron candidates, but never certify an exact grade without composition analysis.",
+    "alternatives": [],
+    "constraints": [
+      "Triage guidance only; alloying elements and case-hardened skins can mask results"
+    ],
+    "exceptions": [
+      "Austenitic stainless steel is ferrous yet generally non-magnetic"
+    ],
+    "source_id": "RES-WORKSHOP-01",
+    "section": "Magnet, file, and spark identification limits",
+    "evidence": "Combined workshop cues reduce ambiguity when laboratory reports are unavailable.",
+    "knowledge_type": "operational engineering guidance",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Practical triage narrows candidate material families while preserving explicit laboratory confirmation boundaries.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "MAT-FACT-LEAF-SPRING",
+    "category": "materials",
+    "domain": "Contemporary Sri Lankan workshop practice",
+    "conditions": [],
+    "conclusion": "Salvaged automotive leaf springs are commonly medium-carbon alloy spring steels suitable for hardenable agricultural edges, though salvaged parts may carry prior fatigue micro-cracks and unverified chemistry.",
+    "alternatives": [],
+    "constraints": [
+      "Salvaged origin does not verify alloy grade or freedom from fatigue cracks"
+    ],
+    "exceptions": [],
+    "source_id": "RES-KOTMALE-01",
+    "section": "Salvaged spring-steel blades in village kammala practice",
+    "evidence": "Contemporary Sri Lankan smiths forge utility and agricultural blades from salvaged leaf springs.",
+    "knowledge_type": "contemporary documented practice",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Distinguishes practical recycled-steel suitability from certified composition.",
+    "rule_id": null,
+    "path": null
   }
 ]

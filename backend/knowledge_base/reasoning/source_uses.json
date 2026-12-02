@@ -41,5 +41,17 @@
   ],
   "SL-009": [
     "contemporary_documented_practice"
+  ],
+  "RES-KOTMALE-01": [
+    "historical_description",
+    "contemporary_documented_practice"
+  ],
+  "RES-WORKSHOP-01": [
+    "scientific_principle",
+    "operational_engineering_guidance"
+  ],
+  "RES-QUENCH-OIL-01": [
+    "scientific_principle",
+    "operational_engineering_guidance"
   ]
 }

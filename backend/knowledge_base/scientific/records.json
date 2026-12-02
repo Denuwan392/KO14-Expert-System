@@ -86,5 +86,27 @@
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "SCIENTIFIC-005",
+    "category": "scientific",
+    "domain": "Manufacturing failure and thermal stress",
+    "conditions": [],
+    "conclusion": "Uneven heating, rapid cooling, and martensite volume expansion create residual stress across thick-to-thin transitions, leading to warping or quench cracking.",
+    "alternatives": [],
+    "constraints": [
+      "Physical mechanism only; root cause requires fractography or metallography"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-008",
+    "section": "Quench cracking and thermal distortion",
+    "evidence": "Thermal gradients and phase-transformation volume mismatch induce internal residual stress.",
+    "knowledge_type": "scientific principle",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Explains why cracks or distortion can appear immediately after forging or quenching.",
+    "rule_id": null,
+    "path": null
   }
 ]

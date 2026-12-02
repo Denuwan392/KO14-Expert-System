@@ -1,5 +1,10 @@
 import { getLocale } from "@/i18n/index.js";
-import { allFindings, evidenceText, label } from "@/utils/assessment.js";
+import {
+  allFindings,
+  assessmentSummary,
+  evidenceText,
+  label,
+} from "@/utils/assessment.js";
 import { el, stateBadgeClass } from "@/utils/dom.js";
 
 export function modeControl(expert, change, locale = getLocale()) {
@@ -24,10 +29,84 @@ export function modeControl(expert, change, locale = getLocale()) {
     ),
   );
 }
+function formatTechnicalSummary(value, locale) {
+  const si = locale === "si";
+  if (!value || typeof value !== "object") {
+    return el("p", { class: "text-xs text-[var(--text-2)]" }, String(value ?? ""));
+  }
+  const rows = [];
+  if (value.rule) {
+    rows.push([
+      si ? "ක්‍රියාත්මක වූ නීතිය" : "Triggered rule",
+      `${value.rule}${value.layer ? ` · ${label(value.layer, locale)}` : ""}`,
+    ]);
+  }
+  if (value.source) {
+    rows.push([si ? "මූලාශ්‍රය" : "Source provenance", value.source]);
+  }
+  if (value.code && value.state) {
+    rows.push([
+      si ? "නිගමන කරුණ" : "Derived fact",
+      `${value.fact_id != null ? `f-${value.fact_id}: ` : ""}${label(value.code, locale)} (${label(value.state, locale)})`,
+    ]);
+  }
+  if (Array.isArray(value.premises) && value.premises.length) {
+    rows.push([
+      si ? "සපුරාලූ පූර්ව කොන්දේසි (CLIPS කරුණු)" : "Matched conditions (CLIPS premises)",
+      el(
+        "ul",
+        { class: "space-y-1 font-mono text-[11px] text-[var(--text-2)]" },
+        value.premises.map((p) => el("li", { class: "break-words" }, p)),
+      ),
+    ]);
+  }
+  if (Array.isArray(value.trace) && value.trace.length) {
+    rows.push([
+      si ? `තර්කන පියවර (${value.trace.length})` : `Inference trace (${value.trace.length} steps)`,
+      el(
+        "ol",
+        { class: "space-y-1.5 text-xs text-[var(--text-2)] list-decimal pl-4" },
+        value.trace.map((step) =>
+          el(
+            "li",
+            {},
+            `${step.fired} · ${si ? "පදනම" : "basis"} [${(step.basis || []).map((b) => `f-${b}`).join(", ")}] → ${si ? "නව කරුණු" : "produced"} [${(step.produced || []).map((p) => `f-${p}`).join(", ")}]`,
+          ),
+        ),
+      ),
+    ]);
+  }
+  if (Array.isArray(value.working_memory_before_firing)) {
+    rows.push([
+      si ? "ක්‍රියාත්මක මතක කරුණු" : "Working memory facts",
+      el(
+        "ul",
+        { class: "space-y-1 font-mono text-[11px] text-[var(--text-2)] max-h-48 overflow-y-auto" },
+        value.working_memory_before_firing.map((f) => el("li", {}, f)),
+      ),
+    ]);
+  }
+  if (!rows.length) {
+    return el("pre", { class: "code" }, JSON.stringify(value, null, 2));
+  }
+  return el(
+    "div",
+    { class: "space-y-2 rounded bg-[var(--surface-2)] border border-[var(--border)] p-3 text-xs" },
+    rows.map(([k, v]) =>
+      el("div", { class: "space-y-0.5" }, [
+        el("div", { class: "font-medium text-[var(--text-3)]" }, k),
+        typeof v === "string"
+          ? el("div", { class: "font-mono text-[var(--text)] break-words" }, v)
+          : v,
+      ]),
+    ),
+  );
+}
+
 export function technical(value, expert = false, locale = getLocale()) {
   return el("details", { class: "technical-details", open: expert }, [
     el("summary", {}, label("technical", locale)),
-    el("pre", { class: "code" }, JSON.stringify(value, null, 2)),
+    formatTechnicalSummary(value, locale),
   ]);
 }
 export function findingCard(
@@ -118,7 +197,7 @@ export function assessmentReport(c, sources = {}, expert = false, locale = getLo
     items.map((f) => findingCard(f, sources, expert, locale, context));
   const findings = [...r.hypotheses, ...r.classifications];
   return el("div", { class: "assessment-report space-y-4" }, [
-    section("summary", [el("p", {}, r.stopping_reason || r.limitations)]),
+    section("summary", [el("p", {}, assessmentSummary(r))]),
     section("primary", cards(findings.filter((f) => f.state === "supported"))),
     section("alternatives", cards(findings.filter((f) => f.state !== "supported"))),
     section("actions", cards(r.recommendations)),

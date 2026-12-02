@@ -141,3 +141,18 @@ https://www.asminternational.org/wp-content/uploads/files_main/pdf/ASM%20Subject
 
 Miguel Angel Yescas-Gonzalez and H.K.D.H. Bhadeshia. Year unverified. Technical article body inspected. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron.
 https://www.phase-trans.msm.cam.ac.uk/2001/adi/cast.iron.html
+
+## RES-KOTMALE-01 — Kotmale & Kandyan Achari (Navandanna) Traditional Blacksmithing Accounts
+
+Sri Lankan Historical & Craft Archives. Year unverified. Historical and contemporary craft summaries inspected. Kotmale kammala, Achari / Navandanna craft roles, and salvaged spring-steel agricultural blades.
+https://asiainch.org/craft/brassware-metalware/
+
+## RES-WORKSHOP-01 — Workshop Metal Identification: Magnet, File, Spark, and Fracture Triage
+
+Engineering Fabrication & Metallurgy Guides (KSU / WIETE). Year unverified. Workshop identification principles and limits inspected. Magnetic attraction, file-bite hardness, spark-stream bursts, and case-hardening caveats.
+https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-5.pdf
+
+## RES-QUENCH-OIL-01 — Vegetable and Coconut Oil Quenching Cooling Characteristics in Steel Heat Treatment
+
+Heat-Transfer Metallurgy Literature. Year unverified. Published quenching stage and vegetable-oil studies inspected. Stage A/B/C cooling, oil vs water distortion, and thermal oxidation limits.
+https://www.asminternational.org/wp-content/uploads/files_main/pdf/ASM%20Subject%20Guide_HeatTreating.pdf

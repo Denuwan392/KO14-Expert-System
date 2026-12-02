@@ -146,3 +146,18 @@
     (code "plastic_behaviour") (rule "DIA-PLASTIC-BEHAVIOUR")
     (text "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.")
     (evidence ?basis "deformation=yes" "persistent=yes") (state "possible") (priority 20))))
+
+; Purpose: Cracks reported alongside forging or heat-treatment records may reflect thermal gradients and residual stress across thick-to-thin sections.
+; Source: SCI-008. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule FAIL-QUENCH-RESIDUAL-STRESS
+  (declare (salience 18))
+  (investigation (task "failure"))
+  (technical-input (key "crack") (value "yes"))
+  (technical-input (key "process_records") (value "yes"))
+  =>
+  (assert (hypothesis
+    (code "thermal_residual_stress_candidate") (rule "FAIL-QUENCH-RESIDUAL-STRESS")
+    (text "Cracks appearing after forging or quenching can arise from thermal gradients, martensite volume expansion, and residual stress across thick-to-thin transitions. Fractography or metallography is needed to distinguish quench cracking from service fatigue.")
+    (evidence "crack=yes" "process_records=yes") (state "possible") (priority 18))))

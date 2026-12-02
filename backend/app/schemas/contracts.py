@@ -79,7 +79,7 @@ class ConsultationInput(Contract):
     measurement: Measurement | None = None
     requirement: Requirement | None = None
     task: Task
-    observations: dict[str, Answer] = Field(default_factory=dict, max_length=12)
+    observations: dict[str, Answer] = Field(default_factory=dict, max_length=20)
     component: Literal["agricultural", "industrial", "historical"] = "industrial"
 
     @model_validator(mode="after")

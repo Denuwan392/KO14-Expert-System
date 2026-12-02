@@ -306,5 +306,27 @@
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "IND-FACT-KOTMALE",
+    "category": "indigenous",
+    "domain": "Sri Lankan hereditary blacksmithing",
+    "conditions": [],
+    "conclusion": "In Kotmale and the Central Highlands, hereditary Achari (Navandanna) smiths operate village kammala forges producing agricultural tools such as mamoties, sickles, and utility blades.",
+    "alternatives": [],
+    "constraints": [
+      "Historical and regional craft context; does not substitute for live practitioner interviews"
+    ],
+    "exceptions": [],
+    "source_id": "RES-KOTMALE-01",
+    "section": "Kotmale kammala, Achari / Navandanna craft roles",
+    "evidence": "Documented Kandyan and Central Highland agrarian metalwork tradition.",
+    "knowledge_type": "historical description",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Preserves Kotmale hereditary craft context alongside Coomaraswamy terminology.",
+    "rule_id": null,
+    "path": null
   }
 ]

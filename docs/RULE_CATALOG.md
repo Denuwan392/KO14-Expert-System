@@ -1,6 +1,6 @@
 # Executable rule catalog
 
-87 actual productions. Contextual facts (31) are counted separately.
+94 actual productions. Contextual facts (37) are counted separately.
 
 ## MAT-IDENTITY-GAP — Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.
 
@@ -1156,7 +1156,7 @@ Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
 
 ## QST-TASK-EVIDENCE — Request task-relevant missing evidence from the reviewed vocabulary.
 
-File `backend/expert_system/rules/questioning.clp:5–14`. Salience 50. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
+File `backend/expert_system/rules/questioning.clp:5–15`. Salience 50. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
 
 A shared metarule selects prompts from explicit task facts.
 
@@ -1165,6 +1165,7 @@ Conditions:
   (investigation (task ?task))
   (technical-question (task ?task) (key ?key) (text ?text))
   (technical-input (key ?key) (value "unknown"))
+  (not (question (code ?key)))
   (not (and (investigation (task "quality")) (comparison)))
   (relevant (key ?key) (reason ?reason) (priority ?priority))
 ```
@@ -1180,6 +1181,7 @@ Actual executable production:
   (investigation (task ?task))
   (technical-question (task ?task) (key ?key) (text ?text))
   (technical-input (key ?key) (value "unknown"))
+  (not (question (code ?key)))
   (not (and (investigation (task "quality")) (comparison)))
   (relevant (key ?key) (reason ?reason) (priority ?priority))
   =>
@@ -1190,7 +1192,7 @@ Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
 
 ## STR-GOAL-SEED — Establish the minimal evidence for the selected goal.
 
-File `backend/expert_system/rules/questioning.clp:20–26`. Salience 60. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
+File `backend/expert_system/rules/questioning.clp:21–27`. Salience 60. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
 
 Establish the minimal evidence for the selected goal.
 
@@ -1218,7 +1220,7 @@ Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
 
 ## STR-EVIDENCE-DEPENDENCY — Select an evidence dependency activated by the current report.
 
-File `backend/expert_system/rules/questioning.clp:32–38`. Salience 60. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
+File `backend/expert_system/rules/questioning.clp:33–39`. Salience 60. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
 
 Select an evidence dependency activated by the current report.
 
@@ -1246,7 +1248,7 @@ Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
 
 ## STR-INSUFFICIENT-OUTCOME — State the current evidence limitation.
 
-File `backend/expert_system/rules/questioning.clp:44–51`. Salience -100. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
+File `backend/expert_system/rules/questioning.clp:45–52`. Salience -100. Source SYS-001: docs/INFERENCE_ENGINE.md — elicitation, differentiation and review policy.
 
 A completed question queue cannot settle unknown technical causes.
 
@@ -2597,5 +2599,201 @@ Actual executable production:
  (field (key ?key) (value "missing"))
  =>
  (assert (validation-finding (code ?code) (text ?question) (rule "ACQ-REQUIRED-FIELD") (evidence ?key) (priority 45))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## MAT-SPARK-HIGH-CARBON — Magnetic attraction with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate without certifying a grade.
+
+File `backend/expert_system/rules/kb1_materials.clp:150–156`. Salience 20. Source RES-WORKSHOP-01: Magnetic attraction, file-bite hardness, spark-stream bursts, and case-hardening caveats.
+
+Strong magnetism with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate. Alloying elements can alter spark appearance; laboratory composition is needed to confirm a grade.
+
+Conditions:
+```clips
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "yes"))
+  (technical-input (key "spark_dense_bursts") (value "yes"))
+```
+Consequences:
+```clips
+(assert (hypothesis (code "high_carbon_candidate") (rule "MAT-SPARK-HIGH-CARBON") (text "Strong magnetism with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate. Alloying elements can alter spark appearance; laboratory composition is needed to confirm a grade.") (evidence "magnetic_attraction=yes" "spark_dense_bursts=yes") (state "possible") (priority 20))))
+```
+Actual executable production:
+```clips
+(defrule MAT-SPARK-HIGH-CARBON
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "yes"))
+  (technical-input (key "spark_dense_bursts") (value "yes"))
+  =>
+  (assert (hypothesis (code "high_carbon_candidate") (rule "MAT-SPARK-HIGH-CARBON") (text "Strong magnetism with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate. Alloying elements can alter spark appearance; laboratory composition is needed to confirm a grade.") (evidence "magnetic_attraction=yes" "spark_dense_bursts=yes") (state "possible") (priority 20))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## MAT-NONMAGNETIC-CAUTION — Absence of magnetic attraction rules out ordinary carbon steel and cast iron, pointing toward non-ferrous metals or austenitic stainless steel.
+
+File `backend/expert_system/rules/kb1_materials.clp:162–167`. Salience 20. Source RES-WORKSHOP-01: Magnetic attraction, file-bite hardness, spark-stream bursts, and case-hardening caveats.
+
+Lack of magnetic attraction points toward non-ferrous metals (such as aluminium or copper alloys) or austenitic stainless steel (304/316) rather than ordinary carbon steel or cast iron.
+
+Conditions:
+```clips
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "no"))
+```
+Consequences:
+```clips
+(assert (hypothesis (code "nonmagnetic_or_austenitic") (rule "MAT-NONMAGNETIC-CAUTION") (text "Lack of magnetic attraction points toward non-ferrous metals (such as aluminium or copper alloys) or austenitic stainless steel (304/316) rather than ordinary carbon steel or cast iron.") (evidence "magnetic_attraction=no") (state "possible") (priority 20))))
+```
+Actual executable production:
+```clips
+(defrule MAT-NONMAGNETIC-CAUTION
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "no"))
+  =>
+  (assert (hypothesis (code "nonmagnetic_or_austenitic") (rule "MAT-NONMAGNETIC-CAUTION") (text "Lack of magnetic attraction points toward non-ferrous metals (such as aluminium or copper alloys) or austenitic stainless steel (304/316) rather than ordinary carbon steel or cast iron.") (evidence "magnetic_attraction=no") (state "possible") (priority 20))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## MAT-FILE-SKIN-CAUTION — A file skating on the surface without composition records can indicate through-hardened tool steel, chilled cast iron, or a case-hardened skin.
+
+File `backend/expert_system/rules/kb1_materials.clp:173–179`. Salience 15. Source RES-WORKSHOP-01: Magnetic attraction, file-bite hardness, spark-stream bursts, and case-hardening caveats.
+
+A file sliding off the surface shows high surface hardness, which may be through-hardened steel, chilled cast iron, or only a thin case-hardened skin over a softer core.
+
+Conditions:
+```clips
+  (investigation (task "materials"))
+  (technical-input (key "file_skates") (value "yes"))
+  (technical-input (key "composition") (value "no"))
+```
+Consequences:
+```clips
+(assert (recommendation (code "surface_hardening_caution") (rule "MAT-FILE-SKIN-CAUTION") (text "A file sliding off the surface shows high surface hardness, which may be through-hardened steel, chilled cast iron, or only a thin case-hardened skin over a softer core.") (evidence "file_skates=yes" "composition=no") (state "possible") (priority 15))))
+```
+Actual executable production:
+```clips
+(defrule MAT-FILE-SKIN-CAUTION
+  (declare (salience 15))
+  (investigation (task "materials"))
+  (technical-input (key "file_skates") (value "yes"))
+  (technical-input (key "composition") (value "no"))
+  =>
+  (assert (recommendation (code "surface_hardening_caution") (rule "MAT-FILE-SKIN-CAUTION") (text "A file sliding off the surface shows high surface hardness, which may be through-hardened steel, chilled cast iron, or only a thin case-hardened skin over a softer core.") (evidence "file_skates=yes" "composition=no") (state "possible") (priority 15))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## MAT-RECYCLED-LEAF-SPRING — Salvaged automotive leaf springs suggest a medium-carbon spring-steel candidate while warning about prior fatigue cracks and unverified chemistry.
+
+File `backend/expert_system/rules/kb1_materials.clp:185–190`. Salience 20. Source RES-KOTMALE-01: Kotmale kammala, Achari / Navandanna craft roles, and salvaged spring-steel agricultural blades.
+
+Salvaged automotive leaf springs are typically medium-carbon alloy spring steels suited for hardenable agricultural edges, though salvaged parts can carry prior fatigue micro-cracks and unverified chemistry.
+
+Conditions:
+```clips
+  (investigation (task "materials"))
+  (technical-input (key "recycled_leaf_spring") (value "yes"))
+```
+Consequences:
+```clips
+(assert (hypothesis (code "spring_steel_candidate") (rule "MAT-RECYCLED-LEAF-SPRING") (text "Salvaged automotive leaf springs are typically medium-carbon alloy spring steels suited for hardenable agricultural edges, though salvaged parts can carry prior fatigue micro-cracks and unverified chemistry.") (evidence "recycled_leaf_spring=yes") (state "possible") (priority 20))))
+```
+Actual executable production:
+```clips
+(defrule MAT-RECYCLED-LEAF-SPRING
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "recycled_leaf_spring") (value "yes"))
+  =>
+  (assert (hypothesis (code "spring_steel_candidate") (rule "MAT-RECYCLED-LEAF-SPRING") (text "Salvaged automotive leaf springs are typically medium-carbon alloy spring steels suited for hardenable agricultural edges, though salvaged parts can carry prior fatigue micro-cracks and unverified chemistry.") (evidence "recycled_leaf_spring=yes") (state "possible") (priority 20))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## HT-QUENCH-MEDIA-CONTEXT — Explain the cooling physics and practical limitations of coconut or vegetable oil quenching compared to water.
+
+File `backend/expert_system/rules/kb3_heat_treatment.clp:64–69`. Salience 18. Source RES-QUENCH-OIL-01: Stage A/B/C cooling, oil vs water distortion, and thermal oxidation limits.
+
+Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability.
+
+Conditions:
+```clips
+  (or (investigation (task "thermal")) (investigation (task "indigenous")))
+  (technical-input (key "oil_claim") (value "yes"))
+```
+Consequences:
+```clips
+(assert (hypothesis (code "oil_vs_water_cooling_physics") (text "Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability.") (rule "HT-QUENCH-MEDIA-CONTEXT") (evidence "oil_claim=yes") (state "possible") (priority 18))))
+```
+Actual executable production:
+```clips
+(defrule HT-QUENCH-MEDIA-CONTEXT
+  (declare (salience 18))
+  (or (investigation (task "thermal")) (investigation (task "indigenous")))
+  (technical-input (key "oil_claim") (value "yes"))
+  =>
+  (assert (hypothesis (code "oil_vs_water_cooling_physics") (text "Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability.") (rule "HT-QUENCH-MEDIA-CONTEXT") (evidence "oil_claim=yes") (state "possible") (priority 18))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## HT-ANNEAL-NORMALIZE-CONTEXT — Distinguish slow-cooled annealing (softening) from still-air normalizing (grain refinement) when thermal history is reported.
+
+File `backend/expert_system/rules/kb3_heat_treatment.clp:75–81`. Salience 18. Source SCI-008: Surface hardening discussion, paragraph beginning There are some applications.
+
+Annealing (very slow cooling) softens steel and relieves forging stress for filing or drilling, whereas normalizing (still-air cooling) refines coarse forging grains before final hardening.
+
+Conditions:
+```clips
+  (investigation (task "thermal"))
+  (technical-input (key "thermal_history") (value "yes"))
+  (technical-input (key "annealed_or_normalized") (value "yes"))
+```
+Consequences:
+```clips
+(assert (hypothesis (code "anneal_normalize_distinction") (text "Annealing (very slow cooling) softens steel and relieves forging stress for filing or drilling, whereas normalizing (still-air cooling) refines coarse forging grains before final hardening.") (rule "HT-ANNEAL-NORMALIZE-CONTEXT") (evidence "thermal_history=yes" "annealed_or_normalized=yes") (state "possible") (priority 18))))
+```
+Actual executable production:
+```clips
+(defrule HT-ANNEAL-NORMALIZE-CONTEXT
+  (declare (salience 18))
+  (investigation (task "thermal"))
+  (technical-input (key "thermal_history") (value "yes"))
+  (technical-input (key "annealed_or_normalized") (value "yes"))
+  =>
+  (assert (hypothesis (code "anneal_normalize_distinction") (text "Annealing (very slow cooling) softens steel and relieves forging stress for filing or drilling, whereas normalizing (still-air cooling) refines coarse forging grains before final hardening.") (rule "HT-ANNEAL-NORMALIZE-CONTEXT") (evidence "thermal_history=yes" "annealed_or_normalized=yes") (state "possible") (priority 18))))
+```
+Tests: backend/tests/rules/test_coverage.py::test_every_production_fires
+
+## FAIL-QUENCH-RESIDUAL-STRESS — Cracks reported alongside forging or heat-treatment records may reflect thermal gradients and residual stress across thick-to-thin sections.
+
+File `backend/expert_system/rules/kb6_failure.clp:154–163`. Salience 18. Source SCI-008: Surface hardening discussion, paragraph beginning There are some applications.
+
+Cracks appearing after forging or quenching can arise from thermal gradients, martensite volume expansion, and residual stress across thick-to-thin transitions.
+
+Conditions:
+```clips
+  (investigation (task "failure"))
+  (technical-input (key "crack") (value "yes"))
+  (technical-input (key "process_records") (value "yes"))
+```
+Consequences:
+```clips
+(assert (hypothesis
+    (code "thermal_residual_stress_candidate") (rule "FAIL-QUENCH-RESIDUAL-STRESS")
+    (text "Cracks appearing after forging or quenching can arise from thermal gradients, martensite volume expansion, and residual stress across thick-to-thin transitions. Fractography or metallography is needed to distinguish quench cracking from service fatigue.")
+    (evidence "crack=yes" "process_records=yes") (state "possible") (priority 18))))
+```
+Actual executable production:
+```clips
+(defrule FAIL-QUENCH-RESIDUAL-STRESS
+  (declare (salience 18))
+  (investigation (task "failure"))
+  (technical-input (key "crack") (value "yes"))
+  (technical-input (key "process_records") (value "yes"))
+  =>
+  (assert (hypothesis
+    (code "thermal_residual_stress_candidate") (rule "FAIL-QUENCH-RESIDUAL-STRESS")
+    (text "Cracks appearing after forging or quenching can arise from thermal gradients, martensite volume expansion, and residual stress across thick-to-thin transitions. Fractography or metallography is needed to distinguish quench cracking from service fatigue.")
+    (evidence "crack=yes" "process_records=yes") (state "possible") (priority 18))))
 ```
 Tests: backend/tests/rules/test_coverage.py::test_every_production_fires

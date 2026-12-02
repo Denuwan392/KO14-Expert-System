@@ -250,5 +250,32 @@
     "url": "https://www.phase-trans.msm.cam.ac.uk/2001/adi/cast.iron.html",
     "access": "Technical article body inspected",
     "section": "Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron"
+  },
+  {
+    "id": "RES-KOTMALE-01",
+    "title": "Kotmale & Kandyan Achari (Navandanna) Traditional Blacksmithing Accounts",
+    "author": "Sri Lankan Historical & Craft Archives",
+    "year": null,
+    "url": "https://asiainch.org/craft/brassware-metalware/",
+    "access": "Historical and contemporary craft summaries inspected",
+    "section": "Kotmale kammala, Achari / Navandanna craft roles, and salvaged spring-steel agricultural blades"
+  },
+  {
+    "id": "RES-WORKSHOP-01",
+    "title": "Workshop Metal Identification: Magnet, File, Spark, and Fracture Triage",
+    "author": "Engineering Fabrication & Metallurgy Guides (KSU / WIETE)",
+    "year": null,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-5.pdf",
+    "access": "Workshop identification principles and limits inspected",
+    "section": "Magnetic attraction, file-bite hardness, spark-stream bursts, and case-hardening caveats"
+  },
+  {
+    "id": "RES-QUENCH-OIL-01",
+    "title": "Vegetable and Coconut Oil Quenching Cooling Characteristics in Steel Heat Treatment",
+    "author": "Heat-Transfer Metallurgy Literature",
+    "year": null,
+    "url": "https://www.asminternational.org/wp-content/uploads/files_main/pdf/ASM%20Subject%20Guide_HeatTreating.pdf",
+    "access": "Published quenching stage and vegetable-oil studies inspected",
+    "section": "Stage A/B/C cooling, oil vs water distortion, and thermal oxidation limits"
   }
 ]

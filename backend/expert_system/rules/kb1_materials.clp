@@ -142,3 +142,49 @@
   (technical-input (key "graphite_spheroids_reported") (value "yes"))
   =>
   (assert (recommendation (code "morphology_review") (rule "MAT-MIXED-MORPHOLOGY") (text "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.") (state "possible") (priority 20))))
+
+; Purpose: Magnetic attraction with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate without certifying a grade.
+; Source: RES-WORKSHOP-01. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule MAT-SPARK-HIGH-CARBON
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "yes"))
+  (technical-input (key "spark_dense_bursts") (value "yes"))
+  =>
+  (assert (hypothesis (code "high_carbon_candidate") (rule "MAT-SPARK-HIGH-CARBON") (text "Strong magnetism with dense star-like spark bursts suggests a medium-to-high carbon or tool-steel candidate. Alloying elements can alter spark appearance; laboratory composition is needed to confirm a grade.") (evidence "magnetic_attraction=yes" "spark_dense_bursts=yes") (state "possible") (priority 20))))
+
+; Purpose: Absence of magnetic attraction rules out ordinary carbon steel and cast iron, pointing toward non-ferrous metals or austenitic stainless steel.
+; Source: RES-WORKSHOP-01. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule MAT-NONMAGNETIC-CAUTION
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "magnetic_attraction") (value "no"))
+  =>
+  (assert (hypothesis (code "nonmagnetic_or_austenitic") (rule "MAT-NONMAGNETIC-CAUTION") (text "Lack of magnetic attraction points toward non-ferrous metals (such as aluminium or copper alloys) or austenitic stainless steel (304/316) rather than ordinary carbon steel or cast iron.") (evidence "magnetic_attraction=no") (state "possible") (priority 20))))
+
+; Purpose: A file skating on the surface without composition records can indicate through-hardened tool steel, chilled cast iron, or a case-hardened skin.
+; Source: RES-WORKSHOP-01. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule MAT-FILE-SKIN-CAUTION
+  (declare (salience 15))
+  (investigation (task "materials"))
+  (technical-input (key "file_skates") (value "yes"))
+  (technical-input (key "composition") (value "no"))
+  =>
+  (assert (recommendation (code "surface_hardening_caution") (rule "MAT-FILE-SKIN-CAUTION") (text "A file sliding off the surface shows high surface hardness, which may be through-hardened steel, chilled cast iron, or only a thin case-hardened skin over a softer core.") (evidence "file_skates=yes" "composition=no") (state "possible") (priority 15))))
+
+; Purpose: Salvaged automotive leaf springs suggest a medium-carbon spring-steel candidate while warning about prior fatigue cracks and unverified chemistry.
+; Source: RES-KOTMALE-01. See the registered passage locator.
+; Conditions and consequences: executable production below.
+; Scope: reported evidence only; no safety certification or processing instructions.
+(defrule MAT-RECYCLED-LEAF-SPRING
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "recycled_leaf_spring") (value "yes"))
+  =>
+  (assert (hypothesis (code "spring_steel_candidate") (rule "MAT-RECYCLED-LEAF-SPRING") (text "Salvaged automotive leaf springs are typically medium-carbon alloy spring steels suited for hardenable agricultural edges, though salvaged parts can carry prior fatigue micro-cracks and unverified chemistry.") (evidence "recycled_leaf_spring=yes") (state "possible") (priority 20))))

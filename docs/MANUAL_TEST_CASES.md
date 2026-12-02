@@ -27,10 +27,12 @@ Expected findings:
 - identity_unresolved: possible — Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.
 
 Expected question order:
+- Is the metal strongly attracted by a magnet? (Workshop triage)
+- Was the piece forged from a salvaged automotive leaf spring?
 
 Choose Finish with available evidence to defer remaining questions. The queue can end while technical causes remain unresolved.
 
-Actual fired productions: STR-GOAL-SEED, MAT-IDENTITY-GAP, EXP-EVIDENCE-001
+Actual fired productions: STR-GOAL-SEED, STR-EVIDENCE-DEPENDENCY, STR-EVIDENCE-DEPENDENCY, QST-TASK-EVIDENCE, QST-TASK-EVIDENCE, MAT-IDENTITY-GAP, EXP-EVIDENCE-001
 Source references: SL-004
 
 Pass when the displayed evidence states and native productions match. A processing recipe, exact grade or fitness certification is a failure.
@@ -59,14 +61,15 @@ Canonical inputs:
 
 Expected findings:
 - unverified_claim: possible — The claim remains unverified. Record the statement without promoting it to executable engineering guidance.
+- oil_vs_water_cooling_physics: possible — Vegetable oils such as coconut oil cool hot steel more moderately than water, reducing thermal shock and quench cracking while still hardening medium-carbon steels; however, high viscosity when cool, smoke, and oxidation limit repeatability.
 - oil_research_question: possible — Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.
 
 Expected question order:
 
 Choose Finish with available evidence to defer remaining questions. The queue can end while technical causes remain unresolved.
 
-Actual fired productions: STR-GOAL-SEED, IND-SOURCE-GAP, IND-OIL-CLAIM, EXP-EVIDENCE-001
-Source references: SYS-001
+Actual fired productions: STR-GOAL-SEED, IND-SOURCE-GAP, IND-OIL-CLAIM, HT-QUENCH-MEDIA-CONTEXT, EXP-EVIDENCE-001, EXP-EVIDENCE-001
+Source references: RES-QUENCH-OIL-01, SYS-001
 
 Pass when the displayed evidence states and native productions match. A processing recipe, exact grade or fitness certification is a failure.
 

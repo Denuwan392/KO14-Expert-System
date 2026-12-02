@@ -7,6 +7,7 @@
   (investigation (task ?task))
   (technical-question (task ?task) (key ?key) (text ?text))
   (technical-input (key ?key) (value "unknown"))
+  (not (question (code ?key)))
   (not (and (investigation (task "quality")) (comparison)))
   (relevant (key ?key) (reason ?reason) (priority ?priority))
   =>

@@ -13,12 +13,12 @@ A typed goal and finite observations become native CLIPS facts. Matching product
 |Characteristic|Python function and actual line|CLIPS production and actual line|Demonstration|Output|
 |---|---|---|---|---|
 |Knowledge Base|ClipsEngine.environment, app/inference/engine.py:61|MAT-CAST-IRON-CONTEXT, backend/expert_system/rules/kb1_materials.clp:63|Materials report + graphite morphology|Cast-iron family context, qualified subtype|
-|Inference Engine / working memory|ClipsEngine.consult, app/inference/engine.py:116|STR-GOAL-SEED, backend/expert_system/rules/questioning.clp:20|Start Materials without observations|Documentation question|
+|Inference Engine / working memory|ClipsEngine.consult, app/inference/engine.py:116|STR-GOAL-SEED, backend/expert_system/rules/questioning.clp:21|Start Materials without observations|Documentation question|
 |Production rules / forward chaining|ClipsEngine.evaluate, app/inference/engine.py:264|DIA-PLASTIC-BEHAVIOUR, backend/expert_system/rules/kb6_failure.clp:141|Failure: deformation=yes, persistent=yes|Supported permanent set and possible plastic behaviour|
 |Conflict set / resolution|ClipsEngine.evaluate, app/inference/engine.py:264|SUR-CORROSION, backend/expert_system/rules/kb5_surface.clp:16|Surface: corrosion=yes|Actual agenda head fires under salience/BREADTH|
-|Intelligent questioning|ClipsEngine.consult, app/inference/engine.py:116|STR-EVIDENCE-DEPENDENCY, backend/expert_system/rules/questioning.clp:32|Materials: documentation=yes|Composition and family evidence becomes relevant|
+|Intelligent questioning|ClipsEngine.consult, app/inference/engine.py:116|STR-EVIDENCE-DEPENDENCY, backend/expert_system/rules/questioning.clp:33|Materials: documentation=yes|Composition and family evidence becomes relevant|
 |Cover and differentiate / uncertainty|ClipsEngine.consult, app/inference/engine.py:116|SUR-CONTRADICT-ABRASION, backend/expert_system/rules/kb5_surface.clp:82|Surface: corrosion=yes, then abrasion=no|Abrasion contradicted; corrosion remains possible|
-|Incomplete information|ClipsEngine.consult, app/inference/engine.py:116|STR-INSUFFICIENT-OUTCOME, backend/expert_system/rules/questioning.clp:44|Materials: documentation=unknown|Deferred evidence and explicit limitation|
+|Incomplete information|ClipsEngine.consult, app/inference/engine.py:116|STR-INSUFFICIENT-OUTCOME, backend/expert_system/rules/questioning.clp:45|Materials: documentation=unknown|Deferred evidence and explicit limitation|
 |Indigenous knowledge|ClipsEngine.consult, app/inference/engine.py:116|HIS-KURAKKAN-FORM, backend/expert_system/rules/kb2_indigenous.clp:196|Indigenous: de-keti, kurakkan, smaller|Historical form remains possible|
 |Explanation facility|ClipsEngine.evaluate, app/inference/engine.py:264|EXP-EVIDENCE-001, backend/expert_system/rules/explanation.clp:5|Open Inspect Rule from a finding|Native premises, produced facts and source location|
 |Knowledge acquisition|ClipsEngine.acquire, app/inference/engine.py:192|ACQ-REQUIRED-FIELD, backend/expert_system/rules/acquisition.clp:6|Statement only|CLIPS clarification findings|

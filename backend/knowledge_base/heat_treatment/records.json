@@ -20,5 +20,51 @@
     "explanation": "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "HT-FACT-QUENCH-MEDIA",
+    "category": "heat_treatment",
+    "domain": "Heat-treatment quenching physics",
+    "conditions": [],
+    "conclusion": "Oil quenching (including vegetable oils such as coconut oil) extracts heat more moderately than water, reducing thermal shock and distortion while still forming martensite in medium-carbon steels; viscosity and thermal oxidation limit repeatability.",
+    "alternatives": [],
+    "constraints": [
+      "Explains cooling-stage physics only; does not supply a processing schedule"
+    ],
+    "exceptions": [
+      "Low-carbon steel does not harden significantly by quenching in oil"
+    ],
+    "source_id": "RES-QUENCH-OIL-01",
+    "section": "Stage A/B/C cooling, oil vs water distortion, and thermal oxidation limits",
+    "evidence": "Vegetable oil cooling rates sit between water/brine and still air.",
+    "knowledge_type": "scientific principle",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Connects traditional oil-quenching claims to established Stage A/B/C cooling physics.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HT-FACT-ANNEAL-NORMALIZE",
+    "category": "heat_treatment",
+    "domain": "Heat-treatment softening and grain refinement",
+    "conditions": [],
+    "conclusion": "Annealing uses very slow cooling to soften steel and relieve stress for filing or machining, whereas normalizing uses still-air cooling to refine coarse forging grains prior to hardening.",
+    "alternatives": [],
+    "constraints": [
+      "Educational principle only; no furnace temperature schedule"
+    ],
+    "exceptions": [],
+    "source_id": "SCI-008",
+    "section": "Annealing and normalizing principles",
+    "evidence": "Cooling rate and austenitizing uniformity govern ferrite-pearlite softness vs grain refinement.",
+    "knowledge_type": "scientific principle",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 4,
+    "explanation": "Clarifies the mechanical difference between annealing and normalizing.",
+    "rule_id": null,
+    "path": null
   }
 ]

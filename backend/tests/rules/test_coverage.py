@@ -77,7 +77,7 @@ def test_catalog_matches_native_and_actual_lines(version):
         )
         assert r.code.startswith("(defrule " + r.id)
         assert env.find_rule(r.id).name == r.id
-    assert len(records()) == 31
+    assert len(records()) == 37
     assert not any(r.rule_id for r in records().values())
 
 
