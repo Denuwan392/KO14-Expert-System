@@ -30,7 +30,7 @@ flowchart LR
 <!-- phase3-generated -->
 ## Technical task extension
 
-Domain types live in app/services/technical.py and expert_system/technical/templates.clp. The inference layer combines finite task facts, intermediate hypotheses and requirement comparison facts. The task layer exposes seven technical tasks plus the existing implement assessment and historical catalogue. The strategic layer uses BREADTH, explicit salience, deferral and the shared bounded firing adapter.
+Domain types live in app/services/technical.py and expert_system/technical/templates.clp. The inference layer combines finite task facts, intermediate hypotheses and requirement comparison facts. The task layer exposes seven technical tasks plus the existing implement assessment and historical catalogue. The strategic layer uses BREADTH, explicit salience, deferral and the shared bounded firing adapter. technical/strategy.clp derives relevance from task seeds and explicit evidence dependencies. QST-TASK-EVIDENCE consumes relevance rather than enumerating every missing input. The technical-2 snapshot preserves this strategy while technical-1 replay remains stable. See REASONING_METHODOLOGY.md for the distinction between finite evidence policy and sophisticated diagnosis.
 
 ```mermaid
 flowchart LR

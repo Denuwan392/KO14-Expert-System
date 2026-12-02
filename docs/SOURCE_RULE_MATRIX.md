@@ -136,6 +136,13 @@ Each row identifies the source claim or project policy used by an executable pro
 |MAT-FLAKE-TOUGHNESS|materials|SCI-009|Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
 |MAT-MIXED-MORPHOLOGY|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
 |QST-TASK-EVIDENCE|questioning|SYS-001|docs/KADS_MODEL.md|expert_system/technical/questioning.clp|test_native_technical_coverage or test_acquisition_modules|
+|STR-GOAL-SEED|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|STR-EVIDENCE-DEPENDENCY|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|STR-INSUFFICIENT-OUTCOME|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-COVER-ABRASION|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-CONTRADICT-ABRASION|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-COVER-CORROSION|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-CONTRADICT-CORROSION|strategy|SYS-001|docs/KADS_MODEL.md|expert_system/technical/strategy.clp|test_native_technical_coverage or test_acquisition_modules|
 |ACQ-MATERIALS-MATERIAL_IDENTITY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
 |ACQ-MATERIALS-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
 |ACQ-INDIGENOUS-PERIOD|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|

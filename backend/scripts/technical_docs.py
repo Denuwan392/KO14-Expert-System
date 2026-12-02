@@ -91,7 +91,7 @@ def export_technical():
     documents = {
         "DOMAIN_ONTOLOGY.md": """## Technical ontology
 
-The current index contains 145 distinct executable productions and 53 contextual records (198 assembled records), with 28 registered sources. Seven tasks map to six logical workspaces, with quality comparison under testing. InvestigationInput holds a task, component scope, finite observations, optional glossary term and optional measurement/requirement. Measurement separates property, method, unit, value, uncertainty, report identifier and conditions. Requirement adds a named specification and bounds. Mixed parameter/method/unit tuples fail validation.
+The current index contains 152 distinct executable productions and 53 contextual records (205 assembled records), with 28 registered sources. Seven tasks map to six logical workspaces, with quality comparison under testing. InvestigationInput holds a task, component scope, finite observations, optional glossary term and optional measurement/requirement. Measurement separates property, method, unit, value, uncertainty, report identifier and conditions. Requirement adds a named specification and bounds. Mixed parameter/method/unit tuples fail validation.
 
 CLIPS investigation, technical-input, technical-term and comparison facts feed intermediate hypotheses, evidence questions and qualified classifications. Python validates and marshals facts. Native CLIPS performs the symbolic interpretation and interval decisions. The existing result representation supplies actual agenda, basis and produced-fact identifiers.""",
         "METALLURGICAL_KNOWLEDGE_BASE.md": """## Modules and knowledge authority
@@ -155,7 +155,7 @@ Knowledge acquisition adds a module and eight structured evidence descriptors to
 
 Research added NIST hardness guidance, the NIST roughness calibration appendix, PGIAR service descriptions, the Yodhawewa full paper and NSF directory content. The Peradeniya item was accessible only as metadata. A source access limitation is recorded rather than converted into a technical claim.
 
-Verification passed with 75 backend tests, 23 frontend tests, Ruff, mypy, ESLint and Vite build. Six workspace synthetic examples passed a real-backend Chrome check. The broad Phase 3 vision remains only partly covered in scientific depth. Broad wrought/alloy family reasoning, validated treatment transformations, detailed tensile/impact interpretation, abrasive selection and residual stress need further verified domain evidence and specialist validation. Sinhala workspace titles are provided, while most new technical prose remains English. See the module documents for explicit scope.""",
+Verification passed with 79 backend tests, 24 frontend tests, Ruff, mypy, ESLint and Vite build. Six workspace synthetic examples passed a real-backend Chrome check. The broad Phase 3 vision remains only partly covered in scientific depth. Broad wrought/alloy family reasoning, validated treatment transformations, detailed tensile/impact interpretation, abrasive selection and residual stress need further verified domain evidence and specialist validation. Sinhala workspace titles are provided, while most new technical prose remains English. See the module documents for explicit scope.""",
     }
     for name, text in documents.items():
         append(name, text)
@@ -163,7 +163,7 @@ Verification passed with 75 backend tests, 23 frontend tests, Ruff, mypy, ESLint
         "KADS_MODEL.md",
         """## Technical task extension
 
-Domain types live in app/services/technical.py and expert_system/technical/templates.clp. The inference layer combines finite task facts, intermediate hypotheses and requirement comparison facts. The task layer exposes seven technical tasks plus the existing implement assessment and historical catalogue. The strategic layer uses BREADTH, explicit salience, deferral and the shared bounded firing adapter.
+Domain types live in app/services/technical.py and expert_system/technical/templates.clp. The inference layer combines finite task facts, intermediate hypotheses and requirement comparison facts. The task layer exposes seven technical tasks plus the existing implement assessment and historical catalogue. The strategic layer uses BREADTH, explicit salience, deferral and the shared bounded firing adapter. technical/strategy.clp derives relevance from task seeds and explicit evidence dependencies. QST-TASK-EVIDENCE consumes relevance rather than enumerating every missing input. The technical-2 snapshot preserves this strategy while technical-1 replay remains stable. See REASONING_METHODOLOGY.md for the distinction between finite evidence policy and sophisticated diagnosis.
 
 \u0060\u0060\u0060mermaid
 flowchart LR
@@ -177,15 +177,15 @@ flowchart LR
     )
     append(
         "PROJECT_WALKTHROUGH.md",
-        "SCI-006 adds alloy-dependent tempering interpretation, SCI-007 adds tensile-quantity distinctions and SCI-008 distinguishes surface and core property requirements. New files include app/services/technical.py, expert_system/technical/*, the immutable releases/technical-1 snapshot, knowledge_base/materials, heat_treatment, testing, surface and failure_analysis, tests/integration/test_technical.py, scripts/technical_docs.py and frontend/src/features/technical/technicalPage.js. Legacy inference is reused through ClipsEngine.evaluate with an explicit source mapping. The new route is #/app/technical.",
+        "SCI-006 adds alloy-dependent tempering interpretation, SCI-007 adds tensile-quantity distinctions and SCI-008 distinguishes surface and core property requirements. New files include app/services/technical.py, expert_system/technical/*, the immutable releases/technical-1 snapshot, knowledge_base/materials, heat_treatment, testing, surface and failure_analysis, tests/integration/test_technical.py, scripts/technical_docs.py and frontend/src/features/technical/technicalPage.js. Legacy inference is reused through ClipsEngine.evaluate with an explicit source mapping. The unified route is #/app/technical. Consolidation adds expert_system/technical/strategy.clp (STR-GOAL-SEED, STR-EVIDENCE-DEPENDENCY and STR-INSUFFICIENT-OUTCOME), the immutable technical-2 release, native memory snapshots in ClipsEngine.evaluate, and evidence status/stopping projections in TechnicalEngine.consult. frontend/src/features/technical/examples.js moves synthetic launches into Evaluation. frontend/src/components/consultation/assessment.js provides shared complete-report printing. backend/scripts/browser_acceptance.py and frontend/e2e/consolidation.js reproduce the isolated live tour. See SYSTEM_CONSOLIDATION.md for all 145 audited original productions and REASONING_AUDIT.md for qualified reasoning claims.",
     )
     append(
         "FRONTEND_HANDOFF.md",
-        "GET /api/v1/technical/tasks supplies task fields, source-linked records and labelled synthetic example inputs. POST /technical/consultations creates an investigation. GET by ID restores its original request and result. POST answers replaces the task request and preserves its version. Task/component changes are rejected. GET /technical/rules exports executable definitions. The technical-1 archive freezes productions. Fields and measurements are finite contracts documented in OpenAPI.",
+        "GET /api/v1/technical/tasks supplies task fields, source-linked records and labelled synthetic example inputs. POST /technical/consultations creates an investigation. GET by ID restores its original request and result. POST answers replaces the task request and preserves its version. Task/component changes are rejected. GET /technical/rules exports executable definitions. New investigations use technical-2; saved technical-1 requests retain their archive. Fields and measurements are finite contracts documented in OpenAPI. Result adds evidence_status, stopping_reason and native working_memory; trace steps add prefiring working_memory. Existing fields and routes remain compatible. GET /technical/rules?release=technical-1 or technical-2 resolves released provenance. GET /technical/examples supplies labelled synthetic inputs and actual native expectation projections for Evaluation, not an independent accuracy dataset. Do not translate canonical request values. The active Laboratory accepts investigationId in addition to consultationId.",
     )
     append(
         "PROFESSOR_DEMO.md",
-        "Open #/app/technical. Run the Materials synthetic example and inspect unresolved identity. Run the Surface example and open trace to observe two candidate interpretations followed by differentiation. Open Testing, choose Assess a documented quality requirement and expand Advanced: existing laboratory result and requirement. Enter the synthetic HRC example in MANUAL_TEST_CASES.md. Explore the Indigenous glossary term pana povanawa. Open Academic View to inspect native premises. Run pytest tests/integration/test_technical.py for all task and acquisition production coverage.",
+        "Open #/app/technical. In Surface Engineering and Maintenance choose Investigate, then Start investigation. Answer yes to Corrosion and no to Abrasion. Inspect the contradicted alternative; revise Abrasion to yes through Revise evidence / Advanced and compare the native trace. Synthetic examples are under Evaluation & Demo. In Metallurgical Testing and Quality Assessment choose Investigate, then Compare a documented requirement in Investigation objective, then Start investigation and expand Advanced: existing laboratory result and requirement. Enter the synthetic HRC example in MANUAL_TEST_CASES.md. Explore the Indigenous glossary term pana povanawa. Open Academic View to inspect native premises. Run pytest tests/integration/test_technical.py for all task and acquisition production coverage.",
     )
     cases = []
     inputs = [
@@ -239,6 +239,14 @@ flowchart LR
 
     v = Version(id=1, parent=None, entries={}, reason="Synthetic manual-case export")
     catalog = task_catalog()
+    display_titles = {
+        "materials": "Material Identification and Selection",
+        "indigenous": "Indigenous Blacksmithing Technology",
+        "thermal": "Heat-Treatment Science",
+        "testing": "Metallurgical Testing and Quality Assessment",
+        "surface": "Surface Engineering and Maintenance",
+        "failure": "Manufacturing Failure Analysis",
+    }
     for i, (task, obs) in enumerate(inputs, 1):
         result = TechnicalEngine().consult(
             InvestigationInput.model_validate({"task": task, "observations": obs}), v
@@ -251,12 +259,12 @@ flowchart LR
                 "",
                 "Navigate to #/app/technical. "
                 + (
-                    "On Laboratory report interpretation choose Assess a documented quality requirement."
+                    "On Metallurgical Testing and Quality Assessment choose Investigate; set Investigation objective to Compare a documented requirement and select Advanced, then Start investigation."
                     if task == "quality"
-                    else f"On {item['title']} choose Begin guided investigation."
+                    else f"On {display_titles[task]} choose Investigate → Advanced → Start investigation."
                 ),
                 "",
-                "Set the Current evidence fields as follows.",
+                "In Current evidence, set the following fields in the displayed order. Each change recalculates the native result.",
                 "",
                 *[f"- {catalog['fields'][k]} → {value}" for k, value in obs.items()],
                 "",
@@ -282,7 +290,7 @@ flowchart LR
         [
             "### Synthetic numerical comparison",
             "",
-            "Navigate #/app/technical → Laboratory report interpretation → Assess a documented quality requirement → Advanced: existing laboratory result and requirement. Select Measured property hardness, Test method Rockwell, Measurement unit HRC. Enter Reported value 30, Reported uncertainty 1, Measurement conditions Synthetic identical conditions, Laboratory report identifier Synthetic R1, Applicable specification identifier Synthetic requirement, Requirement lower bound 20 and Requirement upper bound 40. Submit Interpret recorded measurement.",
+            "Navigate #/app/technical → Metallurgical Testing and Quality Assessment → Investigate → Investigation objective: Compare a documented requirement → Start investigation → Advanced: existing laboratory result and requirement. Select Measured property hardness, Test method Rockwell, Measurement unit HRC. Enter Reported value 30, Reported uncertainty 1, Measurement conditions Synthetic identical conditions, Laboratory report identifier Synthetic R1, Applicable specification identifier Synthetic requirement, Requirement lower bound 20 and Requirement upper bound 40. Submit Interpret recorded measurement.",
             "Expected within from QLT-INTERVAL-WITHIN, with SYS-001 provenance and actual native comparison fact. Change lower bound to 30 for overlap. Set lower 40 and upper 50 for outside. These are synthetic requirements. A hardness quality certification is a failing output.",
             "",
         ]

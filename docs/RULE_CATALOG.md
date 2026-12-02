@@ -1934,7 +1934,7 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
 <!-- phase3-generated -->
 ## Phase 3 technical productions
 
-63 technical and acquisition productions. Original 82 productions retain their existing catalog.
+70 technical and acquisition productions. Original 82 productions retain their existing catalog.
 
 ### MAT-IDENTITY-GAP
 
@@ -2267,6 +2267,8 @@ Test backend/tests/integration/test_technical.py. Native firing coverage include
   (investigation (task "surface"))
   (hypothesis (code "corrosion_possible"))
   (hypothesis (code "abrasion_possible"))
+  (technical-input (key "corrosion") (value "yes"))
+  (technical-input (key "abrasion") (value "yes"))
   =>
   (assert (recommendation (code "surface_differentiation") (text "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.") (rule "SUR-DIFFERENTIATE") (evidence "(hypothesis (code \"corrosion_possible\"))" "(hypothesis (code \"abrasion_possible\"))") (state "possible") (priority 20))))
 ```
@@ -2779,10 +2781,147 @@ Test backend/tests/integration/test_technical.py. Native firing coverage include
   (investigation (task ?task))
   (technical-question (task ?task) (key ?key) (text ?text))
   (technical-input (key ?key) (value "unknown"))
+  (not (and (investigation (task "quality")) (comparison)))
+  (relevant (key ?key) (reason ?reason) (priority ?priority))
   =>
   (assert (question (code ?key) (rule "QST-TASK-EVIDENCE") (text ?text)
-    (evidence ?key) (state "insufficient evidence") (priority 50))))
+    (evidence ?key ?reason) (state "insufficient evidence") (priority ?priority))))
+```
 
+### STR-GOAL-SEED
+
+Establish the minimal evidence for the selected goal.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule STR-GOAL-SEED
+ (declare (salience 60))
+ (investigation (task ?t))
+ (seed (task ?t) (key ?key))
+ =>
+ (assert (relevant (key ?key) (reason "Establish the evidence needed for this consultation goal.") (priority 60))))
+```
+
+### STR-EVIDENCE-DEPENDENCY
+
+Select an evidence dependency activated by the current report.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule STR-EVIDENCE-DEPENDENCY
+ (declare (salience 60))
+ (investigation (task ?t))
+ (dependency (task ?t) (observed ?o) (value ?v) (needed ?key) (reason ?why))
+ (technical-input (key ?o) (value ?v))
+ =>
+ (assert (relevant (key ?key) (reason ?why) (priority 75))))
+```
+
+### STR-INSUFFICIENT-OUTCOME
+
+A completed question queue cannot settle unknown technical causes.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule STR-INSUFFICIENT-OUTCOME
+ (declare (salience -100))
+ (investigation)
+ (not (hypothesis)) (not (classification-result)) (not (recommendation))
+ =>
+ (assert (recommendation (code "evidence_limited") (rule "STR-INSUFFICIENT-OUTCOME")
+ (text "The current evidence does not support a substantive interpretation. Supply the selected record if available, or defer it for independent investigation.")
+ (state "insufficient evidence") (priority -100))))
+```
+
+### SUR-COVER-ABRASION
+
+Reported surface symptoms can require differentiating evidence.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-COVER-ABRASION
+ (investigation (task "surface"))
+ (technical-input (key "corrosion") (value "yes"))
+ (not (hypothesis (code "abrasion_possible")))
+ =>
+ (assert (hypothesis (code "abrasion_possible") (rule "SUR-COVER-ABRASION") (text "The alternative abrasion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))
+```
+
+### SUR-CONTRADICT-ABRASION
+
+Unknown remains distinct from an explicit negative observation.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-CONTRADICT-ABRASION
+ (investigation (task "surface"))
+ (hypothesis (code "abrasion_possible"))
+ (technical-input (key "abrasion") (value "no"))
+ =>
+ (assert (contradicting-evidence (code "abrasion_possible") (rule "SUR-CONTRADICT-ABRASION") (text "The reported absence of abrasion weighs against this explanation within the current observations.") (evidence "abrasion=no") (state "contradicted"))))
+```
+
+### SUR-COVER-CORROSION
+
+Reported surface symptoms can require differentiating evidence.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-COVER-CORROSION
+ (investigation (task "surface"))
+ (technical-input (key "abrasion") (value "yes"))
+ (not (hypothesis (code "corrosion_possible")))
+ =>
+ (assert (hypothesis (code "corrosion_possible") (rule "SUR-COVER-CORROSION") (text "The alternative corrosion explanation remains possible until the corresponding surface evidence is reviewed.") (state "possible"))))
+```
+
+### SUR-CONTRADICT-CORROSION
+
+Unknown remains distinct from an explicit negative observation.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/strategy.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-CONTRADICT-CORROSION
+ (investigation (task "surface"))
+ (hypothesis (code "corrosion_possible"))
+ (technical-input (key "corrosion") (value "no"))
+ =>
+ (assert (contradicting-evidence (code "corrosion_possible") (rule "SUR-CONTRADICT-CORROSION") (text "The reported absence of corrosion weighs against this explanation within the current observations.") (evidence "corrosion=no") (state "contradicted"))))
 ```
 
 ### ACQ-MATERIALS-MATERIAL_IDENTITY
