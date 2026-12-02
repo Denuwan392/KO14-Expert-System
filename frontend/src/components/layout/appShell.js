@@ -8,7 +8,7 @@ const NAV_GROUPS = [
     groupKey: "nav.groupWorkspace",
     items: [
       { route: "dashboard", labelKey: "nav.dashboard", icon: "layout-dashboard" },
-      { route: "technical", labelKey: "nav.consultation", icon: "stethoscope" },
+      { route: "consultation", labelKey: "nav.consultation", icon: "stethoscope" },
       { route: "acquisition", labelKey: "nav.acquisition", icon: "git-branch" },
       { route: "inference", labelKey: "nav.inference", icon: "microscope" },
     ],
@@ -72,7 +72,7 @@ export function renderAppShell(mount, activeRoute, breadcrumbLabel) {
           ]),
         ]),
         store.systemInfo
-          ? el("div", { class: "font-mono text-[11px] text-[var(--text-3)]" }, `v${store.systemInfo.version} · ${store.systemInfo.engine}`)
+          ? el("div", { class: "font-mono text-[11px] text-[var(--text-3)]" }, store.systemInfo.engine)
           : null,
       ]),
 

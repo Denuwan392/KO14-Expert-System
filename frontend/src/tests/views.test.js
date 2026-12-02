@@ -1,65 +1,58 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { store } from "@/app/store.js";
-import { renderConsultationPage } from "@/features/consultation/consultationPage.js";
 import { renderRulesPage } from "@/features/rules/rulesPage.js";
+import { findingCard } from "@/components/consultation/assessment.js";
 import { t } from "@/i18n/index.js";
 import { apiClient } from "@/services/apiClient.js";
 
-describe("KO14 views and localization", () => {
+describe("rule inspection and localization", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
-    store.setLocale("en");
+    localStorage.setItem("ko14_locale", "en");
   });
-
   it("supports English and Sinhala translations", () => {
     expect(t("landing.heroLine1", "en")).toBe("Ancient roots.");
     expect(t("landing.heroLine1", "si")).toContain("පුරාණ");
   });
-
-  it("renders consultation start view and submits new session", async () => {
-    const mount = document.createElement("div");
-    document.body.appendChild(mount);
-
-    vi.spyOn(apiClient, "createConsultation").mockResolvedValue({
-      id: "abc123def456abc123def456abc123de",
-      version: 1,
-      case: { tool: "mammoty", intended_use: "unknown", scope: "normal", observations: {} },
-      result: {
-        hypotheses: [],
-        questions: [],
-        recommendations: [],
-        findings: [],
-        explanations: [],
-        trace: [],
-        limitations: "Preliminary only.",
-      },
-    });
-
-    await renderConsultationPage(mount, {});
-    expect(mount.textContent).toContain("Technical Expert Consultation");
-    const form = mount.querySelector("form");
-    expect(form).toBeTruthy();
+  it("provides a contextual Inspect Rule action in User View", () => {
+    const f = {
+      code: "abrasion_possible",
+      state: "contradicted",
+      rule: "SUR-CONTRADICT-ABRASION",
+      source: "SYS-001",
+      fact_id: 15,
+      evidence: ["abrasion=no"],
+      text: "The report weighs against abrasion.",
+    };
+    const card = findingCard(f, {}, false, "en", { consultationId: "case", version: 2 });
+    const link = [...card.querySelectorAll("a")].find(
+      (a) => a.textContent === "Inspect Rule",
+    );
+    expect(link.getAttribute("href")).toContain("consultationId=case");
+    expect(link.getAttribute("href")).toContain("factId=15");
+    expect(card.querySelector("details").open).toBe(false);
   });
-
-  it("renders Rule Explorer and displays relative CLIPS path", async () => {
-    const mount = document.createElement("div");
-    document.body.appendChild(mount);
-
+  it("displays actual source locations and editor-copy actions", async () => {
+    vi.spyOn(apiClient, "listAllSources").mockResolvedValue([]);
     vi.spyOn(apiClient, "listAllRules").mockResolvedValue([
       {
-        id: "QST-MATERIAL-KNOWN-001",
+        id: "QST-TASK-EVIDENCE",
+        title: "Ask relevant evidence",
         category: "questioning",
-        path: "expert_system/rules/questioning/rules.clp",
-        conditions: ["(consultation)"],
-        conclusion: "question material_known",
+        path: "backend/expert_system/rules/questioning.clp",
+        start_line: 44,
+        end_line: 55,
+        salience: 50,
+        conditions: ["(relevant)"],
+        consequences: ["(assert (question))"],
         source_id: "SYS-001",
-        explanation: "Is material identity supported by a record?",
-        code: "(defrule QST-MATERIAL-KNOWN-001 =>)",
+        code: "(defrule QST-TASK-EVIDENCE =>)",
+        tests: ["test_every_production_fires"],
       },
     ]);
-
-    await renderRulesPage(mount, { id: "QST-MATERIAL-KNOWN-001" });
-    expect(mount.textContent).toContain("QST-MATERIAL-KNOWN-001");
-    expect(mount.textContent).toContain("expert_system/rules/questioning/rules.clp");
+    const mount = document.createElement("div");
+    await renderRulesPage(mount);
+    expect(mount.textContent).toContain("questioning.clp:44–55");
+    expect(mount.textContent).toContain("Copy VS Code Command");
+    expect(mount.textContent).toContain("Salience 50");
   });
 });

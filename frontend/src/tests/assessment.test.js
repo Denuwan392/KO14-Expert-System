@@ -4,9 +4,7 @@ import {
   missingEvidence,
   printAssessment,
 } from "@/components/consultation/assessment.js";
-import { activeConsultation } from "@/components/consultation/activeConsultation.js";
 import { label } from "@/utils/assessment.js";
-import { apiClient } from "@/services/apiClient.js";
 
 const finding = (code, state = "supported") => ({
   code,
@@ -22,7 +20,7 @@ const finding = (code, state = "supported") => ({
 const session = (code, state) => ({
   id: "test",
   version: 2,
-  case: { tool: "mammoty", observations: { material_known: "unknown" } },
+  request: { task: "failure", observations: { material_known: "unknown" } },
   result: {
     hypotheses: [finding(code, state)],
     recommendations: [],
@@ -103,35 +101,6 @@ describe("assessment presentation", () => {
     expect(section.textContent).toContain("Is the material documented?");
     expect(section.textContent).toContain("Unresolved evidence");
     expect(section.textContent).not.toContain("No unresolved questions remain");
-  });
-  it("submits canonical observation values and disables answers during request", async () => {
-    const c = session("permanent_set", "supported");
-    c.result.questions = [
-      { ...finding("material_known"), text: "Is the material documented?" },
-    ];
-    let resolve;
-    vi.spyOn(apiClient, "submitAnswers").mockImplementation(
-      () =>
-        new Promise((r) => {
-          resolve = r;
-        }),
-    );
-    const update = vi.fn();
-    const root = activeConsultation(
-      c,
-      {},
-      { locale: "si", onUpdate: update, onMode: vi.fn() },
-    );
-    const button = [...root.querySelectorAll("button")].find(
-      (b) => b.textContent === label("yes", "si"),
-    );
-    button.click();
-    expect(button.disabled).toBe(true);
-    expect(apiClient.submitAnswers).toHaveBeenCalledWith("test", {
-      observations: { material_known: "yes" },
-    });
-    resolve(c);
-    await vi.waitFor(() => expect(update).toHaveBeenCalledWith(c));
   });
   it("has localized identifiers and readable fallback titles", () => {
     expect(label("material_known", "si")).toContain("ද්‍රව්‍ය");

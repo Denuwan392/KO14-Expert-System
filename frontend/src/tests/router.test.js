@@ -10,16 +10,20 @@ describe("parseHash routing", () => {
   it("routes exact #/app and #/app/dashboard to dashboard (fixing prototype bug)", () => {
     expect(parseHash("#/app")).toEqual({ mode: "app", route: "dashboard", query: {} });
     expect(parseHash("#/app/")).toEqual({ mode: "app", route: "dashboard", query: {} });
-    expect(parseHash("#/app/dashboard")).toEqual({ mode: "app", route: "dashboard", query: {} });
-  });
-
-  it("parses explanation sub-route and query params", () => {
-    expect(parseHash("#/app/consultation/abc123/explanation")).toEqual({
+    expect(parseHash("#/app/dashboard")).toEqual({
       mode: "app",
-      route: "explanation",
-      paramId: "abc123",
+      route: "dashboard",
       query: {},
     });
+  });
+
+  it("parses unified consultations and removes the retired explanation route", () => {
+    expect(parseHash("#/app/consultation?id=saved")).toEqual({
+      mode: "app",
+      route: "consultation",
+      query: { id: "saved" },
+    });
+    expect(parseHash("#/app/consultation/abc123/explanation").route).toBe("not-found");
     expect(parseHash("#/app/rules?id=DIA-DEFORM-001")).toEqual({
       mode: "app",
       route: "rules",

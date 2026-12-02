@@ -37,7 +37,7 @@ export function formatApiError(error) {
   return "An unexpected error occurred.";
 }
 
-async function request(path, init = {}, options = {}) {
+export async function request(path, init = {}, options = {}) {
   const headers = new Headers(init.headers || {});
   if (init.body !== undefined && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
@@ -64,7 +64,12 @@ async function request(path, init = {}, options = {}) {
     if (!response.ok) {
       if (contentType.includes("application/json")) {
         const parsed = await response.json().catch(() => null);
-        if (parsed && typeof parsed === "object" && "error" in parsed && "detail" in parsed) {
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          "error" in parsed &&
+          "detail" in parsed
+        ) {
           throw new ApiError(response.status, parsed.error, parsed.detail);
         }
       }
@@ -94,6 +99,7 @@ async function fetchAllPages(fetcher, pageSize = 200) {
 }
 
 export const apiClient = {
+  getTasks: () => request("/tasks"),
   getHealth: (options) => request("/health", { method: "GET" }, options),
   getSystemInfo: (options) => request("/system/info", { method: "GET" }, options),
 
@@ -101,13 +107,6 @@ export const apiClient = {
     request("/consultations", { method: "POST", body: JSON.stringify(payload) }, options),
   getConsultation: (id, options) =>
     request(`/consultations/${encodeURIComponent(id)}`, { method: "GET" }, options),
-  submitAnswers: (id, payload, options) =>
-    request(
-      `/consultations/${encodeURIComponent(id)}/answers`,
-      { method: "POST", body: JSON.stringify(payload) },
-      options,
-    ),
-
   listKnowledge: (offset = 0, limit = 50, options) =>
     request(`/knowledge?offset=${offset}&limit=${limit}`, { method: "GET" }, options),
   listAllKnowledge: (options) =>
@@ -117,18 +116,17 @@ export const apiClient = {
     request(`/rules?offset=${offset}&limit=${limit}`, { method: "GET" }, options),
   listAllRules: (options) =>
     fetchAllPages((offset, limit) => apiClient.listRules(offset, limit, options)),
-  getRule: (id, version, options) => {
-    const q = version !== undefined ? `?version=${version}` : "";
-    return request(`/rules/${encodeURIComponent(id)}${q}`, { method: "GET" }, options);
-  },
-
   listSources: (offset = 0, limit = 50, options) =>
     request(`/sources?offset=${offset}&limit=${limit}`, { method: "GET" }, options),
   listAllSources: (options) =>
     fetchAllPages((offset, limit) => apiClient.listSources(offset, limit, options)),
 
   listVersions: (offset = 0, limit = 50, options) =>
-    request(`/knowledge/versions?offset=${offset}&limit=${limit}`, { method: "GET" }, options),
+    request(
+      `/knowledge/versions?offset=${offset}&limit=${limit}`,
+      { method: "GET" },
+      options,
+    ),
   listAllVersions: (options) =>
     fetchAllPages((offset, limit) => apiClient.listVersions(offset, limit, options)),
   rollbackVersion: (id, payload, options) =>
@@ -149,10 +147,18 @@ export const apiClient = {
       options,
     ),
   submitAcquisition: (id, options) =>
-    request(`/acquisitions/${encodeURIComponent(id)}/submit`, { method: "POST" }, options),
+    request(
+      `/acquisitions/${encodeURIComponent(id)}/submit`,
+      { method: "POST" },
+      options,
+    ),
 
   listReviewCandidates: (offset = 0, limit = 50, options) =>
-    request(`/review/candidates?offset=${offset}&limit=${limit}`, { method: "GET" }, options),
+    request(
+      `/review/candidates?offset=${offset}&limit=${limit}`,
+      { method: "GET" },
+      options,
+    ),
   approveCandidate: (id, payload, options) =>
     request(
       `/review/candidates/${encodeURIComponent(id)}/approve`,
@@ -166,11 +172,12 @@ export const apiClient = {
       options,
     ),
 
-  classifyProfile: (payload, options) =>
-    request("/classifications", { method: "POST", body: JSON.stringify(payload) }, options),
-
   registerSource: (payload, options) =>
-    request("/review/sources", { method: "POST", body: JSON.stringify(payload) }, options),
+    request(
+      "/review/sources",
+      { method: "POST", body: JSON.stringify(payload) },
+      options,
+    ),
   getSourceReview: (id, options) =>
     request(`/review/sources/${encodeURIComponent(id)}`, { method: "GET" }, options),
   approveSource: (id, payload, options) =>

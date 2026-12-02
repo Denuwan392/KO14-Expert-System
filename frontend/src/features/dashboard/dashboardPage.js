@@ -32,7 +32,7 @@ export async function renderDashboardPage(container) {
   // Quick workflow cards
   root.appendChild(
     el("div", { class: "grid md:grid-cols-3 gap-4" }, [
-      quickAction("stethoscope", "Start Expert Consultation", "Material, technology, test-report and failure investigations using CLIPS.", "#/app/technical"),
+      quickAction("stethoscope", "Start Expert Consultation", "Material, technology, test-report and failure investigations using CLIPS.", "#/app/consultation"),
       quickAction("git-branch", "Start Knowledge Acquisition", "Transform statements into structured, reviewed candidate rules.", "#/app/acquisition"),
       quickAction("microscope", "Open Inference Laboratory", "Inspect working memory, conflict sets, and rule firings.", "#/app/inference"),
     ]),
@@ -43,7 +43,7 @@ export async function renderDashboardPage(container) {
   const recentCard = el("div", { class: "card lg:col-span-2" }, [
     el("div", { class: "px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between" }, [
       el("h2", { class: "font-display text-base font-medium" }, t("dashboard.recentConsultations", locale)),
-      el("a", { href: "#/app/technical", class: "font-mono text-xs text-[var(--bronze)] hover:underline" }, "Open Consultation →"),
+      el("a", { href: "#/app/consultation", class: "font-mono text-xs text-[var(--bronze)] hover:underline" }, "Open Consultation →"),
     ]),
     el(
       "div",

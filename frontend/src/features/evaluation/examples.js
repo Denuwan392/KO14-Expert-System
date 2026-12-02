@@ -1,3 +1,4 @@
+import { apiClient, request } from "@/services/apiClient.js";
 import { el } from "@/utils/dom.js";
 export async function renderTechnicalExamples(container) {
   const section = el("section", { class: "card p-5 space-y-4" }, [
@@ -5,9 +6,7 @@ export async function renderTechnicalExamples(container) {
   ]);
   container.append(section);
   try {
-    const response = await fetch("/api/v1/technical/examples");
-    if (!response.ok) throw Error("Demonstration catalog unavailable");
-    const examples = await response.json();
+    const examples = await request("/examples");
     section.append(
       ...examples.map((example) =>
         el("details", {}, [
@@ -34,13 +33,8 @@ export async function renderTechnicalExamples(container) {
               class: "btn",
               onclick: async () => {
                 try {
-                  const r = await fetch("/api/v1/technical/consultations", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(example.input),
-                  });
-                  if (!r.ok) throw Error("Could not launch demonstration");
-                  location.hash = "#/app/technical?id=" + (await r.json()).id;
+                  const row = await apiClient.createConsultation(example.input);
+                  location.hash = "#/app/consultation?id=" + row.id;
                 } catch (error) {
                   section.append(el("p", { role: "alert" }, error.message));
                 }

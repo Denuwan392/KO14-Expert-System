@@ -15,7 +15,7 @@ export const store = {
   adminKey: sessionStorage.getItem("ko14_admin_key") ?? "",
   backendOnline: false,
   systemInfo: null,
-  consultSessions: readJson("ko14_consultations", []),
+  consultSessions: readJson("ko14_sessions", []),
   acqSessions: readJson("ko14_acquisitions", []),
   listeners: new Set(),
 
@@ -66,7 +66,7 @@ export const store = {
       ...this.consultSessions.filter((s) => s.id !== id),
     ].slice(0, 12);
     this.consultSessions = next;
-    localStorage.setItem("ko14_consultations", JSON.stringify(next));
+    localStorage.setItem("ko14_sessions", JSON.stringify(next));
   },
 
   recordAcqSession(id, label) {

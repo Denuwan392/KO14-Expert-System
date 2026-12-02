@@ -1,15 +1,10 @@
-import { renderTechnicalPage } from "@/features/technical/technicalPage.js";
 import { cleanupAnimations } from "@/animations/gsapController.js";
 import { renderAppShell } from "@/components/layout/appShell.js";
 import { renderAcquisitionPage } from "@/features/acquisition/acquisitionPage.js";
 import { renderConsultationPage } from "@/features/consultation/consultationPage.js";
-import { renderExplanationPage } from "@/features/consultation/explanationPage.js";
 import { renderDashboardPage } from "@/features/dashboard/dashboardPage.js";
 import { renderEvaluationPage } from "@/features/evaluation/evaluationPage.js";
-import {
-  cleanupInferencePlayback,
-  renderInferencePage,
-} from "@/features/inference/inferencePage.js";
+import { renderInferencePage } from "@/features/inference/inferencePage.js";
 import { renderKnowledgePage } from "@/features/knowledge/knowledgePage.js";
 import { renderLandingPage } from "@/features/landing/landingPage.js";
 import { renderMethodologyPage } from "@/features/methodology/methodologyPage.js";
@@ -20,10 +15,8 @@ import { t } from "@/i18n/index.js";
 import { store } from "@/app/store.js";
 
 const ROUTE_TITLES = {
-  technical: "nav.consultation",
   dashboard: "nav.dashboard",
   consultation: "nav.consultation",
-  explanation: "consultation.explanationReport",
   acquisition: "nav.acquisition",
   inference: "nav.inference",
   knowledge: "nav.knowledge",
@@ -54,17 +47,7 @@ export function parseHash(rawHash = location.hash) {
       }
     }
 
-    const expMatch = pathPart.match(/^consultation\/([^/]+)\/explanation$/);
-    if (expMatch) {
-      return {
-        mode: "app",
-        route: "explanation",
-        paramId: decodeURIComponent(expMatch[1]),
-        query,
-      };
-    }
-
-    const route = pathPart.split("/")[0] || "dashboard";
+    const route = pathPart || "dashboard";
     if (route in ROUTE_TITLES) {
       return { mode: "app", route, query };
     }
@@ -76,7 +59,6 @@ export function parseHash(rawHash = location.hash) {
 
 export function renderRoute(mount) {
   cleanupAnimations();
-  cleanupInferencePlayback();
 
   const parsed = parseHash();
   if (parsed.mode === "landing") {
@@ -89,17 +71,11 @@ export function renderRoute(mount) {
   const contentEl = renderAppShell(mount, parsed.route, breadcrumb);
 
   switch (parsed.route) {
-    case "technical":
-      renderTechnicalPage(contentEl);
-      break;
     case "dashboard":
       renderDashboardPage(contentEl);
       break;
     case "consultation":
       renderConsultationPage(contentEl, parsed.query);
-      break;
-    case "explanation":
-      renderExplanationPage(contentEl, parsed.paramId);
       break;
     case "inference":
       renderInferencePage(contentEl, parsed.query);

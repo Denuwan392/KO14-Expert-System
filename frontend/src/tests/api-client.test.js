@@ -28,7 +28,9 @@ describe("apiClient and error handling", () => {
       new Response(
         JSON.stringify({
           error: "invalid_input",
-          detail: [{ field: ["body", "tool"], message: "Input should be mammoty" }],
+          detail: [
+            { field: ["body", "task"], message: "Input should be a supported task" },
+          ],
         }),
         { status: 422, headers: { "Content-Type": "application/json" } },
       ),
@@ -36,7 +38,7 @@ describe("apiClient and error handling", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      apiClient.createConsultation({ tool: "mammoty", observations: {} }),
+      apiClient.createConsultation({ task: "failure", observations: {} }),
     ).rejects.toMatchObject({
       name: "ApiError",
       status: 422,
@@ -45,8 +47,14 @@ describe("apiClient and error handling", () => {
   });
 
   it("formats 403, 409, and 503 errors cleanly", () => {
-    expect(formatApiError(new ApiError(403, "http_error", "Forbidden"))).toContain("Administrator key");
-    expect(formatApiError(new ApiError(409, "conflict", "Stale draft"))).toContain("State conflict");
-    expect(formatApiError(new ApiError(503, "inference_failure", "Bounded"))).toContain("503");
+    expect(formatApiError(new ApiError(403, "http_error", "Forbidden"))).toContain(
+      "Administrator key",
+    );
+    expect(formatApiError(new ApiError(409, "conflict", "Stale draft"))).toContain(
+      "State conflict",
+    );
+    expect(formatApiError(new ApiError(503, "inference_failure", "Bounded"))).toContain(
+      "503",
+    );
   });
 });

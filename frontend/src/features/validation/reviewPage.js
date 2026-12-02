@@ -172,7 +172,7 @@ export async function renderReviewPage(container) {
     }
   }
 
-  // Phase 2: Versioned Source Eligibility Review
+  // Versioned source eligibility review
   if (store.adminKey) {
     const sId = el("input", { class: "input font-mono text-xs", placeholder: "REF-NEW-001", required: true });
     const sTitle = el("input", { class: "input text-xs", placeholder: "Bibliographic title", required: true });
@@ -303,7 +303,7 @@ export async function renderReviewPage(container) {
           el("div", { class: "flex flex-wrap items-center justify-between gap-2" }, [
             el("div", { class: "flex flex-wrap items-center gap-2" }, [
               el("span", { class: "badge badge-bronze" }, `Version v${v.id}`),
-              v.release ? el("span", { class: "badge badge-blue" }, `Release ${v.release}`) : null,
+
               v.parent !== null ? el("span", { class: "badge" }, `Parent v${v.parent}`) : null,
               el("span", { class: "font-medium" }, v.reason),
             ]),

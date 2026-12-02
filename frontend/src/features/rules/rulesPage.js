@@ -1,171 +1,140 @@
-import { store } from "@/app/store.js";
-import { renderEmpty, renderError, renderLoading } from "@/components/feedback/states.js";
+import { t, getLocale } from "@/i18n/index.js";
+import { el, debounce } from "@/utils/dom.js";
+import { apiClient, request, formatApiError } from "@/services/apiClient.js";
+import { technical } from "@/components/consultation/assessment.js";
 import { toast } from "@/components/feedback/toast.js";
-import { refreshIcons } from "@/components/layout/icons.js";
-import { t } from "@/i18n/index.js";
-import { apiClient, formatApiError } from "@/services/apiClient.js";
-import { debounce, el } from "@/utils/dom.js";
 
 export async function renderRulesPage(container, query = {}) {
-  const locale = store.locale;
-  container.innerHTML = "";
-  const root = el("div", { class: "space-y-6 page-enter" });
-  container.appendChild(root);
-
-  root.appendChild(
-    el("div", { class: "space-y-1.5" }, [
-      el("h1", { class: "wordmark text-3xl md:text-4xl" }, t("rules.title", locale)),
-      el("p", { class: "text-sm text-[var(--text-2)]" }, t("rules.subtitle", locale)),
-    ]),
+  container.replaceChildren(
+    el("h1", { class: "wordmark text-3xl mb-5" }, t("rules.title", getLocale())),
   );
-
-  const slot = el("div", {}, renderLoading("Loading CLIPS rule catalog..."));
-  root.appendChild(slot);
-
+  const content = el("div", { class: "space-y-4" });
+  container.append(content);
   try {
-    const rules = await apiClient.listAllRules();
-    slot.innerHTML = "";
-
-    const categories = ["all", ...Array.from(new Set(rules.map((r) => r.category))).sort()];
-    const sources = ["all", ...Array.from(new Set(rules.map((r) => r.source_id))).sort()];
-
-    const searchInput = el("input", {
-      type: "search",
-      class: "input text-xs",
-      placeholder: "Search rule ID, material, history...",
-      value: query.id || query.q || "",
+    const sources = Object.fromEntries(
+      (await apiClient.listAllSources()).map((s) => [s.id, s]),
+    );
+    const parameters = new URLSearchParams();
+    if (query.version) parameters.set("version", query.version);
+    if (query.consultationId) parameters.set("consultation_id", query.consultationId);
+    if (query.factId) parameters.set("fact_id", query.factId);
+    const rules = query.id
+      ? [await request(`/rules/${encodeURIComponent(query.id)}?${parameters}`)]
+      : await apiClient.listAllRules();
+    const search = el("input", {
+      class: "input",
       "aria-label": "Search rules",
+      placeholder: "Search production, purpose or file",
+      value: query.q || "",
     });
-    const catSel = el(
-      "select",
-      { class: "select text-xs", "aria-label": "Filter by rule category" },
-      categories.map((c) => el("option", { value: c }, c === "all" ? `All Categories (${rules.length})` : c)),
+    const list = el("div", { class: "space-y-4" });
+    content.append(
+      search,
+      el("a", { class: "assessment-source", href: "#/app/rules" }, "All productions"),
+      list,
     );
-    const srcSel = el(
-      "select",
-      { class: "select text-xs", "aria-label": "Filter by rule source" },
-      sources.map((s) => el("option", { value: s }, s === "all" ? "All Sources" : s)),
-    );
-
-    slot.appendChild(
-      el("div", { class: "card p-4 grid sm:grid-cols-3 gap-3 mb-5" }, [
-        searchInput,
-        catSel,
-        srcSel,
-      ]),
-    );
-
-    const listSlot = el("div", { class: "space-y-4" });
-    slot.appendChild(listSlot);
-
-    const renderRulesList = () => {
-      listSlot.innerHTML = "";
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = rules.filter((r) => {
-        if (catSel.value !== "all" && r.category !== catSel.value) return false;
-        if (srcSel.value !== "all" && r.source_id !== srcSel.value) return false;
-        if (!q) return true;
-        return (
-          r.id.toLowerCase().includes(q) ||
-          r.explanation.toLowerCase().includes(q) ||
-          r.conclusion.toLowerCase().includes(q) ||
-          r.path.toLowerCase().includes(q) ||
-          (r.conditions || []).some((c) => c.toLowerCase().includes(q))
-        );
-      });
-
-      if (filtered.length === 0) {
-        listSlot.appendChild(renderEmpty("No matching CLIPS rules"));
-        return;
+    const copy = async (value) => {
+      try {
+        await navigator.clipboard.writeText(value);
+        toast("Copied", "success");
+      } catch {
+        toast("Clipboard unavailable. Select and copy the displayed value.", "error");
       }
-
-      filtered.forEach((r) => {
-        listSlot.appendChild(
-          el("div", { class: "card p-5 space-y-4" }, [
-            el("div", { class: "flex flex-wrap items-start justify-between gap-3" }, [
-              el("div", { class: "space-y-1.5 min-w-0" }, [
-                el("div", { class: "flex flex-wrap items-center gap-2" }, [
-                  el("span", { class: "font-mono text-base font-semibold text-[var(--bronze)]" }, r.id),
-                  el("span", { class: "badge" }, r.category),
+    };
+    const draw = () => {
+      const needle = search.value.toLowerCase();
+      list.replaceChildren();
+      for (const r of rules.filter((r) =>
+        [r.id, r.title, r.path].join(" ").toLowerCase().includes(needle),
+      )) {
+        list.append(
+          el("article", { class: "card p-5 space-y-3", "data-rule": r.id }, [
+            el("h2", { class: "text-lg font-display" }, r.title),
+            el(
+              "p",
+              { class: "font-mono text-sm text-[var(--bronze)]" },
+              `${r.id} · Salience ${r.salience}`,
+            ),
+            el(
+              "p",
+              { class: "text-xs break-all" },
+              `${r.path}:${r.start_line}–${r.end_line}`,
+            ),
+            el("div", { class: "flex flex-wrap gap-2" }, [
+              el(
+                "button",
+                { class: "btn", onclick: () => copy(r.path) },
+                "Copy File Path",
+              ),
+              el(
+                "button",
+                {
+                  class: "btn",
+                  onclick: () =>
+                    copy(
+                      `code -g ${r.path.includes(" ") ? JSON.stringify(r.path) : r.path}:${r.start_line}`,
+                    ),
+                },
+                "Copy VS Code Command",
+              ),
+            ]),
+            el(
+              "a",
+              {
+                class: "assessment-source",
+                href: `#/app/sources?id=${encodeURIComponent(r.source_id)}`,
+              },
+              `${sources[r.source_id]?.title || r.source_id} (${r.source_id})`,
+            ),
+            el(
+              "p",
+              { class: "text-xs" },
+              r.locator || sources[r.source_id]?.section || "Reviewed candidate passage",
+            ),
+            el("div", { class: "grid md:grid-cols-2 gap-3" }, [
+              el("section", {}, [
+                el("h3", {}, "Rule conditions"),
+                el("pre", { class: "code" }, r.conditions.join("\n")),
+              ]),
+              el("section", {}, [
+                el("h3", {}, "Rule consequences"),
+                el("pre", { class: "code" }, r.consequences.join("\n")),
+              ]),
+            ]),
+            el("details", { open: Boolean(query.id) }, [
+              el("summary", {}, "Actual CLIPS source"),
+              el("pre", { class: "code", "data-source": r.id }, r.code),
+            ]),
+            el("p", { class: "text-xs" }, "Related test: " + r.tests.join(", ")),
+            query.consultationId
+              ? el("section", { class: "space-y-2" }, [
+                  el("h3", {}, "Actual firing context"),
                   el(
-                    "a",
-                    { href: `#/app/sources?id=${encodeURIComponent(r.source_id)}`, class: "badge badge-blue" },
-                    `Source: ${r.source_id}`,
+                    "pre",
+                    { class: "code" },
+                    r.native_premises.join("\n") || "No premise facts for this selection",
                   ),
-                ]),
-                el("p", { class: "text-sm text-[var(--text-2)]" }, r.explanation),
-              ]),
-              el("div", { class: "flex flex-wrap gap-2" }, [
-                el(
-                  "button",
-                  {
-                    type: "button",
-                    class: "btn !py-1 !px-2.5 text-xs",
-                    onclick: () => {
-                      navigator.clipboard?.writeText(r.id);
-                      toast(`Copied ${r.id}`, "success");
-                    },
-                  },
-                  [el("i", { "data-lucide": "copy", class: "w-3 h-3" }), "Copy ID"],
+                  el("h3", {}, "Produced facts"),
+                  el(
+                    "pre",
+                    { class: "code" },
+                    r.produced_facts.join("\n") || "No new facts",
+                  ),
+                  technical(r.firings),
+                ])
+              : el(
+                  "p",
+                  { class: "text-xs text-[var(--text-2)]" },
+                  "Open Inspect Rule from a consultation finding to see its native premises and produced facts.",
                 ),
-                el(
-                  "button",
-                  {
-                    type: "button",
-                    class: "btn !py-1 !px-2.5 text-xs",
-                    onclick: () => {
-                      navigator.clipboard?.writeText(r.path);
-                      toast("Relative path copied", "success");
-                    },
-                  },
-                  [el("i", { "data-lucide": "file-code", class: "w-3 h-3" }), "Copy Path"],
-                ),
-              ]),
-            ]),
-            el("div", { class: "text-xs space-y-1.5" }, [
-              el("div", {}, [
-                el("span", { class: "font-mono text-[var(--text-3)] uppercase mr-2" }, "Path:"),
-                el("code", { class: "font-mono bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]" }, r.path),
-              ]),
-              r.locator || r.record_id || r.applicability
-                ? el("div", { class: "flex flex-wrap gap-3 text-[var(--text-2)]" }, [
-                    r.locator ? el("span", { class: "font-mono text-[11px]" }, `Locator: ${r.locator}`) : null,
-                    r.record_id ? el("span", { class: "font-mono text-[11px]" }, `Record: ${r.record_id}`) : null,
-                    r.applicability ? el("span", { class: "text-[11px]" }, `Applicability: ${r.applicability}`) : null,
-                  ])
-                : null,
-            ]),
-            el("div", { class: "grid md:grid-cols-2 gap-3 text-xs" }, [
-              el("div", {}, [
-                el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)] mb-1" }, "Conditions"),
-                el("pre", { class: "code !p-3 text-[11px]" }, (r.conditions || []).join("\n")),
-              ]),
-              el("div", {}, [
-                el("div", { class: "font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)] mb-1" }, "Conclusion"),
-                el("pre", { class: "code !p-3 text-[11px]" }, r.conclusion),
-              ]),
-            ]),
-            el("details", { class: "border border-[var(--border)] rounded-sm" }, [
-              el("summary", { class: "px-3 py-2 text-xs font-mono cursor-pointer hover:bg-[var(--surface-2)]" }, "Inspect CLIPS Production Source"),
-              el("pre", { class: "code !border-0 !rounded-none text-[11px]" }, r.code),
-            ]),
           ]),
         );
-      });
-      refreshIcons(listSlot);
+      }
+      if (!list.children.length) list.append(el("p", {}, "No matching production."));
     };
-
-    searchInput.addEventListener("input", debounce(renderRulesList, 150));
-    catSel.addEventListener("change", renderRulesList);
-    srcSel.addEventListener("change", renderRulesList);
-
-    renderRulesList();
-  } catch (err) {
-    slot.innerHTML = "";
-    slot.appendChild(
-      renderError("Could not load rule catalog", formatApiError(err), () =>
-        renderRulesPage(container, query),
-      ),
-    );
+    search.addEventListener("input", debounce(draw, 150));
+    draw();
+  } catch (e) {
+    content.replaceChildren(el("p", { role: "alert" }, formatApiError(e)));
   }
 }
