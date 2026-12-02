@@ -1,3 +1,4 @@
+import { renderTechnicalPage } from "@/features/technical/technicalPage.js";
 import { cleanupAnimations } from "@/animations/gsapController.js";
 import { renderAppShell } from "@/components/layout/appShell.js";
 import { renderAcquisitionPage } from "@/features/acquisition/acquisitionPage.js";
@@ -5,7 +6,10 @@ import { renderConsultationPage } from "@/features/consultation/consultationPage
 import { renderExplanationPage } from "@/features/consultation/explanationPage.js";
 import { renderDashboardPage } from "@/features/dashboard/dashboardPage.js";
 import { renderEvaluationPage } from "@/features/evaluation/evaluationPage.js";
-import { cleanupInferencePlayback, renderInferencePage } from "@/features/inference/inferencePage.js";
+import {
+  cleanupInferencePlayback,
+  renderInferencePage,
+} from "@/features/inference/inferencePage.js";
 import { renderKnowledgePage } from "@/features/knowledge/knowledgePage.js";
 import { renderLandingPage } from "@/features/landing/landingPage.js";
 import { renderMethodologyPage } from "@/features/methodology/methodologyPage.js";
@@ -16,6 +20,7 @@ import { t } from "@/i18n/index.js";
 import { store } from "@/app/store.js";
 
 const ROUTE_TITLES = {
+  technical: "nav.consultation",
   dashboard: "nav.dashboard",
   consultation: "nav.consultation",
   explanation: "consultation.explanationReport",
@@ -84,6 +89,9 @@ export function renderRoute(mount) {
   const contentEl = renderAppShell(mount, parsed.route, breadcrumb);
 
   switch (parsed.route) {
+    case "technical":
+      renderTechnicalPage(contentEl);
+      break;
     case "dashboard":
       renderDashboardPage(contentEl);
       break;

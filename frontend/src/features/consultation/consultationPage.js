@@ -47,6 +47,13 @@ export async function renderConsultationPage(container, query = {}) {
       ]),
     );
 
+    root.appendChild(
+      el(
+        "a",
+        { href: "#/app/technical", class: "btn btn-primary" },
+        "Explore materials, technology and testing workspaces",
+      ),
+    );
     const grid = el("div", { class: "grid lg:grid-cols-12 gap-6" });
 
     const toolSel = el(
@@ -109,7 +116,10 @@ export async function renderConsultationPage(container, query = {}) {
       ),
     ]);
 
-    const modeTabs = el("div", { class: "inline-flex rounded border border-[var(--border)] bg-[var(--surface-2)] p-0.5" });
+    const modeTabs = el("div", {
+      class:
+        "inline-flex rounded border border-[var(--border)] bg-[var(--surface-2)] p-0.5",
+    });
     const renderModeTabs = () => {
       modeTabs.innerHTML = "";
       [

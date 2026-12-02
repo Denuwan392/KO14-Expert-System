@@ -8,7 +8,7 @@ const NAV_GROUPS = [
     groupKey: "nav.groupWorkspace",
     items: [
       { route: "dashboard", labelKey: "nav.dashboard", icon: "layout-dashboard" },
-      { route: "consultation", labelKey: "nav.consultation", icon: "stethoscope" },
+      { route: "technical", labelKey: "nav.consultation", icon: "stethoscope" },
       { route: "acquisition", labelKey: "nav.acquisition", icon: "git-branch" },
       { route: "inference", labelKey: "nav.inference", icon: "microscope" },
     ],

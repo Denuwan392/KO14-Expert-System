@@ -252,7 +252,14 @@ export async function renderAcquisitionPage(container, query = {}) {
     const excField = el("input", { class: "input text-xs", value: draft.exceptions || "", oninput: (e) => { draft.exceptions = e.target.value; } });
     const confirmBox = el("input", { type: "checkbox", checked: Boolean(draft.confirmed), onchange: (e) => { draft.confirmed = e.target.checked; } });
 
-    const cleanPayload = () => ({
+    let technicalParseError=false;
+    const cleanPayload = () => {
+      if(technicalParseError)throw new Error("Correct the technical predicate JSON before saving.");
+      return ({
+      technical_task:draft.technical_task || null,
+      technical_conditions:draft.technical_conditions || {},
+      domain_module: draft.domain_module || "legacy",
+      technical_evidence: draft.technical_evidence || {},
       category: draft.category || "evidence_request",
       statement: draft.statement,
       scope: draft.scope || "normal",
@@ -269,6 +276,7 @@ export async function renderAcquisitionPage(container, query = {}) {
       confidence: draft.confidence || "qualitative",
       confirmed: Boolean(draft.confirmed),
     });
+    };
 
     // 3-Column Studio
     const grid = el("div", { class: "grid lg:grid-cols-12 gap-6" });
@@ -277,6 +285,70 @@ export async function renderAcquisitionPage(container, query = {}) {
     grid.appendChild(
       el("div", { class: "lg:col-span-4 card p-5 space-y-3 text-xs" }, [
         el("div", { class: "font-mono uppercase tracking-wider text-[var(--text-3)]" }, "Original Statement & Source"),
+        el("label", { class: "block" }, [
+          el("span", {}, "Knowledge module"),
+          el(
+            "select",
+            {
+              class: "select",
+              onchange: (event) => {
+                draft.domain_module = event.target.value;
+              },
+            },
+            [
+              "legacy",
+              "materials",
+              "indigenous",
+              "thermal",
+              "testing",
+              "surface",
+              "failure",
+            ].map((value) =>
+              el(
+                "option",
+                { value, selected: (draft.domain_module || "legacy") === value },
+                value,
+              ),
+            ),
+          ),
+        ]),
+        el("details", {}, [
+          el("summary", {}, "Technical evidence for review"),
+          el("label",{class:"block"},[el("span",{},"Executable technical task"),
+            el("select",{class:"select",onchange:event=>{draft.technical_task=event.target.value || null;}},["","materials","indigenous","thermal","testing","quality","surface","failure"].map(value=>el("option",{value,selected:(draft.technical_task || "")===value},value || "Legacy predicates"))),
+          ]),
+          el("label",{class:"block"},[el("span",{},"Technical predicates JSON (keep legacy conditions empty)"),
+            el("textarea",{class:"textarea",value:JSON.stringify(draft.technical_conditions || {}),onchange:event=>{
+              try{draft.technical_conditions=JSON.parse(event.target.value);technicalParseError=false;event.target.setCustomValidity("");}
+              catch{technicalParseError=true;event.target.setCustomValidity("Enter a JSON object of supported observation keys and yes/no values.");event.target.reportValidity();}
+            }}),
+          ]),
+
+          ...[
+            "material_identity",
+            "property",
+            "method",
+            "unit",
+            "specification",
+            "period",
+            "locality",
+            "claim_evidence",
+          ].map((key) =>
+            el("label", { class: "block" }, [
+              el("span", {}, key.replaceAll("_", " ")),
+              el("input", {
+                class: "input",
+                value: draft.technical_evidence?.[key] || "",
+                oninput: (event) => {
+                  draft.technical_evidence = { ...draft.technical_evidence };
+                  if (event.target.value.trim())
+                    draft.technical_evidence[key] = event.target.value;
+                  else delete draft.technical_evidence[key];
+                },
+              }),
+            ]),
+          ),
+        ]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Statement"), stmtField]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Source ID"), srcField]),
         el("div", {}, [el("label", { class: "block mb-1 font-medium" }, "Section"), secField]),

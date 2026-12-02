@@ -132,7 +132,7 @@ export function renderLandingPage(mount) {
             el("p", { class: "text-base md:text-lg text-[var(--text-2)] leading-relaxed max-w-xl" }, t("landing.heroSub", locale)),
           ]),
           el("div", { class: "lg:col-span-6 flex flex-wrap items-center gap-3 hero-cta opacity-0" }, [
-            el("a", { href: "#/app/consultation", class: "btn btn-primary" }, [
+            el("a", { href: "#/app/technical", class: "btn btn-primary" }, [
               el("i", { "data-lucide": "stethoscope", class: "w-4 h-4" }),
               t("landing.startConsult", locale),
             ]),
@@ -227,7 +227,7 @@ export function renderLandingPage(mount) {
               el("span", { class: "badge badge-bronze" }, "ACTIVE"),
             ]),
             el("p", { class: "text-sm text-[var(--text-2)] leading-relaxed" }, "Preliminary evidence assessment for ordinary hand implements (mammoty, hoe, trowel) using CLIPS-selected questions and competing hypotheses."),
-            el("a", { href: "#/app/consultation", class: "bronze-link text-sm inline-block" }, "Launch consultation workspace →"),
+            el("a", { href: "#/app/technical", class: "bronze-link text-sm inline-block" }, "Launch consultation workspace →"),
           ]),
           el("div", { class: "card p-7 reveal-card space-y-4" }, [
             el("div", { class: "flex items-center justify-between" }, [
