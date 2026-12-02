@@ -34,6 +34,7 @@ def main() -> None:
                         os.environ,
                         KO14_DATABASE_URL=f"sqlite:///{temporary}/test.db",
                         KO14_ADMIN_KEY="browser-test",
+                        KO14_RULE_OUTPUT=str(Path(temporary) / "approved"),
                     ),
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
@@ -77,7 +78,7 @@ def main() -> None:
                 else:
                     raise RuntimeError(f"Acceptance server did not start: {url}")
             subprocess.run(
-                ["node", str(root / "frontend/e2e/consolidation.js")],
+                ["node", str(root / "frontend/e2e/academic.js")],
                 cwd=root,
                 check=True,
             )

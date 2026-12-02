@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("KO14 Migrated Frontend E2E", () => {
+test.describe("KO14 academic interface", () => {
   test("landing page renders hero and enters workspace", async ({ page }) => {
     await page.goto("/#/");
     await expect(page.getByText("Ancient roots.")).toBeVisible();
@@ -17,17 +17,20 @@ test.describe("KO14 Migrated Frontend E2E", () => {
     page,
   }) => {
     await page.goto("/#/app/consultation");
-    await page.getByRole("button", { name: /start consultation/i }).click();
-    await expect(page.getByText("Next evidence question", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Investigate", exact: true }).nth(4).click();
+    await page.getByRole("button", { name: "Start investigation", exact: true }).click();
+    await expect(
+      page.getByText("Guided evidence question", { exact: true }),
+    ).toBeVisible();
     await page.getByRole("button", { name: /^Yes$/i }).click();
     await page.getByRole("link", { name: /Open Inference Laboratory/i }).click();
     await expect(page.getByText(/Strategy: BREADTH \+ Salience/i)).toBeVisible();
   });
 
   test("rule explorer shows real CLIPS rule and relative path", async ({ page }) => {
-    await page.goto("/#/app/rules?id=QST-MATERIAL-KNOWN-001");
+    await page.goto("/#/app/rules?id=QST-TASK-EVIDENCE");
     await expect(
-      page.getByText("expert_system/rules/questioning/rules.clp"),
+      page.getByText(/backend\/expert_system\/rules\/questioning.clp:/),
     ).toBeVisible();
   });
 });
