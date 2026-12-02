@@ -500,30 +500,6 @@
     "explanation": "Define the vague descriptor using observable evidence."
   },
   {
-    "id": "VAL-DUPLICATE",
-    "category": "validation",
-    "path": "expert_system/rules/validation/rules.clp",
-    "conditions": [
-      "(knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))",
-      "(known-rule (tool ?t) (scope ?s) (signature ?p) (action ?a))"
-    ],
-    "conclusion": "This condition and action already occur in the active knowledge.",
-    "source_id": "SYS-001",
-    "explanation": "This condition and action already occur in the active knowledge."
-  },
-  {
-    "id": "VAL-CONTRADICTION",
-    "category": "validation",
-    "path": "expert_system/rules/validation/rules.clp",
-    "conditions": [
-      "(knowledge-candidate (tool ?t) (scope ?s) (signature ?p) (action ?a))",
-      "(known-rule (tool ?t) (scope ?s) (signature ?p) (action ?b&~?a))"
-    ],
-    "conclusion": "These conditions already lead to another action. Review potential overlap.",
-    "source_id": "SYS-001",
-    "explanation": "These conditions already lead to another action. Review potential overlap."
-  },
-  {
     "id": "EXP-EVIDENCE-001",
     "category": "explanation",
     "path": "expert_system/rules/explanation/rules.clp",
@@ -579,5 +555,335 @@
     "conclusion": "What evidence supports the absolute claim? Rephrase the statement within the observations available.",
     "source_id": "SYS-001",
     "explanation": "What evidence supports the absolute claim? Rephrase the statement within the observations available."
+  },
+  {
+    "id": "HIS-MAMMOTY",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"udalu\"))",
+      "(passage (id \"INDIGENOUS-006\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret udalu as mammoty within the cited vocabulary.",
+    "explanation": "Interpret udalu as mammoty within the cited vocabulary.",
+    "source_id": "SL-005",
+    "locator": "Chapter XI, paragraph beginning “The chief work of ordinary smiths”",
+    "record_id": "INDIGENOUS-006",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-SICKLE",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"de-keti\"))",
+      "(passage (id \"INDIGENOUS-007\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret de-keti as sickle within the cited vocabulary.",
+    "explanation": "Interpret de-keti as sickle within the cited vocabulary.",
+    "source_id": "SL-005",
+    "locator": "XI, c22.35",
+    "record_id": "INDIGENOUS-007",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-BORING-INSTRUMENT",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"gal-torapanaya\"))",
+      "(passage (id \"INDIGENOUS-009\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret gal-torapanaya as boring instrument within the cited vocabulary.",
+    "explanation": "Interpret gal-torapanaya as boring instrument within the cited vocabulary.",
+    "source_id": "SL-005",
+    "locator": "XI, c22.30, figure 91",
+    "record_id": "INDIGENOUS-009",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-SMELTER",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"yamanno\"))",
+      "(passage (id \"INDIGENOUS-010\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret yamanno as smelter within the cited vocabulary.",
+    "explanation": "Interpret yamanno as smelter within the cited vocabulary.",
+    "source_id": "SL-001",
+    "locator": "Appendix A, Glossary I, yamanno",
+    "record_id": "INDIGENOUS-010",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-FOUNDRY-WORKER",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"lokuru\"))",
+      "(passage (id \"INDIGENOUS-005\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret lokuru as foundry worker within the cited vocabulary.",
+    "explanation": "Interpret lokuru as foundry worker within the cited vocabulary.",
+    "source_id": "SL-006",
+    "locator": "Opening paragraph",
+    "record_id": "INDIGENOUS-005",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-ORE",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"yapas\"))",
+      "(passage (id \"INDIGENOUS-003\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret yapas as ore within the cited vocabulary.",
+    "explanation": "Interpret yapas as ore within the cited vocabulary.",
+    "source_id": "SL-001",
+    "locator": "Appendix A, yapas",
+    "record_id": "INDIGENOUS-003",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-SLAG",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"yabora\"))",
+      "(passage (id \"INDIGENOUS-004\") (statement ?passage))"
+    ],
+    "conclusion": "Interpret yabora as slag within the cited vocabulary.",
+    "explanation": "Interpret yabora as slag within the cited vocabulary.",
+    "source_id": "SL-001",
+    "locator": "Appendix A, yabora",
+    "record_id": "INDIGENOUS-004",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-ASK-CROP",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(hypothesis (code \"sickle\"))",
+      "(profile-query (crop \"unknown\"))"
+    ],
+    "conclusion": "Which crop is associated with the implement in the collection record?",
+    "explanation": "Which crop is associated with the implement in the collection record?",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-ASK-SIZE",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(hypothesis (code \"sickle\"))",
+      "(profile-query (size \"unknown\"))"
+    ],
+    "conclusion": "Does the collection record describe the smaller form?",
+    "explanation": "Does the collection record describe the smaller form?",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-KURAKKAN-FORM",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(hypothesis (code \"sickle\"))",
+      "(profile-query (crop \"kurakkan\") (size \"smaller\"))",
+      "(passage (id \"INDIGENOUS-008\") (statement ?passage))"
+    ],
+    "conclusion": "The recorded use and relative size fit the historical kurakkan-reaping form.",
+    "explanation": "The recorded use and relative size fit the historical kurakkan-reaping form.",
+    "source_id": "SL-005",
+    "locator": "XI, c22.36, plate XLV items 13–14",
+    "record_id": "INDIGENOUS-008",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "HIS-COLLECTION-MATERIAL",
+    "category": "classification",
+    "path": "expert_system/rules/classification/rules.clp",
+    "conditions": [
+      "(profile-query (term \"siyadoris collection\"))",
+      "(passage (id \"HISTORICAL-007\") (statement ?passage))"
+    ],
+    "conclusion": "A shared collection is insufficient to assign a crucible-steel identity to its tools.",
+    "explanation": "A shared collection is insufficient to assign a crucible-steel identity to its tools.",
+    "source_id": "SL-004",
+    "locator": "p. 41, Discussion of the tools",
+    "record_id": "HISTORICAL-007",
+    "applicability": "Historical catalogue interpretation only; a term alone cannot authenticate a specimen."
+  },
+  {
+    "id": "DIA-PLASTIC-BEHAVIOUR",
+    "category": "diagnosis",
+    "path": "expert_system/rules/diagnosis/rules.clp",
+    "conditions": [
+      "(supporting-evidence (code \"permanent_set\") (rule ?basis))"
+    ],
+    "conclusion": "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.",
+    "explanation": "The reported residual shape is consistent with plastic deformation. The load and material cause remain unresolved.",
+    "source_id": "SCI-003",
+    "locator": "12.4 Elasticity and Plasticity",
+    "record_id": null,
+    "applicability": "Requires existing observations after unloading. No loading test or alloy inference."
+  },
+  {
+    "id": "ACQ-SAME-DIFFERENTIATOR",
+    "category": "acquisition",
+    "path": "expert_system/rules/acquisition/rules.clp",
+    "conditions": [
+      "(field (key \"same_differentiator\") (value \"present\"))"
+    ],
+    "conclusion": "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.",
+    "explanation": "Describe an observation that could distinguish the alternatives; the two supplied descriptions are identical.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Deterministic text comparison or marker only; human interpretation required."
+  },
+  {
+    "id": "ACQ-CAUSAL-WORDING",
+    "category": "acquisition",
+    "path": "expert_system/rules/acquisition/rules.clp",
+    "conditions": [
+      "(field (key \"causal_wording\") (value \"present\"))"
+    ],
+    "conclusion": "Supply independent evidence for the causal attribution or qualify the statement.",
+    "explanation": "Supply independent evidence for the causal attribution or qualify the statement.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Deterministic text comparison or marker only; human interpretation required."
+  },
+  {
+    "id": "ACQ-NARRATIVE-EXCEPTION",
+    "category": "acquisition",
+    "path": "expert_system/rules/acquisition/rules.clp",
+    "conditions": [
+      "(field (key \"narrative_exception\") (value \"present\"))"
+    ],
+    "conclusion": "Translate the stated exception into an observable unless predicate or narrow the proposed rule.",
+    "explanation": "Translate the stated exception into an observable unless predicate or narrow the proposed rule.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Deterministic text comparison or marker only; human interpretation required."
+  },
+  {
+    "id": "VAL-DUPLICATE",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (extent \"equal\") (spelling \"same\") (proposed ?a) (existing ?a) (other ?id))"
+    ],
+    "conclusion": "The explicit conditions, exceptions and action duplicate an active production.",
+    "explanation": "The explicit conditions, exceptions and action duplicate an active production.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-EQUIVALENT",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (extent \"equal\") (spelling \"different\") (proposed ?a) (existing ?a) (other ?id))"
+    ],
+    "conclusion": "Different predicate encodings express the same requirement and action.",
+    "explanation": "Different predicate encodings express the same requirement and action.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-COMPATIBLE",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (extent \"equal\") (proposed ?a) (existing ?b&~?a) (other ?id))",
+      "(test (not (or (and (eq ?a \"identity_documented\") (eq ?b \"identity_unresolved\")) (and (eq ?a \"identity_unresolved\") (eq ?b \"identity_documented\")))))"
+    ],
+    "conclusion": "The same evidence can support these complementary requests. Review their combined usefulness.",
+    "explanation": "The same evidence can support these complementary requests. Review their combined usefulness.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-OVERLAP",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (extent \"intersection\") (other ?id))"
+    ],
+    "conclusion": "Both productions can match some cases. Inspect the shared conditions.",
+    "explanation": "Both productions can match some cases. Inspect the shared conditions.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-SUBSUMPTION",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (extent ?e&\"narrower\"|\"broader\") (other ?id))"
+    ],
+    "conclusion": "One predicate set contains the other. Check whether the narrower rule adds information.",
+    "explanation": "One predicate set contains the other. Check whether the narrower rule adds information.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-CONTRADICTION",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(relationship (proposed ?a) (existing ?b) (other ?id))",
+      "(test (or (and (eq ?a \"identity_documented\") (eq ?b \"identity_unresolved\")) (and (eq ?a \"identity_unresolved\") (eq ?b \"identity_documented\"))))"
+    ],
+    "conclusion": "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.",
+    "explanation": "Overlapping applicability yields mutually exclusive identity-evidence classes. Resolve this conflict.",
+    "source_id": "SYS-001",
+    "locator": "KO14 elicitation and assessment policy",
+    "record_id": null,
+    "applicability": "Finite equality predicates within the same tool and scope."
+  },
+  {
+    "id": "VAL-IDENTITY-BASIS",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(field (key \"identity_basis\") (value \"present\"))"
+    ],
+    "conclusion": "Which report establishes the claimed availability of a material record?",
+    "source_id": "SYS-001",
+    "explanation": "Which report establishes the claimed availability of a material record?"
+  },
+  {
+    "id": "VAL-PASSAGE-MISMATCH",
+    "category": "validation",
+    "path": "expert_system/rules/validation/rules.clp",
+    "conditions": [
+      "(field (key \"passage_mismatch\") (value \"present\"))"
+    ],
+    "conclusion": "Cite the approved passage or register the other passage for separate review.",
+    "source_id": "SYS-001",
+    "explanation": "Cite the approved passage or register the other passage for separate review."
   }
 ]

@@ -130,5 +130,49 @@
     "explanation": "Available for contextual reference within the recorded scope.",
     "rule_id": null,
     "path": null
+  },
+  {
+    "id": "HISTORICAL-007",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The examined tools differed in material evidence from the crucible ingot in the same collection.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-004",
+    "section": "p. 41, Discussion of the tools",
+    "evidence": "The examined tools differed in material evidence from the crucible ingot in the same collection.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
+  },
+  {
+    "id": "HISTORICAL-008",
+    "category": "historical",
+    "domain": "Sri Lankan hand implement assessment",
+    "conditions": [],
+    "conclusion": "The authors distinguish remembered use of sand from a proposed lining for which direct evidence was lacking.",
+    "alternatives": [],
+    "constraints": [
+      "Source-specific historical context"
+    ],
+    "exceptions": [],
+    "source_id": "SL-002",
+    "section": "p. 122, discussion of the basal chamber",
+    "evidence": "The authors distinguish remembered use of sand from a proposed lining for which direct evidence was lacking.",
+    "knowledge_type": "documented fact",
+    "evidence_status": "source-verified",
+    "review_status": "pending-review",
+    "version": 2,
+    "explanation": "Available for contextual reference within the recorded scope.",
+    "rule_id": null,
+    "path": null
   }
 ]
