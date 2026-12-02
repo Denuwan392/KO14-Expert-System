@@ -1929,3 +1929,1239 @@ Test: `backend/tests/rules/test_coverage.py::test_every_production_fires`
     (text "Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.")
     (evidence "tool=hoe" "DIA-WEAR-001" "same_tool_reference=no" "SCIENTIFIC-004") (priority 19))))
 ```
+
+
+<!-- phase3-generated -->
+## Phase 3 technical productions
+
+63 technical and acquisition productions. Original 82 productions retain their existing catalog.
+
+### MAT-IDENTITY-GAP
+
+Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.
+
+Source SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-IDENTITY-GAP
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "documentation") (value "no"))
+  =>
+  (assert (hypothesis (code "identity_unresolved") (text "Appearance and recycled origin do not establish a steel grade. Seek a specimen-linked composition report.") (rule "MAT-IDENTITY-GAP") (evidence "(technical-input (key \"documentation\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### MAT-COMPOSITION-LINK
+
+A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.
+
+Source SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-COMPOSITION-LINK
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "composition") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "composition_evidence") (text "A specimen-linked composition report can support compositional interpretation. Grade equivalence still requires a named specification.") (rule "MAT-COMPOSITION-LINK") (evidence "(technical-input (key \"composition\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### MAT-CONFLICT
+
+Reconcile specimen identifiers, sampling location and report dates before using conflicting records.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-CONFLICT
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "conflicting_records") (value "yes"))
+  =>
+  (assert (recommendation (code "reconcile_records") (text "Reconcile specimen identifiers, sampling location and report dates before using conflicting records.") (rule "MAT-CONFLICT") (evidence "(technical-input (key \"conflicting_records\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### IND-SOURCE-GAP
+
+The claim remains unverified. Record the statement without promoting it to executable engineering guidance.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-SOURCE-GAP
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "published_source") (value "no"))
+  =>
+  (assert (hypothesis (code "unverified_claim") (text "The claim remains unverified. Record the statement without promoting it to executable engineering guidance.") (rule "IND-SOURCE-GAP") (evidence "(technical-input (key \"published_source\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### IND-HISTORICAL-SCOPE
+
+The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.
+
+Source SL-002. p. 122, discussion of basal chamber; original issue 2009. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-HISTORICAL-SCOPE
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "published_source") (value "yes"))
+  (technical-input (key "historical_context") (value "yes"))
+  (technical-input (key "locality") (value "yes"))
+  =>
+  (assert (classification-result (code "documented_context") (text "The report supplies a source, time and locality. Interpretation remains bounded to that evidence; contemporary practice requires separate evidence.") (rule "IND-HISTORICAL-SCOPE") (evidence "(technical-input (key \"published_source\") (value \"yes\"))" "(technical-input (key \"historical_context\") (value \"yes\"))" "(technical-input (key \"locality\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### IND-OIL-CLAIM
+
+Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-OIL-CLAIM
+  (declare (salience 20))
+  (investigation (task "indigenous"))
+  (technical-input (key "oil_claim") (value "yes"))
+  =>
+  (assert (recommendation (code "oil_research_question") (text "Treat coconut-oil superiority or uniquely Sri Lankan origin as an open research question. Record the passage, treatment context and comparative evidence.") (rule "IND-OIL-CLAIM") (evidence "(technical-input (key \"oil_claim\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### HT-CONTEXT
+
+Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.
+
+Source SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools. File backend/expert_system/technical/thermal.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule HT-CONTEXT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "thermal_history") (value "yes"))
+  (technical-input (key "microstructure") (value "yes"))
+  =>
+  (assert (hypothesis (code "thermal_interpretation") (text "Recorded history and metallography permit a contextual comparison of treatment outcomes. They do not supply a processing schedule.") (rule "HT-CONTEXT") (evidence "(technical-input (key \"thermal_history\") (value \"yes\"))" "(technical-input (key \"microstructure\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### HT-HARDNESS-LIMIT
+
+Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.
+
+Source SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools. File backend/expert_system/technical/thermal.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule HT-HARDNESS-LIMIT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "hardness") (value "yes"))
+  (technical-input (key "toughness") (value "no"))
+  =>
+  (assert (recommendation (code "toughness_unmeasured") (text "Hardness evidence alone does not establish toughness. The studied chisel tips and shanks had different structures and fracture evidence.") (rule "HT-HARDNESS-LIMIT") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"toughness\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### TST-SCALE-LIMIT
+
+Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.
+
+Source SCI-004. §2.3–2.4; §3.4.11, printed p.36. File backend/expert_system/technical/testing.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule TST-SCALE-LIMIT
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (technical-input (key "same_scale") (value "no"))
+  =>
+  (assert (recommendation (code "incompatible_comparison") (text "Different hardness scales or test conditions cannot be directly ranked. Conversion requires a demonstrated material-specific basis.") (rule "TST-SCALE-LIMIT") (evidence "(technical-input (key \"same_scale\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### TST-HARDNESS-SCOPE
+
+The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.
+
+Source SCI-004. §2.3–2.4; §3.4.11, printed p.36. File backend/expert_system/technical/testing.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule TST-HARDNESS-SCOPE
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (technical-input (key "hardness") (value "yes"))
+  (technical-input (key "method") (value "yes"))
+  (technical-input (key "scale") (value "yes"))
+  =>
+  (assert (hypothesis (code "identified_measurement") (text "The report identifies a hardness method and scale. Hardness characterizes indentation response; overall quality needs component requirements.") (rule "TST-HARDNESS-SCOPE") (evidence "(technical-input (key \"hardness\") (value \"yes\"))" "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"scale\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### TST-PROVENANCE
+
+The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.
+
+Source SCI-004. §2.3–2.4; §3.4.11, printed p.36. File backend/expert_system/technical/testing.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule TST-PROVENANCE
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (hypothesis (code "identified_measurement"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (classification-result (code "traceable_measurement") (text "The reported hardness result has method, scale and specimen linkage. Review uncertainty and sampling before acceptance.") (rule "TST-PROVENANCE") (evidence "(hypothesis (code \"identified_measurement\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### QLT-SPEC-GAP
+
+No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-SPEC-GAP
+  (declare (salience 20))
+  (investigation (task "quality"))
+  (technical-input (key "specification") (value "no"))
+  =>
+  (assert (recommendation (code "acceptance_unresolved") (text "No applicable documented acceptance criterion was supplied. A measured value alone cannot determine conformance.") (rule "QLT-SPEC-GAP") (evidence "(technical-input (key \"specification\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### QLT-COMPARISON-READY
+
+The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-COMPARISON-READY
+  (declare (salience 20))
+  (investigation (task "quality"))
+  (technical-input (key "method") (value "yes"))
+  (technical-input (key "specification") (value "yes"))
+  (technical-input (key "same_scale") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "comparison_documented") (text "The reported documentation supports reviewing this result against its named requirement. Numerical acceptance remains pending the actual value, limit and decision rule.") (rule "QLT-COMPARISON-READY") (evidence "(technical-input (key \"method\") (value \"yes\"))" "(technical-input (key \"specification\") (value \"yes\"))" "(technical-input (key \"same_scale\") (value \"yes\"))" "(technical-input (key \"provenance\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### SUR-ROUGHNESS
+
+A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.
+
+Source SCI-005. Appendix A pp.1–3, Measurement Conditions and Sources of Uncertainty; Table 1. File backend/expert_system/technical/surface.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-ROUGHNESS
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "roughness_parameter") (value "yes"))
+  =>
+  (assert (hypothesis (code "roughness_defined") (text "A roughness report needs the named parameter, units and measurement conditions. Ra and Rq describe different quantities.") (rule "SUR-ROUGHNESS") (evidence "(technical-input (key \"roughness_parameter\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### SUR-CORROSION
+
+Electrochemical surface deterioration remains possible; examine exposure and material evidence.
+
+Source SCI-002. 17.6 Corrosion. File backend/expert_system/technical/surface.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-CORROSION
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "corrosion") (value "yes"))
+  =>
+  (assert (hypothesis (code "corrosion_possible") (text "Electrochemical surface deterioration remains possible; examine exposure and material evidence.") (rule "SUR-CORROSION") (evidence "(technical-input (key \"corrosion\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### SUR-ABRASION
+
+Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/surface.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-ABRASION
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (technical-input (key "abrasion") (value "yes"))
+  =>
+  (assert (hypothesis (code "abrasion_possible") (text "Reported abrasion is a surface-loss observation; distinguish it from corrosion using inspection and exposure records.") (rule "SUR-ABRASION") (evidence "(technical-input (key \"abrasion\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### SUR-DIFFERENTIATE
+
+Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/surface.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule SUR-DIFFERENTIATE
+  (declare (salience 20))
+  (investigation (task "surface"))
+  (hypothesis (code "corrosion_possible"))
+  (hypothesis (code "abrasion_possible"))
+  =>
+  (assert (recommendation (code "surface_differentiation") (text "Both explanations remain possible. Request mapped surface images, exposure history and an inspection record before attributing a mechanism.") (rule "SUR-DIFFERENTIATE") (evidence "(hypothesis (code \"corrosion_possible\"))" "(hypothesis (code \"abrasion_possible\"))") (state "possible") (priority 20))))
+```
+
+### FAIL-CRACK
+
+The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/failure.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule FAIL-CRACK
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (technical-input (key "crack") (value "yes"))
+  =>
+  (assert (hypothesis (code "crack_symptom") (text "The reported crack is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-CRACK") (evidence "(technical-input (key \"crack\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### FAIL-DEFORMATION
+
+The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/failure.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule FAIL-DEFORMATION
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (technical-input (key "deformation") (value "yes"))
+  =>
+  (assert (hypothesis (code "deformation_symptom") (text "The reported deformation is a symptom. Manufacturing, service history and material evidence must be distinguished before assigning a cause.") (rule "FAIL-DEFORMATION") (evidence "(technical-input (key \"deformation\") (value \"yes\"))") (state "possible") (priority 20))))
+```
+
+### FAIL-CAUSE-GAP
+
+A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.
+
+Source SL-004. pp. 38, 41; Chisels and Wedge; Discussion of the tools. File backend/expert_system/technical/failure.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule FAIL-CAUSE-GAP
+  (declare (salience 20))
+  (investigation (task "failure"))
+  (hypothesis)
+  (technical-input (key "process_records") (value "no"))
+  =>
+  (assert (recommendation (code "cause_unresolved") (text "A reported defect does not establish a manufacturing cause. Request process records, prior inspection and specimen-linked metallography.") (rule "FAIL-CAUSE-GAP") (evidence "(hypothesis)" "(technical-input (key \"process_records\") (value \"no\"))") (state "possible") (priority 20))))
+```
+
+### QLT-INTERVAL-INCOMPATIBLE
+
+The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-INTERVAL-INCOMPATIBLE
+  (declare (salience 10))
+  (comparison (comparable "no"))
+  =>
+  (assert (classification-result (code "incompatible") (rule "QLT-INTERVAL-INCOMPATIBLE") (text "The recorded parameter, method, unit or conditions differ. Direct acceptance comparison is unavailable.") (state "insufficient evidence") (priority 10))))
+```
+
+### QLT-INTERVAL-WITHIN
+
+The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-INTERVAL-WITHIN
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (and (>= ?lo ?a) (<= ?hi ?b)))
+  =>
+  (assert (classification-result (code "within") (rule "QLT-INTERVAL-WITHIN") (text "The reported measurement interval lies within the supplied requirement bounds. This arithmetic result depends on the applicability of the cited specification and uncertainty statement.") (state "supported") (priority 10))))
+```
+
+### QLT-INTERVAL-OUTSIDE
+
+The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-INTERVAL-OUTSIDE
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (or (< ?hi ?a) (> ?lo ?b)))
+  =>
+  (assert (classification-result (code "outside") (rule "QLT-INTERVAL-OUTSIDE") (text "The reported measurement interval lies outside the supplied requirement bounds. Review the report and decision rule before any disposition.") (state "supported") (priority 10))))
+```
+
+### QLT-INTERVAL-OVERLAP
+
+The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/quality.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QLT-INTERVAL-OVERLAP
+  (declare (salience 10))
+  (comparison (comparable "yes") (low ?lo) (high ?hi) (minimum ?a) (maximum ?b))
+  (test (and (>= ?hi ?a) (<= ?lo ?b) (or (< ?lo ?a) (> ?hi ?b))))
+  =>
+  (assert (classification-result (code "overlap") (rule "QLT-INTERVAL-OVERLAP") (text "The reported uncertainty interval crosses a supplied acceptance boundary. The evidence does not settle conformance under this interval comparison.") (state "insufficient evidence") (priority 10))))
+```
+
+### IND-TERM-YAKEDE
+
+The recorded glossary uses yakede for iron.
+
+Source SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-TERM-YAKEDE
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "yakede"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary uses yakede for iron.") (rule "IND-TERM-YAKEDE") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### IND-TERM-YAMANNO
+
+The recorded glossary uses yamanno for iron smelters.
+
+Source SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-TERM-YAMANNO
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "yamanno"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary uses yamanno for iron smelters.") (rule "IND-TERM-YAMANNO") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### IND-TERM-PANA-POVANAWA
+
+The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.
+
+Source SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-TERM-PANA-POVANAWA
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "pana povanawa"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary glosses pana povanawa as quenching. This historical translation supplies no treatment parameters.") (rule "IND-TERM-PANA-POVANAWA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### IND-TERM-THALIMANA
+
+The recorded glossary identifies thalimana as foot bellows used in iron production.
+
+Source SL-001. Ch. 7 figs. 7-9, 7-14; Appendices A and B. File backend/expert_system/technical/indigenous.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule IND-TERM-THALIMANA
+  (declare (salience 25))
+  (investigation (task "indigenous"))
+  (technical-term (value "thalimana"))
+  =>
+  (assert (classification-result (code "documented_term") (text "The recorded glossary identifies thalimana as foot bellows used in iron production.") (rule "IND-TERM-THALIMANA") (state "supported") (evidence "SL-001 Appendix A, pp.337-338") (priority 25))))
+```
+
+### VAL-TECHNICAL-CONFLICT
+
+Inconsistent reports need clarification.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/testing.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule VAL-TECHNICAL-CONFLICT
+  (declare (salience 90))
+  (investigation)
+  (technical-input (key ?key) (value "conflicting"))
+  =>
+  (assert (question (code ?key) (rule "VAL-TECHNICAL-CONFLICT")
+    (text "Reconcile the conflicting reports for this evidence field before interpreting it.")
+    (evidence ?key) (priority 90))))
+
+```
+
+### MAT-PROPERTY-REQUIREMENTS
+
+The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.
+
+Source SCI-008. Surface hardening discussion, paragraph beginning There are some applications. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-PROPERTY-REQUIREMENTS
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "surface_hardness_required") (value "yes"))
+  (technical-input (key "core_toughness_required") (value "yes"))
+  =>
+  (assert (hypothesis (code "separate_property_requirements") (text "The requirements distinguish surface hardness from core toughness. A single hardness result cannot establish both.") (rule "MAT-PROPERTY-REQUIREMENTS") (state "possible") (priority 20))))
+```
+
+### MAT-SELECTION-EVIDENCE
+
+Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-SELECTION-EVIDENCE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "separate_property_requirements"))
+  (technical-input (key "composition") (value "no"))
+  =>
+  (assert (recommendation (code "mat_selection_evidence") (text "Request a specimen-linked composition and separate surface/core test evidence before selecting a material or treatment route.") (rule "MAT-SELECTION-EVIDENCE") (state "possible") (priority 20))))
+```
+
+### HT-MARTENSITIC-CONTEXT
+
+A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.
+
+Source SCI-006. Introduction; secondary hardening and temper embrittlement discussions. File backend/expert_system/technical/thermal.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule HT-MARTENSITIC-CONTEXT
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (technical-input (key "martensite_reported") (value "yes"))
+  =>
+  (assert (hypothesis (code "martensitic_context") (text "A reported martensitic structure provides a microstructural context for interpreting tempering effects. Property changes depend on alloy and processing history.") (rule "HT-MARTENSITIC-CONTEXT") (state "possible") (priority 20))))
+```
+
+### HT-TEMPERING-EFFECTS
+
+Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.
+
+Source SCI-006. Introduction; secondary hardening and temper embrittlement discussions. File backend/expert_system/technical/thermal.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule HT-TEMPERING-EFFECTS
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (hypothesis (code "martensitic_context"))
+  (technical-input (key "tempering_recorded") (value "yes"))
+  =>
+  (assert (hypothesis (code "tempering_context") (text "Tempering can alter carbides and the defect structure. Hardness and toughness outcomes require measured evidence; a universal improvement cannot be assumed.") (rule "HT-TEMPERING-EFFECTS") (state "possible") (priority 20))))
+```
+
+### HT-ALLOY-EVIDENCE
+
+Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.
+
+Source SCI-006. Introduction; secondary hardening and temper embrittlement discussions. File backend/expert_system/technical/thermal.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule HT-ALLOY-EVIDENCE
+  (declare (salience 20))
+  (investigation (task "thermal"))
+  (hypothesis (code "tempering_context"))
+  (technical-input (key "alloy_identity_known") (value "no"))
+  =>
+  (assert (recommendation (code "ht_alloy_evidence") (text "Obtain alloy identity and before/after test records before transferring a documented tempering outcome to this specimen.") (rule "HT-ALLOY-EVIDENCE") (state "possible") (priority 20))))
+```
+
+### TST-TENSILE-DEFINITION
+
+The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.
+
+Source SCI-007. Overview p.1; definitions pp.3–4. File backend/expert_system/technical/testing.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule TST-TENSILE-DEFINITION
+  (declare (salience 20))
+  (investigation (task "testing"))
+  (test-report (parameter "tensile_strength"))
+  =>
+  (assert (classification-result (code "tensile_quantity") (text "The supplied result is a tensile-strength quantity. Check that the report identifies maximum engineering stress and distinguishes it from yield stress or true stress.") (rule "TST-TENSILE-DEFINITION") (state "possible") (priority 20))))
+```
+
+### MAT-CAST-IRON-CONTEXT
+
+The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.
+
+Source SCI-009. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-CAST-IRON-CONTEXT
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (technical-input (key "cast_iron_documented") (value "yes"))
+  (technical-input (key "composition") (value "yes"))
+  (technical-input (key "provenance") (value "yes"))
+  =>
+  (assert (hypothesis (code "cast_iron_context") (rule "MAT-CAST-IRON-CONTEXT") (text "The report supplies a cast-iron family context, composition and specimen linkage. Graphite morphology can differentiate candidate subtypes.") (state "possible") (priority 20))))
+```
+
+### QST-GRAPHITE_FLAKES_REPORTED
+
+Graphite flakes reported in metallography?
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QST-GRAPHITE_FLAKES_REPORTED
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "unknown"))
+  =>
+  (assert (question (code "graphite_flakes_reported") (rule "QST-GRAPHITE_FLAKES_REPORTED") (text "Graphite flakes reported in metallography?") (state "possible") (priority 20))))
+```
+
+### QST-GRAPHITE_SPHEROIDS_REPORTED
+
+Graphite spheroids reported in metallography?
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QST-GRAPHITE_SPHEROIDS_REPORTED
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_spheroids_reported") (value "unknown"))
+  =>
+  (assert (question (code "graphite_spheroids_reported") (rule "QST-GRAPHITE_SPHEROIDS_REPORTED") (text "Graphite spheroids reported in metallography?") (state "possible") (priority 20))))
+```
+
+### MAT-GREY_IRON_CANDIDATE
+
+The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.
+
+Source SCI-009. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-GREY_IRON_CANDIDATE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "yes"))
+  (technical-input (key "graphite_spheroids_reported") (value "no"))
+  =>
+  (assert (hypothesis (code "grey_iron_candidate") (rule "MAT-GREY_IRON_CANDIDATE") (text "The reported flake graphite morphology is consistent with a grey-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))
+```
+
+### MAT-NODULAR_IRON_CANDIDATE
+
+The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.
+
+Source SCI-009. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-NODULAR_IRON_CANDIDATE
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_spheroids_reported") (value "yes"))
+  (technical-input (key "graphite_flakes_reported") (value "no"))
+  =>
+  (assert (hypothesis (code "nodular_iron_candidate") (rule "MAT-NODULAR_IRON_CANDIDATE") (text "The reported spheroidal graphite morphology is consistent with a nodular-iron candidate. Matrix and full composition still require review.") (state "possible") (priority 20))))
+```
+
+### MAT-FLAKE-TOUGHNESS
+
+Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.
+
+Source SCI-009. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-FLAKE-TOUGHNESS
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "grey_iron_candidate"))
+  =>
+  (assert (recommendation (code "morphology_toughness_limit") (rule "MAT-FLAKE-TOUGHNESS") (text "Graphite flakes can concentrate stress. A family interpretation alone does not establish suitability where toughness is required; request the applicable toughness evidence.") (state "possible") (priority 20))))
+```
+
+### MAT-MIXED-MORPHOLOGY
+
+Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/materials.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule MAT-MIXED-MORPHOLOGY
+  (declare (salience 20))
+  (investigation (task "materials"))
+  (hypothesis (code "cast_iron_context"))
+  (technical-input (key "graphite_flakes_reported") (value "yes"))
+  (technical-input (key "graphite_spheroids_reported") (value "yes"))
+  =>
+  (assert (recommendation (code "morphology_review") (rule "MAT-MIXED-MORPHOLOGY") (text "Both graphite forms were reported. Inspect sample locations and micrographs before assigning a single subtype.") (state "possible") (priority 20))))
+```
+
+### QST-TASK-EVIDENCE
+
+A shared metarule selects prompts from explicit task facts.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/questioning.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule QST-TASK-EVIDENCE
+  (declare (salience 50))
+  (investigation (task ?task))
+  (technical-question (task ?task) (key ?key) (text ?text))
+  (technical-input (key ?key) (value "unknown"))
+  =>
+  (assert (question (code ?key) (rule "QST-TASK-EVIDENCE") (text ?text)
+    (evidence ?key) (state "insufficient evidence") (priority 50))))
+
+```
+
+### ACQ-MATERIALS-MATERIAL_IDENTITY
+
+Provide documented material identity for this materials knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-MATERIALS-MATERIAL_IDENTITY
+  (declare (salience 45))
+  (field (key "domain-module") (value "materials"))
+  (field (key "technical-material_identity") (value "missing"))
+  =>
+  (assert (validation-finding (code "material_identity") (text "Provide documented material identity for this materials knowledge claim.") (rule "ACQ-MATERIALS-MATERIAL_IDENTITY") (priority 45))))
+```
+
+### ACQ-MATERIALS-CLAIM_EVIDENCE
+
+Provide documented claim evidence for this materials knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-MATERIALS-CLAIM_EVIDENCE
+  (declare (salience 45))
+  (field (key "domain-module") (value "materials"))
+  (field (key "technical-claim_evidence") (value "missing"))
+  =>
+  (assert (validation-finding (code "claim_evidence") (text "Provide documented claim evidence for this materials knowledge claim.") (rule "ACQ-MATERIALS-CLAIM_EVIDENCE") (priority 45))))
+```
+
+### ACQ-INDIGENOUS-PERIOD
+
+Provide documented period for this indigenous knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-INDIGENOUS-PERIOD
+  (declare (salience 45))
+  (field (key "domain-module") (value "indigenous"))
+  (field (key "technical-period") (value "missing"))
+  =>
+  (assert (validation-finding (code "period") (text "Provide documented period for this indigenous knowledge claim.") (rule "ACQ-INDIGENOUS-PERIOD") (priority 45))))
+```
+
+### ACQ-INDIGENOUS-LOCALITY
+
+Provide documented locality for this indigenous knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-INDIGENOUS-LOCALITY
+  (declare (salience 45))
+  (field (key "domain-module") (value "indigenous"))
+  (field (key "technical-locality") (value "missing"))
+  =>
+  (assert (validation-finding (code "locality") (text "Provide documented locality for this indigenous knowledge claim.") (rule "ACQ-INDIGENOUS-LOCALITY") (priority 45))))
+```
+
+### ACQ-INDIGENOUS-CLAIM_EVIDENCE
+
+Provide documented claim evidence for this indigenous knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-INDIGENOUS-CLAIM_EVIDENCE
+  (declare (salience 45))
+  (field (key "domain-module") (value "indigenous"))
+  (field (key "technical-claim_evidence") (value "missing"))
+  =>
+  (assert (validation-finding (code "claim_evidence") (text "Provide documented claim evidence for this indigenous knowledge claim.") (rule "ACQ-INDIGENOUS-CLAIM_EVIDENCE") (priority 45))))
+```
+
+### ACQ-THERMAL-MATERIAL_IDENTITY
+
+Provide documented material identity for this thermal knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-THERMAL-MATERIAL_IDENTITY
+  (declare (salience 45))
+  (field (key "domain-module") (value "thermal"))
+  (field (key "technical-material_identity") (value "missing"))
+  =>
+  (assert (validation-finding (code "material_identity") (text "Provide documented material identity for this thermal knowledge claim.") (rule "ACQ-THERMAL-MATERIAL_IDENTITY") (priority 45))))
+```
+
+### ACQ-THERMAL-PROPERTY
+
+Provide documented property for this thermal knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-THERMAL-PROPERTY
+  (declare (salience 45))
+  (field (key "domain-module") (value "thermal"))
+  (field (key "technical-property") (value "missing"))
+  =>
+  (assert (validation-finding (code "property") (text "Provide documented property for this thermal knowledge claim.") (rule "ACQ-THERMAL-PROPERTY") (priority 45))))
+```
+
+### ACQ-THERMAL-CLAIM_EVIDENCE
+
+Provide documented claim evidence for this thermal knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-THERMAL-CLAIM_EVIDENCE
+  (declare (salience 45))
+  (field (key "domain-module") (value "thermal"))
+  (field (key "technical-claim_evidence") (value "missing"))
+  =>
+  (assert (validation-finding (code "claim_evidence") (text "Provide documented claim evidence for this thermal knowledge claim.") (rule "ACQ-THERMAL-CLAIM_EVIDENCE") (priority 45))))
+```
+
+### ACQ-TESTING-METHOD
+
+Provide documented method for this testing knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-TESTING-METHOD
+  (declare (salience 45))
+  (field (key "domain-module") (value "testing"))
+  (field (key "technical-method") (value "missing"))
+  =>
+  (assert (validation-finding (code "method") (text "Provide documented method for this testing knowledge claim.") (rule "ACQ-TESTING-METHOD") (priority 45))))
+```
+
+### ACQ-TESTING-UNIT
+
+Provide documented unit for this testing knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-TESTING-UNIT
+  (declare (salience 45))
+  (field (key "domain-module") (value "testing"))
+  (field (key "technical-unit") (value "missing"))
+  =>
+  (assert (validation-finding (code "unit") (text "Provide documented unit for this testing knowledge claim.") (rule "ACQ-TESTING-UNIT") (priority 45))))
+```
+
+### ACQ-TESTING-SPECIFICATION
+
+Provide documented specification for this testing knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-TESTING-SPECIFICATION
+  (declare (salience 45))
+  (field (key "domain-module") (value "testing"))
+  (field (key "technical-specification") (value "missing"))
+  =>
+  (assert (validation-finding (code "specification") (text "Provide documented specification for this testing knowledge claim.") (rule "ACQ-TESTING-SPECIFICATION") (priority 45))))
+```
+
+### ACQ-TESTING-CLAIM_EVIDENCE
+
+Provide documented claim evidence for this testing knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-TESTING-CLAIM_EVIDENCE
+  (declare (salience 45))
+  (field (key "domain-module") (value "testing"))
+  (field (key "technical-claim_evidence") (value "missing"))
+  =>
+  (assert (validation-finding (code "claim_evidence") (text "Provide documented claim evidence for this testing knowledge claim.") (rule "ACQ-TESTING-CLAIM_EVIDENCE") (priority 45))))
+```
+
+### ACQ-SURFACE-METHOD
+
+Provide documented method for this surface knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-SURFACE-METHOD
+  (declare (salience 45))
+  (field (key "domain-module") (value "surface"))
+  (field (key "technical-method") (value "missing"))
+  =>
+  (assert (validation-finding (code "method") (text "Provide documented method for this surface knowledge claim.") (rule "ACQ-SURFACE-METHOD") (priority 45))))
+```
+
+### ACQ-SURFACE-UNIT
+
+Provide documented unit for this surface knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-SURFACE-UNIT
+  (declare (salience 45))
+  (field (key "domain-module") (value "surface"))
+  (field (key "technical-unit") (value "missing"))
+  =>
+  (assert (validation-finding (code "unit") (text "Provide documented unit for this surface knowledge claim.") (rule "ACQ-SURFACE-UNIT") (priority 45))))
+```
+
+### ACQ-SURFACE-SPECIFICATION
+
+Provide documented specification for this surface knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-SURFACE-SPECIFICATION
+  (declare (salience 45))
+  (field (key "domain-module") (value "surface"))
+  (field (key "technical-specification") (value "missing"))
+  =>
+  (assert (validation-finding (code "specification") (text "Provide documented specification for this surface knowledge claim.") (rule "ACQ-SURFACE-SPECIFICATION") (priority 45))))
+```
+
+### ACQ-FAILURE-MATERIAL_IDENTITY
+
+Provide documented material identity for this failure knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-FAILURE-MATERIAL_IDENTITY
+  (declare (salience 45))
+  (field (key "domain-module") (value "failure"))
+  (field (key "technical-material_identity") (value "missing"))
+  =>
+  (assert (validation-finding (code "material_identity") (text "Provide documented material identity for this failure knowledge claim.") (rule "ACQ-FAILURE-MATERIAL_IDENTITY") (priority 45))))
+```
+
+### ACQ-FAILURE-CLAIM_EVIDENCE
+
+Provide documented claim evidence for this failure knowledge claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule ACQ-FAILURE-CLAIM_EVIDENCE
+  (declare (salience 45))
+  (field (key "domain-module") (value "failure"))
+  (field (key "technical-claim_evidence") (value "missing"))
+  =>
+  (assert (validation-finding (code "claim_evidence") (text "Provide documented claim evidence for this failure knowledge claim.") (rule "ACQ-FAILURE-CLAIM_EVIDENCE") (priority 45))))
+```
+
+### VAL-TECH-METHOD-UNIT
+
+The declared method and unit are not a supported pair. Identify the method and unit from the original report.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule VAL-TECH-METHOD-UNIT
+  (declare (salience 70))
+  (field (key "technical-method") (value ?m))
+  (field (key "technical-unit") (value ?u))
+  (not (method-unit (method ?m) (unit ?u)))
+  =>
+  (assert (validation-finding (code "val-tech-method-unit") (rule "VAL-TECH-METHOD-UNIT") (text "The declared method and unit are not a supported pair. Identify the method and unit from the original report.") (priority 70))))
+```
+
+### VAL-TECH-HISTORICAL-SCOPE
+
+A historical observation needs an explicit applicability review before it supports a present engineering claim.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule VAL-TECH-HISTORICAL-SCOPE
+  (declare (salience 70))
+  (field (key "technical-period") (value "historical"))
+  (field (key "domain-module") (value ?m&~"indigenous"))
+  =>
+  (assert (validation-finding (code "val-tech-historical-scope") (rule "VAL-TECH-HISTORICAL-SCOPE") (text "A historical observation needs an explicit applicability review before it supports a present engineering claim.") (priority 70))))
+```
+
+### VAL-TECH-ORIGIN-CLAIM
+
+Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.
+
+Source SYS-001. docs/KADS_MODEL.md. File backend/expert_system/technical/acquisition.clp.
+
+Applicability is interpretation of existing reports for ordinary components. Independent expert validation remains pending.
+
+Test backend/tests/integration/test_technical.py. Native firing coverage includes this production.
+
+```clips
+(defrule VAL-TECH-ORIGIN-CLAIM
+  (declare (salience 70))
+  (field (key "statement") (value ?s))
+  (test (or (str-index "uniquely sri lankan" ?s) (str-index "superior" ?s)))
+  =>
+  (assert (validation-finding (code "val-tech-origin-claim") (rule "VAL-TECH-ORIGIN-CLAIM") (text "Provide comparative evidence for superiority or unique origin. These lexical markers trigger human review rather than proving the statement false.") (priority 70))))
+```

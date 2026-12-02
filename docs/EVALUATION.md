@@ -29,3 +29,11 @@ The individual exported CLIPS definitions were rebuilt in a native environment. 
 Phase 2 began with all 36 baseline tests passing. The expanded backend suite passes 59 tests, including all baseline scenarios and native production-firing coverage. Ruff and mypy are run with the same pinned environment. The frontend suite passed ten tests. No dependency changes were required.
 
 The new cases test historical classification, crop/size differentiation, mammoty handle alternatives, component questions, compatible actions, equivalent predicates, overlap, subsumption, seven source-use scopes, source rejection, classification publication and rollback, unknown deferral, answer revision and archived-release replay. All cases are synthetic. No practitioner accuracy or field reliability estimate is claimed. The CLI acquisition lifecycle is retained. Source approval documents eligibility and review history; independent domain validation remains open.
+
+## Phase 3 verification
+
+The complete backend suite passed 75 tests. The frontend suite passed 23 tests. Ruff, mypy across 27 application/script files, ESLint and the Vite production build passed. test_native_technical_coverage observed every technical interpretation/question production firing, including interval inside/outside/overlap and incomparable inputs. test_acquisition_modules observed every new module acquisition metarule firing. Existing tests continue to exercise legacy release replay, approval, version pinning and rollback.
+
+Headless Chrome exercised the six workspace synthetic examples against a temporary real backend, checked actual trace content and verified a 390px viewport for horizontal overflow. These checks establish software behavior on synthetic evidence. They provide no field accuracy or independent metallurgical validation. Existing upstream Starlette and Node test-runner warnings remain.
+
+The quality form was exercised in Chrome with the synthetic HRC interval case, and its investigation was restored after page reload. The manual case export includes 17 evidence scenarios plus numerical comparison.

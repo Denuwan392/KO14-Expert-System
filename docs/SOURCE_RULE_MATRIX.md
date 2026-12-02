@@ -86,3 +86,73 @@ Each row identifies the source claim or project policy used by an executable pro
 |QST-HANDLE-CURVE|SL-007|pp. 86–87, handle-profile paragraph around figs 4–5|INDIGENOUS-012|(consultation (tool "mammoty")), (observation (key "deformation") (value "yes")), (unknown (key "handle_curve")), (passage (id "INDIGENOUS-012"))|Is a curve visible in the handle itself (mita)?|Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.|tests/rules/test_coverage.py::test_every_production_fires|
 |QST-HOE-COMPARATOR|SL-009|Description of different hoe types used in the study, Table 1|SCIENTIFIC-004|(consultation (tool "hoe")), (hypothesis (code "profile_loss")), (unknown (key "same_tool_reference")), (passage (id "SCIENTIFIC-004"))|Is an earlier profile of this same hoe available for comparison?|Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.|tests/rules/test_coverage.py::test_every_production_fires|
 |DIA-COMPARISON-LIMIT|SL-009|Description of different hoe types used in the study, Table 1|SCIENTIFIC-004|(consultation (tool "hoe")), (hypothesis (code "profile_loss")), (observation (key "same_tool_reference") (value "no")), (passage (id "SCIENTIFIC-004"))|Studied hoe types differed in their original dimensions. Comparing different hoes cannot by itself establish how much this hoe has worn.|Evidence gathering only. Regional tool observations do not establish the original shape of this specimen.|tests/rules/test_coverage.py::test_every_production_fires|
+
+
+<!-- phase3-generated -->
+## Phase 3 source-to-rule matrix
+
+|Rule|Module|Source|Locator|File|Executable test|
+|---|---|---|---|---|---|
+|MAT-IDENTITY-GAP|materials|SL-004|pp. 38, 41; Chisels and Wedge; Discussion of the tools|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-COMPOSITION-LINK|materials|SL-004|pp. 38, 41; Chisels and Wedge; Discussion of the tools|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-CONFLICT|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-SOURCE-GAP|indigenous|SYS-001|docs/KADS_MODEL.md|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-HISTORICAL-SCOPE|indigenous|SL-002|p. 122, discussion of basal chamber; original issue 2009|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-OIL-CLAIM|indigenous|SYS-001|docs/KADS_MODEL.md|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|HT-CONTEXT|thermal|SL-004|pp. 38, 41; Chisels and Wedge; Discussion of the tools|expert_system/technical/thermal.clp|test_native_technical_coverage or test_acquisition_modules|
+|HT-HARDNESS-LIMIT|thermal|SL-004|pp. 38, 41; Chisels and Wedge; Discussion of the tools|expert_system/technical/thermal.clp|test_native_technical_coverage or test_acquisition_modules|
+|TST-SCALE-LIMIT|testing|SCI-004|§2.3–2.4; §3.4.11, printed p.36|expert_system/technical/testing.clp|test_native_technical_coverage or test_acquisition_modules|
+|TST-HARDNESS-SCOPE|testing|SCI-004|§2.3–2.4; §3.4.11, printed p.36|expert_system/technical/testing.clp|test_native_technical_coverage or test_acquisition_modules|
+|TST-PROVENANCE|testing|SCI-004|§2.3–2.4; §3.4.11, printed p.36|expert_system/technical/testing.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-SPEC-GAP|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-COMPARISON-READY|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-ROUGHNESS|surface|SCI-005|Appendix A pp.1–3, Measurement Conditions and Sources of Uncertainty; Table 1|expert_system/technical/surface.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-CORROSION|surface|SCI-002|17.6 Corrosion|expert_system/technical/surface.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-ABRASION|surface|SYS-001|docs/KADS_MODEL.md|expert_system/technical/surface.clp|test_native_technical_coverage or test_acquisition_modules|
+|SUR-DIFFERENTIATE|surface|SYS-001|docs/KADS_MODEL.md|expert_system/technical/surface.clp|test_native_technical_coverage or test_acquisition_modules|
+|FAIL-CRACK|failure|SYS-001|docs/KADS_MODEL.md|expert_system/technical/failure.clp|test_native_technical_coverage or test_acquisition_modules|
+|FAIL-DEFORMATION|failure|SYS-001|docs/KADS_MODEL.md|expert_system/technical/failure.clp|test_native_technical_coverage or test_acquisition_modules|
+|FAIL-CAUSE-GAP|failure|SL-004|pp. 38, 41; Chisels and Wedge; Discussion of the tools|expert_system/technical/failure.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-INTERVAL-INCOMPATIBLE|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-INTERVAL-WITHIN|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-INTERVAL-OUTSIDE|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|QLT-INTERVAL-OVERLAP|quality|SYS-001|docs/KADS_MODEL.md|expert_system/technical/quality.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-TERM-YAKEDE|indigenous|SL-001|Ch. 7 figs. 7-9, 7-14; Appendices A and B|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-TERM-YAMANNO|indigenous|SL-001|Ch. 7 figs. 7-9, 7-14; Appendices A and B|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-TERM-PANA-POVANAWA|indigenous|SL-001|Ch. 7 figs. 7-9, 7-14; Appendices A and B|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|IND-TERM-THALIMANA|indigenous|SL-001|Ch. 7 figs. 7-9, 7-14; Appendices A and B|expert_system/technical/indigenous.clp|test_native_technical_coverage or test_acquisition_modules|
+|VAL-TECHNICAL-CONFLICT|validation|SYS-001|docs/KADS_MODEL.md|expert_system/technical/testing.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-PROPERTY-REQUIREMENTS|materials|SCI-008|Surface hardening discussion, paragraph beginning There are some applications|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-SELECTION-EVIDENCE|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|HT-MARTENSITIC-CONTEXT|thermal|SCI-006|Introduction; secondary hardening and temper embrittlement discussions|expert_system/technical/thermal.clp|test_native_technical_coverage or test_acquisition_modules|
+|HT-TEMPERING-EFFECTS|thermal|SCI-006|Introduction; secondary hardening and temper embrittlement discussions|expert_system/technical/thermal.clp|test_native_technical_coverage or test_acquisition_modules|
+|HT-ALLOY-EVIDENCE|thermal|SCI-006|Introduction; secondary hardening and temper embrittlement discussions|expert_system/technical/thermal.clp|test_native_technical_coverage or test_acquisition_modules|
+|TST-TENSILE-DEFINITION|testing|SCI-007|Overview p.1; definitions pp.3–4|expert_system/technical/testing.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-CAST-IRON-CONTEXT|materials|SCI-009|Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|QST-GRAPHITE_FLAKES_REPORTED|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|QST-GRAPHITE_SPHEROIDS_REPORTED|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-GREY_IRON_CANDIDATE|materials|SCI-009|Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-NODULAR_IRON_CANDIDATE|materials|SCI-009|Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-FLAKE-TOUGHNESS|materials|SCI-009|Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|MAT-MIXED-MORPHOLOGY|materials|SYS-001|docs/KADS_MODEL.md|expert_system/technical/materials.clp|test_native_technical_coverage or test_acquisition_modules|
+|QST-TASK-EVIDENCE|questioning|SYS-001|docs/KADS_MODEL.md|expert_system/technical/questioning.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-MATERIALS-MATERIAL_IDENTITY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-MATERIALS-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-INDIGENOUS-PERIOD|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-INDIGENOUS-LOCALITY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-INDIGENOUS-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-THERMAL-MATERIAL_IDENTITY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-THERMAL-PROPERTY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-THERMAL-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-TESTING-METHOD|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-TESTING-UNIT|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-TESTING-SPECIFICATION|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-TESTING-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-SURFACE-METHOD|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-SURFACE-UNIT|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-SURFACE-SPECIFICATION|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-FAILURE-MATERIAL_IDENTITY|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|ACQ-FAILURE-CLAIM_EVIDENCE|acquisition|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|VAL-TECH-METHOD-UNIT|validation|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|VAL-TECH-HISTORICAL-SCOPE|validation|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|
+|VAL-TECH-ORIGIN-CLAIM|validation|SYS-001|docs/KADS_MODEL.md|expert_system/technical/acquisition.clp|test_native_technical_coverage or test_acquisition_modules|

@@ -25,3 +25,15 @@ flowchart LR
   ChangedProfileAlternative --> EarlierDatedEvidence
   EarlierDatedEvidence --> QualitativeUpdate
 ```
+
+
+<!-- phase3-generated -->
+## Technical task extension
+
+Domain types live in app/services/technical.py and expert_system/technical/templates.clp. The inference layer combines finite task facts, intermediate hypotheses and requirement comparison facts. The task layer exposes seven technical tasks plus the existing implement assessment and historical catalogue. The strategic layer uses BREADTH, explicit salience, deferral and the shared bounded firing adapter.
+
+```mermaid
+flowchart LR
+ Report --> TypedEvidence --> CLIPS --> IntermediateHypothesis --> DifferentiatingQuestion
+ CLIPS --> MeasurementInterval --> SuppliedRequirement --> QualifiedResult
+```

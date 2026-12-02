@@ -65,6 +65,10 @@ def export() -> None:
         json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
     )
 
+    from scripts.technical_docs import export_technical
+
+    export_technical()
+
 
 if __name__ == "__main__":
     export()

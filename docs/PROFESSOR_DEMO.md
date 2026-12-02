@@ -25,3 +25,7 @@ Synthetic Phase 2 demonstrations, from backend:
 3. Create a mammoty case with crack yes. QST-MAMMOTY-BLADE uses the documented component vocabulary. Answer blade_affected unknown twice. The prompt remains deferred.
 4. Use pytest tests/rules/test_phase2.py to inspect equivalent predicates, compatible requests, overlap and subsumption. Use tests/integration/test_phase2.py for source review, activation, pinned sessions and rollback.
 5. Run python -m scripts.cli demo for the original isolated acquisition lifecycle. All inputs in these exercises are synthetic.
+
+
+<!-- phase3-generated -->
+Open #/app/technical. Run the Materials synthetic example and inspect unresolved identity. Run the Surface example and open trace to observe two candidate interpretations followed by differentiation. Open Testing, choose Assess a documented quality requirement and expand Advanced: existing laboratory result and requirement. Enter the synthetic HRC example in MANUAL_TEST_CASES.md. Explore the Indigenous glossary term pana povanawa. Open Academic View to inspect native premises. Run pytest tests/integration/test_technical.py for all task and acquisition production coverage.

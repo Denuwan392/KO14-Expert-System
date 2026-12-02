@@ -47,3 +47,7 @@ Run `docker compose up --build` from the repository root. Compose binds the API 
 
 Run commands from `backend` so Python can import `app`. A 403 on review means the running server has no matching admin key. A 409 on submission means the acquisition questions need resolution or the draft already changed state. A SQLite open error commonly indicates a missing parent directory or insufficient filesystem permissions. If uv cannot locate a compatible interpreter, pass its full path after `--python`. A binary wheel or a supported local build toolchain is required for CLIPSPy. Keep the source tree and database together when archiving a project release.
 
+
+## Technical investigations
+
+Open the Expert Consultation workspace at #/app/technical for material evidence, indigenous technology, treatment records, laboratory results, surface evidence and failure investigation. Testing also offers documented quality comparison. The legacy implement and historical catalogue tools remain linked from that workspace. See docs/PHASE3_REPORT.md and docs/MANUAL_TEST_CASES.md for the implemented scope and synthetic acceptance cases.

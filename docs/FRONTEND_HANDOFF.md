@@ -30,3 +30,7 @@ The report orders summary, supported findings, alternatives, actions, observatio
 Print / Save PDF uses a white reading layout. The appendix checkbox includes native response detail. Readable text export contains the displayed report, with an optional original JSON appendix. JSON export preserves the original consultation. Source loading failure is labelled explicitly and leaves the report usable.
 
 Verification covers 22 frontend tests, ESLint and Vite build, plus 59 backend regressions. Native-backend browser checks exercise deformation, handle-profile change, corrosion, wear, historical classification and deferred unknown evidence. A 390px viewport was checked for horizontal overflow and PDF output was generated. No backend production changes were required.
+
+
+<!-- phase3-generated -->
+GET /api/v1/technical/tasks supplies task fields, source-linked records and labelled synthetic example inputs. POST /technical/consultations creates an investigation. GET by ID restores its original request and result. POST answers replaces the task request and preserves its version. Task/component changes are rejected. GET /technical/rules exports executable definitions. The technical-1 archive freezes productions. Fields and measurements are finite contracts documented in OpenAPI.

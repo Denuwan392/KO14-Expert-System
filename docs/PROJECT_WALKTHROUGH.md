@@ -68,3 +68,7 @@ The service-level regression failure test is in backend/tests/unit/test_service.
 ## Phase 2 enhancement
 
 Phase 2 files include domain/compiler.py (two constrained categories), inference/engine.py (predicate_extent, classify, load_passages and native premise capture), services/workflows.py (register_source, review_source and deferral), repositories/store.py (legacy version decoding), expert_system/releases/phase1.clp (archived shell), reasoning/source_uses.json (baseline reviewed source scopes), rules/classification/rules.clp (catalogue inference), tests/fixtures/phase2.py (synthetic evidence sets), tests/rules/test_phase2.py and tests/integration/test_phase2.py. tests/integration/test_legacy.py exercises preservation and replay. SOURCE_RULE_MATRIX.md maps all production conditions, sources, locators and tests.
+
+
+<!-- phase3-generated -->
+SCI-006 adds alloy-dependent tempering interpretation, SCI-007 adds tensile-quantity distinctions and SCI-008 distinguishes surface and core property requirements. New files include app/services/technical.py, expert_system/technical/*, the immutable releases/technical-1 snapshot, knowledge_base/materials, heat_treatment, testing, surface and failure_analysis, tests/integration/test_technical.py, scripts/technical_docs.py and frontend/src/features/technical/technicalPage.js. Legacy inference is reused through ClipsEngine.evaluate with an explicit source mapping. The new route is #/app/technical.

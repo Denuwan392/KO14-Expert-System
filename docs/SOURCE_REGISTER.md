@@ -109,3 +109,63 @@ https://www.harti.gov.lk/assets/pdf/publications/1/report_229.pdf
 Mohamed Gazzaly Mohamed Thariq, Koongodage Sayuri Ravi Hansika and Abdul Munaf Mohamed Irfeey. 2022. Full article/report body inspected. Description of different hoe types used in the study, Table 1, pp. 205–206.
 
 https://dspace.lib.seu.ac.lk/server/api/core/bitstreams/41c8d140-c2d7-4570-8b77-ba03540243e9/content
+
+## SCI-004 — Rockwell Hardness Measurement of Metallic Materials
+
+Samuel R. Low. 2001. Full guide inspected. §2.3–2.4; §3.4.11, printed p.36.
+
+https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-5.pdf
+
+## SCI-005 — Surface Roughness and Step Height Calibrations
+
+T. V. Vorburger and colleagues. 2014. Full nine-page calibration appendix inspected. Appendix A pp.1–3, Measurement Conditions and Sources of Uncertainty; Table 1.
+
+https://www.nist.gov/system/files/documents/pml/div683/grp02/nistsurfcalib.pdf
+
+## SL-010 — Cultural Materials Analysis Laboratory
+
+PGIAR University of Kelaniya. Year unverified. Institutional services content inspected. Structural and Morphological Analysis; Compositional Characterization.
+
+https://pgiar.kln.ac.lk/uniits-laboratory/cultural-materials-analysis-laboratory
+
+## SL-011 — Iron Technology in Sri Lanka
+
+Sudharshan Seneviratne. 1985. Metadata inspected; PDF inaccessible. No operational extraction.
+
+https://ir.lib.pdn.ac.lk/items/a28ff2c7-56c2-4f31-9c11-d045d039a952
+
+## SL-012 — Reading the archaeometallurgical findings of Yodhawewa site
+
+W.M.T.B. Wijepala, S.M. Young and H. Ishiga. 2022. Full text inspected. §3 Methods; discussion of artefact comparison.
+
+https://archive.cmb.ac.lk/bitstreams/c2cea67c-f490-48fa-a521-6a265ff620ad/download
+
+## SL-013 — National Instrument Database: Metal
+
+National Science Foundation Sri Lanka. Year unverified. Directory entries inspected. University of Peradeniya CROC Lab entry.
+
+https://nid.nsf.gov.lk/eproduct_metal
+
+## SCI-006 — Tempered Martensite
+
+H.K.D.H. Bhadeshia. Year unverified. Accessible technical content inspected; no full standards or handbook access claimed. Introduction; secondary hardening and temper embrittlement discussions.
+
+https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html
+
+## SCI-007 — Tensile Testing and Stress Strain Properties of Steel
+
+J.T. Germaine, MIT. 2004. Accessible technical content inspected; no full standards or handbook access claimed. Overview p.1; definitions pp.3–4.
+
+https://ocw.mit.edu/courses/1-103-civil-engineering-materials-laboratory-spring-2004/e9253657127a6630f10b61b392b1d2d9_lab_2.pdf
+
+## SCI-008 — Subject Guide: Heat Treating
+
+ASM International. Year unverified. Accessible technical content inspected; no full standards or handbook access claimed. Surface hardening discussion, paragraph beginning There are some applications.
+
+https://www.asminternational.org/wp-content/uploads/files_main/pdf/ASM%20Subject%20Guide_HeatTreating.pdf
+
+## SCI-009 — Cast Irons
+
+Miguel Angel Yescas-Gonzalez and H.K.D.H. Bhadeshia. Year unverified. Technical article body inspected. Introduction; Grey Cast Iron (Flake Graphite); Spheroidal Graphite Cast Iron.
+
+https://www.phase-trans.msm.cam.ac.uk/2001/adi/cast.iron.html
