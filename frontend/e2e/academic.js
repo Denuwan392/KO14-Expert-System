@@ -111,7 +111,7 @@ try {
   await page
     .getByRole("button", { name: "Revise evidence / Advanced", exact: true })
     .click();
-  await page.getByLabel("Abrasion", { exact: true }).selectOption("yes");
+  await page.getByLabel(/Abrasion/i).selectOption("yes");
   await expect(page.locator('[data-code="abrasion_possible"]').first()).toContainText(
     "Possible",
   );
@@ -205,7 +205,7 @@ try {
     .getByRole("button", { name: "Revise evidence / Advanced", exact: true })
     .click();
   await page
-    .getByLabel("Report linked to this specimen", { exact: true })
+    .getByLabel(/exact piece of metal|Report linked to this specimen/i)
     .selectOption("no");
   await page
     .locator('[data-code="request_inspection"]')

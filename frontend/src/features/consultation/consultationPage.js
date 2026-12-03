@@ -1,4 +1,11 @@
 import { store } from "@/app/store.js";
+import {
+  fieldLabel,
+  localizedLimitations,
+  localizedStoppingReason,
+  questionHelp,
+  questionText,
+} from "@/i18n/bilingual.js";
 import { formField, segmentedControl } from "@/components/forms/controls.js";
 import { refreshIcons } from "@/components/layout/icons.js";
 import { label, downloadText, assessmentSummary } from "@/utils/assessment.js";
@@ -158,9 +165,12 @@ export async function renderConsultationPage(container) {
               "Guided asks one discriminating question at a time; Advanced opens all domain inputs.",
             ),
             formField(
-              catalog.fields[firstKey],
+              fieldLabel(firstKey, catalog.fields[firstKey]),
               initial,
-              "Provide an initial report if available. Additional evidence is selected by the Expert System.",
+              text(
+                "Provide an initial report if available. Additional evidence is selected by the Expert System.",
+                "ඔබ සතුව මූලික තොරතුරක් ඇත්නම් ලබා දෙන්න. ඉතිරි ප්‍රශ්න පද්ධතිය මගින් තෝරා ගනී.",
+              ),
             ),
             selectedTask === "indigenous"
               ? formField(
@@ -405,12 +415,12 @@ export async function renderConsultationPage(container) {
         el("h3", { class: "font-display text-base font-medium" }, text("Current evidence", "පවතින සාක්ෂි")),
         ...(advanced ? item.fields : Object.keys(row.request.observations)).map((key) =>
           el("label", { class: "block text-sm space-y-1" }, [
-            el("span", {}, catalog.fields[key]),
+            el("span", {}, fieldLabel(key, catalog.fields[key])),
             el(
               "select",
               {
                 class: "select",
-                "aria-label": catalog.fields[key],
+                "aria-label": fieldLabel(key, catalog.fields[key]),
                 onchange: (e) => update(key, e.target.value),
               },
               ["unset", "yes", "no", "unknown", "conflicting"].map((value) =>
@@ -430,7 +440,7 @@ export async function renderConsultationPage(container) {
         !advanced && Object.keys(row.request.observations).length === 0
           ? el("p", { class: "text-xs text-[var(--text-2)]" }, text("No initial evidence reported yet.", "මූලික සාක්ෂි තවම සපයා නැත."))
           : null,
-        el("p", { class: "text-xs text-[var(--text-3)] leading-relaxed" }, r.limitations),
+        el("p", { class: "text-xs text-[var(--text-3)] leading-relaxed" }, localizedLimitations(r.limitations)),
       ]);
       if (row.request.task === "indigenous") {
         left.append(
@@ -627,13 +637,30 @@ export async function renderConsultationPage(container) {
         el(
           "p",
           { class: "font-display text-lg font-medium leading-snug", "aria-live": "polite", "data-assessment-summary": q ? null : "" },
-          q?.text ||
-            assessmentSummary(r) ||
-            text(
-              "The selected goal has reached its current evidence limit.",
-              "තෝරාගත් අරමුණ සඳහා පවතින සාක්ෂි සීමාවට ළඟා වී ඇත.",
-            ),
+          q
+            ? questionText(q)
+            : localizedStoppingReason(r) ||
+              assessmentSummary(r) ||
+              text(
+                "The selected goal has reached its current evidence limit.",
+                "තෝරාගත් අරමුණ සඳහා පවතින සාක්ෂි සීමාවට ළඟා වී ඇත.",
+              ),
         ),
+        q && questionHelp(q.code)
+          ? el("details", { class: "technical-details rounded bg-[var(--surface-2)] border border-[var(--border)] px-3 py-2" }, [
+              el(
+                "summary",
+                { class: "text-xs font-medium" },
+                text("Need help understanding this question?", "මෙම ප්‍රශ්නය තේරුම් ගැනීමට උදව් අවශ්‍යද?"),
+              ),
+              el("div", { class: "space-y-1.5 pt-2 text-xs text-[var(--text-2)]" }, [
+                el("p", {}, `${text("Meaning", "තේරුම")}: ${questionHelp(q.code).meaning}`),
+                el("p", {}, `${text("Why asked", "අසන්නේ ඇයි")}: ${questionHelp(q.code).why}`),
+                el("p", {}, `${text("Equipment", "උපකරණ")}: ${questionHelp(q.code).equipment}`),
+                el("p", {}, `${text("How to answer", "පිළිතුරු දෙන ආකාරය")}: ${questionHelp(q.code).yesVsUnknown}`),
+              ]),
+            ])
+          : null,
         q
           ? el(
               "a",

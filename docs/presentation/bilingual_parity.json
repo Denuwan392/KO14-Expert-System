@@ -1,0 +1,190 @@
+[
+  {
+    "id": "practical_1",
+    "consultationId": "d737a5865c13489987398d1e17097ef9",
+    "helpChecked": true,
+    "enOverflow": false,
+    "siOverflow": false,
+    "hasSinhalaText": true,
+    "steps": [
+      {
+        "question": "Does this metal stick to a magnet?",
+        "answer": "Yes"
+      },
+      {
+        "question": "When a metal file was used, did it slide over the surface without noticeably scraping it?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Was this metal taken from an old vehicle's suspension leaf spring?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Did you observe many branching, star-shaped sparks when this metal was previously ground?",
+        "answer": "Yes"
+      }
+    ],
+    "firedRules": [
+      "STR-GOAL-SEED",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "MAT-IDENTITY-GAP",
+      "MAT-SPARK-HIGH-CARBON",
+      "MAT-RECYCLED-LEAF-SPRING",
+      "EXP-EVIDENCE-001",
+      "EXP-EVIDENCE-001",
+      "EXP-EVIDENCE-001"
+    ],
+    "hypotheses": [
+      {
+        "code": "identity_unresolved",
+        "state": "possible",
+        "rule": "MAT-IDENTITY-GAP",
+        "source": "SL-004"
+      },
+      {
+        "code": "high_carbon_candidate",
+        "state": "possible",
+        "rule": "MAT-SPARK-HIGH-CARBON",
+        "source": "RES-WORKSHOP-01"
+      },
+      {
+        "code": "spring_steel_candidate",
+        "state": "possible",
+        "rule": "MAT-RECYCLED-LEAF-SPRING",
+        "source": "RES-KOTMALE-01"
+      }
+    ],
+    "classifications": [],
+    "recommendations": []
+  },
+  {
+    "id": "practical_2",
+    "consultationId": "37ebab1a548c45c9aa0196bcc434de45",
+    "helpChecked": false,
+    "enOverflow": false,
+    "siOverflow": false,
+    "hasSinhalaText": true,
+    "steps": [
+      {
+        "question": "Is the historical time period documented in the source?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Is the geographic village or region (locality) documented?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Is coconut-oil quenching/cooling (පොල් තෙල්වලින් නිවීම) reported in this case?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Which crop is associated with the implement in the collection record?",
+        "answer": "Kurakkan"
+      },
+      {
+        "question": "Does the collection record describe the smaller sickle form?",
+        "answer": "Smaller"
+      }
+    ],
+    "firedRules": [
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "HIS-SICKLE",
+      "IND-HISTORICAL-SCOPE",
+      "IND-OIL-CLAIM",
+      "HIS-KURAKKAN-FORM",
+      "HT-QUENCH-MEDIA-CONTEXT",
+      "EXP-EVIDENCE-001",
+      "EXP-EVIDENCE-001",
+      "EXP-EVIDENCE-001"
+    ],
+    "hypotheses": [
+      {
+        "code": "sickle",
+        "state": "supported",
+        "rule": "HIS-SICKLE",
+        "source": "SL-005"
+      },
+      {
+        "code": "kurakkan_form",
+        "state": "possible",
+        "rule": "HIS-KURAKKAN-FORM",
+        "source": "SL-005"
+      },
+      {
+        "code": "oil_vs_water_cooling_physics",
+        "state": "possible",
+        "rule": "HT-QUENCH-MEDIA-CONTEXT",
+        "source": "RES-QUENCH-OIL-01"
+      }
+    ],
+    "classifications": [
+      {
+        "code": "documented_context",
+        "state": "possible",
+        "rule": "IND-HISTORICAL-SCOPE",
+        "source": "SL-002"
+      }
+    ],
+    "recommendations": [
+      {
+        "code": "oil_research_question",
+        "state": "possible",
+        "rule": "IND-OIL-CLAIM",
+        "source": "SYS-001"
+      }
+    ]
+  },
+  {
+    "id": "practical_3",
+    "consultationId": "e67ebf610a9d4b74beea9d290d4b0f45",
+    "helpChecked": true,
+    "enOverflow": false,
+    "siOverflow": false,
+    "hasSinhalaText": true,
+    "steps": [
+      {
+        "question": "Are records of the forging, heating, or manufacturing steps available?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Do you have a microscope (metallography) report of the metal's internal grain structure?",
+        "answer": "Yes"
+      },
+      {
+        "question": "Was there a previous inspection record before the crack or bend appeared?",
+        "answer": "Yes"
+      }
+    ],
+    "firedRules": [
+      "STR-GOAL-SEED",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "STR-EVIDENCE-DEPENDENCY",
+      "FAIL-CRACK",
+      "FAIL-QUENCH-RESIDUAL-STRESS",
+      "EXP-EVIDENCE-001",
+      "EXP-EVIDENCE-001"
+    ],
+    "hypotheses": [
+      {
+        "code": "crack_symptom",
+        "state": "possible",
+        "rule": "FAIL-CRACK",
+        "source": "SYS-001"
+      },
+      {
+        "code": "thermal_residual_stress_candidate",
+        "state": "possible",
+        "rule": "FAIL-QUENCH-RESIDUAL-STRESS",
+        "source": "SCI-008"
+      }
+    ],
+    "classifications": [],
+    "recommendations": []
+  }
+]

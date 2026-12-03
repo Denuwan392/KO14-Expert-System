@@ -1,4 +1,5 @@
 import { getLocale } from "@/i18n/index.js";
+import { findingNarrative } from "@/i18n/bilingual.js";
 import {
   allFindings,
   assessmentSummary,
@@ -132,7 +133,7 @@ export function findingCard(
           label(f.state, locale),
         ),
       ]),
-      el("p", { class: "text-sm text-[var(--text-2)]" }, f.text),
+      el("p", { class: "text-sm text-[var(--text-2)]" }, findingNarrative(f, locale)),
       evidenceText(f, locale).length
         ? el(
             "p",
